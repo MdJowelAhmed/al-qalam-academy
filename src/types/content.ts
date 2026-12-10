@@ -1,0 +1,184 @@
+import type { AcademyKey } from "@/config/theme.config";
+
+/**
+ * Shared Content Domain Types
+ * Designed for direct compatibility with a future Node.js/Express/MongoDB REST API.
+ * All entities carry stable IDs, academy relationships, and publication status.
+ */
+
+export type PublishStatus = "published" | "draft";
+export type AcademyId = AcademyKey;
+export type AcademyScope = AcademyId | "both";
+
+export interface ImageAsset {
+  id: string;
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+export interface SiteConfig {
+  id: string;
+  institutionName: string;
+  institutionNameBn: string;
+  tagline: string;
+  taglineBn: string;
+  description: string;
+  primaryPhone: string;
+  primaryEmail: string;
+  whatsappNumber: string;
+  establishedNote: string;
+  demoNotice: string;
+  socialLinks: {
+    label: string;
+    href: string;
+    platform: "facebook" | "youtube" | "whatsapp" | "email";
+  }[];
+}
+
+export interface NavigationLink {
+  id: string;
+  label: string;
+  href: string;
+  description?: string;
+  children?: NavigationLink[];
+}
+
+export interface Academy {
+  id: AcademyId;
+  slug: string;
+  name: string;
+  nameBn: string;
+  shortName: string;
+  tagline: string;
+  summary: string;
+  description: string[];
+  mission: string;
+  highlights: string[];
+  ageGroup: string;
+  mediumOfInstruction: string;
+  scheduleSummary: string;
+  campusLabel: string;
+  address: string;
+  phone: string;
+  whatsappNumber: string;
+  email: string;
+  heroImage: ImageAsset;
+  status: PublishStatus;
+  isPlaceholderData: boolean;
+  verificationNote: string;
+}
+
+export interface Teacher {
+  id: string;
+  academyId: AcademyId;
+  name: string;
+  nameBn?: string;
+  role: string;
+  department: string;
+  qualificationPlaceholder: string;
+  bio: string;
+  specialties: string[];
+  photo: ImageAsset;
+  featured: boolean;
+  status: PublishStatus;
+  isPlaceholderData: boolean;
+}
+
+export interface Program {
+  id: string;
+  slug: string;
+  academyId: AcademyId;
+  title: string;
+  titleBn?: string;
+  category: string;
+  level: string;
+  duration: string;
+  schedule: string;
+  summary: string;
+  outcomes: string[];
+  featured: boolean;
+  status: PublishStatus;
+  isPlaceholderData: boolean;
+}
+
+export interface Activity {
+  id: string;
+  slug: string;
+  academyScope: AcademyScope;
+  title: string;
+  category: "Academic" | "Islamic" | "Co-Curricular" | "Community";
+  date: string;
+  location: string;
+  summary: string;
+  details: string;
+  image: ImageAsset;
+  featured: boolean;
+  status: PublishStatus;
+  isPlaceholderData: boolean;
+}
+
+export interface Notice {
+  id: string;
+  slug: string;
+  academyScope: AcademyScope;
+  title: string;
+  titleBn?: string;
+  category: "Academic" | "Admissions" | "Holiday" | "General";
+  publishedAt: string;
+  summary: string;
+  body: string[];
+  isPinned: boolean;
+  status: PublishStatus;
+  isPlaceholderData: boolean;
+}
+
+export interface NewsArticle {
+  id: string;
+  slug: string;
+  academyScope: AcademyScope;
+  title: string;
+  category: string;
+  publishedAt: string;
+  readTime: string;
+  summary: string;
+  body: string[];
+  image: ImageAsset;
+  featured: boolean;
+  status: PublishStatus;
+  isPlaceholderData: boolean;
+}
+
+export interface GalleryItem {
+  id: string;
+  academyScope: AcademyScope;
+  title: string;
+  category: "Campus" | "Classrooms" | "Events" | "Activities";
+  dateLabel: string;
+  description: string;
+  image: ImageAsset;
+  status: PublishStatus;
+  isPlaceholderData: boolean;
+}
+
+export interface AcademyContactDetails {
+  id: string;
+  academyId: AcademyId;
+  academyName: string;
+  academyNameBn: string;
+  officeTitle: string;
+  address: string;
+  phone: string;
+  whatsappNumber: string;
+  email: string;
+  officeHours: string;
+  isPlaceholderData: boolean;
+}
+
+export interface CoreValue {
+  id: string;
+  title: string;
+  titleBn: string;
+  description: string;
+  iconName: "book-open" | "compass" | "heart-handshake" | "award" | "languages" | "users";
+}

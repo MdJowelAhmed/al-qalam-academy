@@ -1,0 +1,126 @@
+import type { Teacher } from "@/types/content";
+
+/**
+ * Strictly separated faculty lists for Al Qalam English Academy and Madrasatul Qalam.
+ * All teacher entries are sample placeholder profiles pending official institutional verification.
+ */
+
+export const teachersData: Teacher[] = [
+  // Al Qalam English Academy Faculty (Sample)
+  {
+    id: "teacher-ea-001",
+    academyId: "english-academy",
+    name: "Md. Tariqul Islam (Sample)",
+    nameBn: "মোঃ তারিকুল ইসলাম",
+    role: "Academic Coordinator",
+    department: "English Language & Curriculum",
+    qualificationPlaceholder: "Academic credentials to be verified",
+    bio: "Placeholder profile representing academic coordination, English curriculum planning, and student mentorship at Al Qalam English Academy.",
+    specialties: ["English Literacy", "Academic Planning", "Student Mentorship"],
+    photo: {
+      id: "img-teacher-ea-001",
+      src: "/images/english-academy.jpg",
+      alt: "Al Qalam English Academy academic faculty representation",
+    },
+    featured: true,
+    status: "published",
+    isPlaceholderData: true,
+  },
+  {
+    id: "teacher-ea-002",
+    academyId: "english-academy",
+    name: "Farhana Yasmin (Sample)",
+    nameBn: "ফারহানা ইয়াসমিন",
+    role: "Senior English Instructor",
+    department: "Language & Communication",
+    qualificationPlaceholder: "Academic credentials to be verified",
+    bio: "Placeholder profile representing primary and middle-school English reading, writing, and spoken fluency instruction.",
+    specialties: ["Phonics & Reading", "Spoken English", "Creative Writing"],
+    photo: {
+      id: "img-teacher-ea-002",
+      src: "/images/english-academy.jpg",
+      alt: "Al Qalam English Academy classroom instruction representation",
+    },
+    featured: true,
+    status: "published",
+    isPlaceholderData: true,
+  },
+  {
+    id: "teacher-ea-003",
+    academyId: "english-academy",
+    name: "Sajid Hasan Chowdhury (Sample)",
+    nameBn: "সাজিদ হাসান চৌধুরী",
+    role: "Mathematics & Science Teacher",
+    department: "STEM Foundations",
+    qualificationPlaceholder: "Academic credentials to be verified",
+    bio: "Placeholder profile representing concept-driven mathematics, analytical reasoning, and general science lab guidance.",
+    specialties: ["Mathematics", "General Science", "Problem Solving"],
+    photo: {
+      id: "img-teacher-ea-003",
+      src: "/images/english-academy.jpg",
+      alt: "Al Qalam English Academy STEM department representation",
+    },
+    featured: true,
+    status: "published",
+    isPlaceholderData: true,
+  },
+
+  // Madrasatul Qalam Faculty (Sample)
+  {
+    id: "teacher-mq-001",
+    academyId: "madrasatul-qalam",
+    name: "Mawlana Abdullah Al-Mahmud (Sample)",
+    nameBn: "মাওলানা আব্দুল্লাহ আল-মাহমুদ",
+    role: "Senior Ustad & Tarbiyah Lead",
+    department: "Quranic & Islamic Sciences",
+    qualificationPlaceholder: "Scholarly credentials to be verified",
+    bio: "Placeholder profile representing classical Islamic studies oversight, Fiqh instruction, and daily student character formation at Madrasatul Qalam.",
+    specialties: ["Fiqh & Aqeedah", "Seerah", "Student Tarbiyah"],
+    photo: {
+      id: "img-teacher-mq-001",
+      src: "/images/madrasatul-qalam.jpg",
+      alt: "Madrasatul Qalam Islamic sciences faculty representation",
+    },
+    featured: true,
+    status: "published",
+    isPlaceholderData: true,
+  },
+  {
+    id: "teacher-mq-002",
+    academyId: "madrasatul-qalam",
+    name: "Hafiz Qari Zubair Ahmad (Sample)",
+    nameBn: "হাফেজ ক্বারী জুবায়ের আহমদ",
+    role: "Head of Hifz & Tajweed",
+    department: "Hifzul Quran Division",
+    qualificationPlaceholder: "Hifz & Qira'at credentials to be verified",
+    bio: "Placeholder profile representing Tajweed accuracy, Noorani foundations, and structured Hifzul Quran revision supervision.",
+    specialties: ["Tajweed & Makharij", "Hifzul Quran", "Daily Revision"],
+    photo: {
+      id: "img-teacher-mq-002",
+      src: "/images/madrasatul-qalam.jpg",
+      alt: "Madrasatul Qalam Hifz and Tajweed division representation",
+    },
+    featured: true,
+    status: "published",
+    isPlaceholderData: true,
+  },
+  {
+    id: "teacher-mq-003",
+    academyId: "madrasatul-qalam",
+    name: "Ustadh Rafiqul Islam (Sample)",
+    nameBn: "উস্তাদ রফিকুল ইসলাম",
+    role: "Arabic Language Instructor",
+    department: "Arabic & General Studies",
+    qualificationPlaceholder: "Scholarly credentials to be verified",
+    bio: "Placeholder profile representing foundational Arabic grammar (Nahw & Sarf), reading comprehension, and integrated Bengali-English literacy.",
+    specialties: ["Arabic Grammar", "Quranic Vocabulary", "General Studies"],
+    photo: {
+      id: "img-teacher-mq-003",
+      src: "/images/english-academy.jpg",
+      alt: "Madrasatul Qalam Arabic language faculty representation",
+    },
+    featured: true,
+    status: "published",
+    isPlaceholderData: true,
+  },
+];
