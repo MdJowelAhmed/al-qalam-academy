@@ -7,7 +7,7 @@ import {
   type CertificateDocumentData,
 } from "@/components/certificates/certificate-document";
 import { Button } from "@/components/ui/button";
-import { PrintButton } from "@/features/certificates/print-button";
+import { CertificateExportActions } from "@/features/certificates/certificate-export-actions";
 import { getCertificateByCode } from "@/lib/certificates/certificate-service";
 import { generateVerificationQrSvg } from "@/lib/certificates/qr";
 
@@ -55,12 +55,18 @@ export default async function CertificatePrintPage({ params }: PrintPageProps) {
             <Info className="size-4 text-info" aria-hidden="true" />
             In the print dialog choose A4, Portrait, margins &quot;None&quot; and enable background graphics.
           </p>
-          <PrintButton />
+          <CertificateExportActions
+            targetElementId="certificate-export-target"
+            certCode={certificate.certCode}
+            studentName={certificate.studentName}
+          />
         </div>
       </div>
 
       <div className="flex flex-col items-center gap-8 overflow-x-auto py-8 print-reset">
-        <CertificateFront data={data} qrSvg={qrSvg} />
+        <div id="certificate-export-target" className="w-fit">
+          <CertificateFront data={data} qrSvg={qrSvg} />
+        </div>
       </div>
     </div>
   );
