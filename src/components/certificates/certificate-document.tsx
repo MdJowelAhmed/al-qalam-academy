@@ -1,8 +1,5 @@
 import { BookOpenCheck, QrCode } from "lucide-react";
-import {
-  buildVerificationUrl,
-  certificateConfig,
-} from "@/config/certificate.config";
+import { certificateConfig } from "@/config/certificate.config";
 import { formatScore } from "@/lib/certificates/grading";
 import { cn, formatDisplayDate } from "@/lib/utils";
 import type {
@@ -61,7 +58,7 @@ function StatusWatermark({ status }: { status: CertificateDisplayStatus }) {
 
 function QrBlock({ qrSvg, certCode }: { qrSvg?: string; certCode: string }) {
   return (
-    <div className="flex items-end gap-3">
+    <div className="flex items-end">
       {qrSvg ? (
         <div
           className="certificate-qr shrink-0 bg-card text-foreground"
@@ -75,10 +72,6 @@ function QrBlock({ qrSvg, certCode }: { qrSvg?: string; certCode: string }) {
           <span className="certificate-small">On issue</span>
         </div>
       )}
-      <div className="certificate-small max-w-48 text-muted-foreground">
-        <div className="font-semibold text-foreground">Scan to verify</div>
-        <div className="break-all">{buildVerificationUrl(certCode)}</div>
-      </div>
     </div>
   );
 }
