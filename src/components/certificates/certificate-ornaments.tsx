@@ -34,6 +34,7 @@ export function CertificateGuillocheBackground() {
           />
         </pattern>
       </defs>
+      <rect width="100%" height="100%" fill="var(--cert-paper)" />
       <rect width="100%" height="100%" fill="url(#cert-guilloche-waves)" />
     </svg>
   );
