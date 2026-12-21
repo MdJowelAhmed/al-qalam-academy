@@ -216,6 +216,7 @@ export interface CertificateRecord {
 }
 
 export interface CertificateResult {
+  overallBand: number;
   totalObtained: number;
   totalMax: number;
   percentage: number;

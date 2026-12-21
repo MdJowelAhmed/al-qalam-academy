@@ -8,7 +8,7 @@ import {
   ShieldX,
   Users,
 } from "lucide-react";
-import { GradeScaleLegend, TranscriptTable } from "@/components/certificates/transcript-table";
+import { TranscriptTable } from "@/components/certificates/transcript-table";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { DemoDataBanner } from "@/components/shared/demo-data-banner";
 import { PageHeader } from "@/components/shared/page-header";
@@ -21,7 +21,6 @@ import {
   verifyCertificate,
   type VerificationOutcome,
 } from "@/lib/certificates/certificate-service";
-import { formatScore } from "@/lib/certificates/grading";
 import { cn, formatDisplayDate } from "@/lib/utils";
 
 // Verification must always reflect the live record (e.g. a revocation).
@@ -148,18 +147,15 @@ export default async function VerifyResultPage({ params }: VerifyPageProps) {
                     <div className="flex items-start gap-2.5">
                       <GraduationCap className="mt-0.5 size-4 text-primary" aria-hidden="true" />
                       <div>
-                        <dt className="text-muted-foreground">Result</dt>
-                        <dd className="font-semibold text-foreground">
-                          Grade {outcome.certificate.grade} ·{" "}
-                          {formatScore(outcome.certificate.totalObtained)} / {formatScore(outcome.certificate.totalMax)} ·{" "}
-                          {outcome.certificate.percentage.toFixed(1)}%
+                        <dt className="text-muted-foreground">Overall Grade</dt>
+                        <dd className="font-semibold text-primary">
+                          {outcome.certificate.grade}
                         </dd>
                       </div>
                     </div>
                   </dl>
 
                   <TranscriptTable exams={outcome.certificate.exams} result={outcome.certificate} />
-                  <GradeScaleLegend />
 
                   <p className="typography-caption text-muted-foreground">
                     Student reference (masked): {outcome.certificate.studentRef}

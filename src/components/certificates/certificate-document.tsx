@@ -40,12 +40,6 @@ interface SheetProps {
   className?: string;
 }
 
-const statusLabel: Record<CertificateDisplayStatus, string> = {
-  ACTIVE: "Verified",
-  REVOKED: "Revoked",
-  PREVIEW: "Preview",
-};
-
 function StatusWatermark({ status }: { status: CertificateDisplayStatus }) {
   if (status === "ACTIVE") return null;
   return (
@@ -143,37 +137,19 @@ export function CertificateFront({ data, qrSvg, institutionName, className }: Sh
             {data.batchName ? <> ({data.batchName})</> : null} and achieved the following result.
           </p>
 
-          {/* Summary badges */}
-          <div className="mt-3 flex items-stretch gap-3">
-            {[
-              { label: "Overall Grade", value: result.grade },
-              {
-                label: "Total Score",
-                value: `${formatScore(result.totalObtained)} / ${formatScore(result.totalMax)}`,
-              },
-              { label: "Percentage", value: `${result.percentage.toFixed(1)}%` },
-              { label: "Status", value: statusLabel[data.status] },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="min-w-32 rounded-md border border-primary/25 bg-primary/5 px-4 py-2"
-              >
-                <div className="certificate-small text-muted-foreground">{item.label}</div>
-                <div
-                  className={cn(
-                    "certificate-stat",
-                    item.label === "Status" && data.status === "REVOKED"
-                      ? "text-destructive"
-                      : "text-primary"
-                  )}
-                >
-                  {item.value}
-                </div>
+          {/* Overall Grade Highlight */}
+          <div className="mt-3 flex items-center justify-center">
+            <div className="min-w-52 rounded-md border border-primary/30 bg-primary/5 px-8 py-2.5 text-center">
+              <div className="certificate-small uppercase tracking-wider text-muted-foreground">
+                Overall Grade
               </div>
-            ))}
+              <div className="certificate-stat text-primary">
+                {result.grade}
+              </div>
+            </div>
           </div>
 
-          {/* Compact 5-exam strip */}
+          {/* 5-Exam Score Strip */}
           <div className="mt-3 grid w-full max-w-3xl grid-cols-5 gap-2">
             {data.exams.map((exam) => (
               <div key={exam.examKey} className="rounded-sm border border-border bg-card px-2 py-1.5">

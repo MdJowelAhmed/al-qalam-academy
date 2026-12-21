@@ -444,39 +444,26 @@ export function CertificateManager({
                 </div>
               </fieldset>
 
-              {/* Live Auto-Calculated Grade Summary */}
-              <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                {[
-                  {
-                    label: "Total Score",
-                    value: `${formatScore(liveResult.totalObtained)} / ${formatScore(liveResult.totalMax)}`,
-                  },
-                  {
-                    label: "Percentage",
-                    value: `${liveResult.percentage.toFixed(1)}%`,
-                  },
-                  { label: "Grade", value: liveResult.grade },
-                  { label: "Standing", value: liveResult.gradeLabel },
-                ].map((item) => (
-                  <div
-                    key={item.label}
-                    className="rounded-lg border border-border bg-muted/40 p-4"
-                  >
-                    <div className="typography-caption text-muted-foreground">
-                      {item.label}
-                    </div>
-                    <div
-                      className={cn(
-                        "typography-h3",
-                        !liveResult.isPass && enteredCount === liveExams.length
-                          ? "text-destructive"
-                          : "text-primary"
-                      )}
-                    >
-                      {item.value}
-                    </div>
+              {/* Live Auto-Calculated Overall Grade */}
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-primary/25 bg-primary/5 p-4">
+                <div>
+                  <div className="typography-caption text-muted-foreground">
+                    Overall Grade (5-exam average, nearest 0.5)
                   </div>
-                ))}
+                  <div
+                    className={cn(
+                      "typography-h2",
+                      !liveResult.isPass && enteredCount === liveExams.length
+                        ? "text-destructive"
+                        : "text-primary"
+                    )}
+                  >
+                    {enteredCount > 0 ? liveResult.grade : "—"}
+                  </div>
+                </div>
+                <div className="typography-caption text-muted-foreground">
+                  {enteredCount} of {liveExams.length} exam scores entered
+                </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
@@ -642,14 +629,8 @@ export function CertificateManager({
                     <th scope="col" className="px-4 py-3 font-semibold">
                       Issued
                     </th>
-                    <th
-                      scope="col"
-                      className="px-4 py-3 text-right font-semibold"
-                    >
-                      Score
-                    </th>
                     <th scope="col" className="px-4 py-3 font-semibold">
-                      Grade
+                      Overall Grade
                     </th>
                     <th scope="col" className="px-4 py-3 font-semibold">
                       Status
@@ -666,7 +647,7 @@ export function CertificateManager({
                   {filteredCertificates.length === 0 ? (
                     <tr>
                       <td
-                        colSpan={8}
+                        colSpan={7}
                         className="px-4 py-10 text-center text-muted-foreground"
                       >
                         No certificates match your search filter.
@@ -689,11 +670,7 @@ export function CertificateManager({
                           <td className="px-4 py-3 text-muted-foreground">
                             {formatDisplayDate(cert.issueDate)}
                           </td>
-                          <td className="px-4 py-3 text-right tabular-nums">
-                            {formatScore(cert.totalObtained)} /{" "}
-                            {formatScore(cert.totalMax)}
-                          </td>
-                          <td className="px-4 py-3 font-semibold text-primary">
+                          <td className="px-4 py-3 font-semibold text-primary tabular-nums">
                             {cert.grade}
                           </td>
                           <td className="px-4 py-3">

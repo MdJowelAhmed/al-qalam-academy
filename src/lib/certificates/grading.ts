@@ -1,8 +1,9 @@
-import { gradeBands, type GradeBand } from "@/config/certificate.config";
 import type { CertificateResult } from "@/types/content";
 
 /**
  * Pure grading utilities — safe for both server and client (live preview).
+ * Overall Grade is the average of the 5 exam scores rounded to the nearest 0.5
+ * (e.g. 6, 6.5, 7, 7.5, 8 on the 9.0 scale).
  */
 
 interface ScoreLike {
@@ -15,18 +16,24 @@ function roundTo(value: number, decimals: number): number {
   return Math.round(value * factor) / factor;
 }
 
-export function getGradeBand(percentage: number): GradeBand {
-  return (
-    gradeBands.find((band) => percentage >= band.minPercentage) ??
-    gradeBands[gradeBands.length - 1]
-  );
+export function roundToHalfBand(value: number): number {
+  if (!Number.isFinite(value) || value <= 0) return 0;
+  return Math.round(value * 2) / 2;
+}
+
+export function formatScore(value: number): string {
+  if (!Number.isFinite(value)) return "—";
+  return Number.isInteger(value) ? value.toFixed(0) : value.toFixed(1);
 }
 
 export function calculateCertificateResult(
   exams: ScoreLike[]
 ): CertificateResult {
   const totalObtained = roundTo(
-    exams.reduce((sum, exam) => sum + (Number.isFinite(exam.score) ? exam.score : 0), 0),
+    exams.reduce(
+      (sum, exam) => sum + (Number.isFinite(exam.score) ? exam.score : 0),
+      0
+    ),
     2
   );
   const totalMax = roundTo(
@@ -35,18 +42,19 @@ export function calculateCertificateResult(
   );
   const percentage =
     totalMax > 0 ? roundTo((totalObtained / totalMax) * 100, 2) : 0;
-  const band = getGradeBand(percentage);
+
+  const average = exams.length > 0 ? totalObtained / exams.length : 0;
+  const overallBand = roundToHalfBand(average);
+  const grade = formatScore(overallBand);
+  const isPass = overallBand >= 4.5;
 
   return {
+    overallBand,
     totalObtained,
     totalMax,
     percentage,
-    grade: band.grade,
-    gradeLabel: band.label,
-    isPass: band.isPass,
+    grade,
+    gradeLabel: isPass ? "Passed" : "Needs Review",
+    isPass,
   };
-}
-
-export function formatScore(value: number): string {
-  return Number.isInteger(value) ? value.toFixed(0) : value.toFixed(1);
 }

@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Info } from "lucide-react";
 import {
   CertificateFront,
-  CertificateTranscriptSheet,
   type CertificateDocumentData,
 } from "@/components/certificates/certificate-document";
 import { Button } from "@/components/ui/button";
@@ -66,7 +65,6 @@ export default async function CertificatePrintPage({ params }: PrintPageProps) {
 
       <div className="flex flex-col items-center gap-8 overflow-x-auto py-8 print-reset">
         <CertificateFront data={data} qrSvg={qrSvg} institutionName={site.institutionName} />
-        <CertificateTranscriptSheet data={data} qrSvg={qrSvg} institutionName={site.institutionName} />
       </div>
     </div>
   );
