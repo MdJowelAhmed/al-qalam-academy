@@ -9,6 +9,7 @@ import {
   MapPin,
   MessageCircle,
   Phone,
+  ShieldCheck,
 } from "lucide-react";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { CTASection } from "@/components/sections/cta-section";
@@ -230,6 +231,25 @@ export function AcademyDetailView({
                   </div>
                 </CardContent>
               </Card>
+
+              {academy.id === "english-academy" && (
+                <Card className="border-primary/25 bg-primary/5">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-xl">
+                      <ShieldCheck className="size-5 text-primary" aria-hidden="true" />
+                      QR-Verified Certificates
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3 typography-small">
+                    <p className="text-muted-foreground">
+                      Every certificate carries a QR code and a unique number that anyone can check online.
+                    </p>
+                    <Button asChild variant="outline" className="w-full">
+                      <Link href="/verify">Verify a certificate</Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              )}
             </aside>
           </div>
         </div>

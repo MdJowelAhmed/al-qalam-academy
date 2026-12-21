@@ -130,7 +130,7 @@ export function CertificateFront({ data, qrSvg, institutionName, className }: Sh
         {/* Main body */}
         <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
           <div className="certificate-kicker text-accent-foreground">
-            <span className="text-primary">✦</span> {certificateConfig.title} <span className="text-primary">✦</span>
+            <span className="text-primary">✦</span> Official Academic Award <span className="text-primary">✦</span>
           </div>
           <h1 className="certificate-title text-primary">{certificateConfig.title}</h1>
           <p className="certificate-body pt-2 text-muted-foreground">This is to certify that</p>
