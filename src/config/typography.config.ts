@@ -1,8 +1,10 @@
 import {
   Hind_Siliguri,
   JetBrains_Mono,
+  Montserrat,
   Playfair_Display,
   Plus_Jakarta_Sans,
+  Tinos,
 } from "next/font/google";
 
 /**
@@ -39,11 +41,28 @@ export const fontMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const fontCertSans = Montserrat({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-cert-sans-loaded",
+  display: "swap",
+});
+
+export const fontCertSerif = Tinos({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cert-serif-loaded",
+  display: "swap",
+});
+
 export const fontVariablesClassName = [
   fontSans.variable,
   fontHeading.variable,
   fontBengali.variable,
   fontMono.variable,
+  fontCertSans.variable,
+  fontCertSerif.variable,
 ].join(" ");
 
 export const typographyScale = {
