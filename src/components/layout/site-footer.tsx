@@ -1,11 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import {
-  BookOpenCheck,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-} from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import {
   getAcademyContacts,
   getFooterNavigation,
@@ -27,8 +22,14 @@ export function SiteFooter() {
           {/* Brand Column */}
           <div className="space-y-4 lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-3">
-              <div className="flex size-11 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <BookOpenCheck className="size-6" aria-hidden="true" />
+              <div className="relative h-11 w-12 shrink-0 rounded-lg bg-card/95 p-1">
+                <Image
+                  src="/images/al-qalam-logo.png"
+                  alt="Al Qalam Educational Institutions Logo"
+                  fill
+                  sizes="48px"
+                  className="object-contain p-1"
+                />
               </div>
               <div>
                 <div className="font-heading text-xl font-bold leading-tight text-secondary-foreground">

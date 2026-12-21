@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { BookOpenCheck, Phone, Mail } from "lucide-react";
+import { Phone, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { layoutConfig } from "@/config/layout.config";
 import { getMainNavigation, getSiteConfig } from "@/lib/data-service";
@@ -54,8 +55,15 @@ export function SiteHeader() {
           href="/"
           className="flex items-center gap-3 focus-visible:outline-none"
         >
-          <div className="flex size-11 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
-            <BookOpenCheck className="size-6" aria-hidden="true" />
+          <div className="relative h-10 w-12 shrink-0">
+            <Image
+              src="/images/al-qalam-logo.png"
+              alt="Al Qalam Educational Institutions Logo"
+              fill
+              sizes="48px"
+              className="object-contain"
+              priority
+            />
           </div>
           <div className="flex flex-col">
             <span className="font-heading text-lg font-bold leading-tight text-foreground sm:text-xl">

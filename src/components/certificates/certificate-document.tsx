@@ -8,7 +8,6 @@ import type {
   CertificateStatus,
 } from "@/types/content";
 import {
-  AlQalamEmblem,
   AuthorizedSignatureFlourish,
   CertificateGuillocheBackground,
   CertificateOrnateBorder,
@@ -103,7 +102,12 @@ export function CertificateFront({ data, qrSvg, className }: SheetProps) {
           <header className="flex items-start justify-between gap-4 pt-2">
             <div className="flex items-start gap-3">
               <div className="pt-1">
-                <AlQalamEmblem />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/al-qalam-logo.png"
+                  alt="Al Qalam English Academy Logo"
+                  className="h-18 w-21 shrink-0 object-contain"
+                />
               </div>
               <div className="space-y-0.5">
                 <div className="certificate-title certificate-olive-text">
