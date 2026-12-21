@@ -73,6 +73,7 @@ export const footerNavigation = {
       href: "/madrasatul-qalam",
     },
     { id: "foot-programs", label: "Programs & Courses", href: "/programs" },
+    { id: "foot-verify", label: "Verify a Certificate", href: "/verify" },
   ],
   campusLife: [
     { id: "foot-activities", label: "Activities & Events", href: "/activities" },

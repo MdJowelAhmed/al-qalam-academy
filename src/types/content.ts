@@ -1,3 +1,4 @@
+import type { ExamKey } from "@/config/certificate.config";
 import type { AcademyKey } from "@/config/theme.config";
 
 /**
@@ -183,6 +184,49 @@ export interface AcademyContactDetails {
   email: string;
   officeHours: string;
   isPlaceholderData: boolean;
+}
+
+export type CertificateStatus = "ACTIVE" | "REVOKED";
+
+/** Mirrors the future `certificate_exams` table. */
+export interface CertificateExamScore {
+  id: string;
+  examKey: ExamKey;
+  examLabel: string;
+  score: number;
+  maxScore: number;
+}
+
+/** Raw record as stored (mirrors the future `certificates` table). */
+export interface CertificateRecord {
+  id: string;
+  certCode: string;
+  academyId: AcademyId;
+  studentName: string;
+  studentRef: string;
+  courseTitle: string;
+  batchName: string;
+  issueDate: string;
+  status: CertificateStatus;
+  revokedReason?: string;
+  exams: CertificateExamScore[];
+  createdAt: string;
+  updatedAt: string;
+  isPlaceholderData: boolean;
+}
+
+export interface CertificateResult {
+  totalObtained: number;
+  totalMax: number;
+  percentage: number;
+  grade: string;
+  gradeLabel: string;
+  isPass: boolean;
+}
+
+/** Record enriched with computed result and integrity signature. */
+export interface Certificate extends CertificateRecord, CertificateResult {
+  signatureHash: string;
 }
 
 export interface CoreValue {

@@ -102,6 +102,16 @@
   --duration-slow: 400ms;
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Certificate (Print) Tokens — A4 Landscape */
+  --certificate-sheet-width: 297mm;
+  --certificate-sheet-height: 210mm;
+  --certificate-sheet-padding: 9mm;
+  --certificate-frame-inset: 4mm;
+  --certificate-qr-size: 26mm;
+  --certificate-preview-zoom-sm: 0.32;
+  --certificate-preview-zoom-md: 0.55;
+  --certificate-preview-zoom-lg: 0.62;
 }
 
 /* ==========================================================================
@@ -334,5 +344,92 @@
     transition-property: color, background-color, border-color, box-shadow, transform, opacity;
     transition-duration: var(--duration-normal);
     transition-timing-function: var(--ease-standard);
+  }
+
+  /* ---------------- Certificate Document ---------------- */
+
+  .certificate-sheet {
+    position: relative;
+    width: var(--certificate-sheet-width);
+    height: var(--certificate-sheet-height);
+    padding: var(--certificate-sheet-padding);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    box-shadow: var(--shadow-elevated);
+    overflow: hidden;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .certificate-frame {
+    position: relative;
+    height: 100%;
+    border: 2px solid var(--primary);
+    outline: 1px solid var(--accent);
+    outline-offset: calc(var(--certificate-frame-inset) * -1);
+    padding: calc(var(--certificate-frame-inset) * 2);
+  }
+
+  .certificate-qr {
+    width: var(--certificate-qr-size);
+    height: var(--certificate-qr-size);
+  }
+
+  .certificate-qr > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .certificate-preview-scale {
+    zoom: var(--certificate-preview-zoom-sm);
+  }
+
+  @media (min-width: 768px) {
+    .certificate-preview-scale {
+      zoom: var(--certificate-preview-zoom-md);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .certificate-preview-scale {
+      zoom: var(--certificate-preview-zoom-lg);
+    }
+  }
+}
+
+/* ==========================================================================
+   PRINT RULES — exact A4 landscape, one sheet per page
+   ========================================================================== */
+
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background-color: var(--card);
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-reset {
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+    background: none !important;
+  }
+
+  .certificate-sheet {
+    box-shadow: none;
+    break-after: page;
+    zoom: 1;
+  }
+
+  .certificate-sheet:last-child {
+    break-after: auto;
   }
 }
