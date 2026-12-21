@@ -2,25 +2,25 @@ import type { Teacher } from "@/types/content";
 
 /**
  * Strictly separated faculty lists for Al Qalam English Academy and Madrasatul Qalam.
- * All teacher entries are sample placeholder profiles pending official institutional verification.
+ * Faculty photos for Al Qalam English Academy use the institutional portrait assets in `public/images/`.
+ * Designations and academic credentials remain placeholder notes until officially verified.
  */
 
 export const teachersData: Teacher[] = [
-  // Al Qalam English Academy Faculty (Sample)
+  // Al Qalam English Academy Faculty
   {
     id: "teacher-ea-001",
     academyId: "english-academy",
-    name: "Md. Tariqul Islam (Sample)",
-    nameBn: "মোঃ তারিকুল ইসলাম",
-    role: "Academic Coordinator",
-    department: "English Language & Curriculum",
-    qualificationPlaceholder: "Academic credentials to be verified",
-    bio: "Placeholder profile representing academic coordination, English curriculum planning, and student mentorship at Al Qalam English Academy.",
-    specialties: ["English Literacy", "Academic Planning", "Student Mentorship"],
+    name: "AR Tanvir Sir",
+    role: "Faculty Member",
+    department: "Al Qalam English Academy",
+    qualificationPlaceholder: "Official designation & credentials to be verified",
+    bio: "Dedicated educator guiding students in academic clarity, disciplined study habits, and confident communication at Al Qalam English Academy.",
+    specialties: ["Student Mentorship", "English Academics", "Character Guidance"],
     photo: {
-      id: "img-teacher-ea-001",
-      src: "/images/english-academy.jpg",
-      alt: "Al Qalam English Academy academic faculty representation",
+      id: "img-teacher-ar-tanvir",
+      src: "/images/AR Tanvir Sir.jpeg",
+      alt: "Portrait of AR Tanvir Sir, Faculty Member at Al Qalam English Academy",
     },
     featured: true,
     status: "published",
@@ -29,17 +29,16 @@ export const teachersData: Teacher[] = [
   {
     id: "teacher-ea-002",
     academyId: "english-academy",
-    name: "Farhana Yasmin (Sample)",
-    nameBn: "ফারহানা ইয়াসমিন",
-    role: "Senior English Instructor",
-    department: "Language & Communication",
-    qualificationPlaceholder: "Academic credentials to be verified",
-    bio: "Placeholder profile representing primary and middle-school English reading, writing, and spoken fluency instruction.",
-    specialties: ["Phonics & Reading", "Spoken English", "Creative Writing"],
+    name: "Mahabub Sir",
+    role: "Faculty Member",
+    department: "Al Qalam English Academy",
+    qualificationPlaceholder: "Official designation & credentials to be verified",
+    bio: "Committed to fostering structured classroom engagement, conceptual understanding, and respectful learning values at Al Qalam English Academy.",
+    specialties: ["Classroom Instruction", "Academic Support", "Student Development"],
     photo: {
-      id: "img-teacher-ea-002",
-      src: "/images/english-academy.jpg",
-      alt: "Al Qalam English Academy classroom instruction representation",
+      id: "img-teacher-mahabub",
+      src: "/images/Mahabub Sir.jpeg",
+      alt: "Portrait of Mahabub Sir, Faculty Member at Al Qalam English Academy",
     },
     featured: true,
     status: "published",
@@ -48,17 +47,34 @@ export const teachersData: Teacher[] = [
   {
     id: "teacher-ea-003",
     academyId: "english-academy",
-    name: "Sajid Hasan Chowdhury (Sample)",
-    nameBn: "সাজিদ হাসান চৌধুরী",
-    role: "Mathematics & Science Teacher",
-    department: "STEM Foundations",
-    qualificationPlaceholder: "Academic credentials to be verified",
-    bio: "Placeholder profile representing concept-driven mathematics, analytical reasoning, and general science lab guidance.",
-    specialties: ["Mathematics", "General Science", "Problem Solving"],
+    name: "Sayeed Sir",
+    role: "Faculty Member",
+    department: "Al Qalam English Academy",
+    qualificationPlaceholder: "Official designation & credentials to be verified",
+    bio: "Focused on attentive student mentorship, analytical learning, and nurturing steady academic progress at Al Qalam English Academy.",
+    specialties: ["Analytical Learning", "Guided Practice", "Academic Mentorship"],
     photo: {
-      id: "img-teacher-ea-003",
-      src: "/images/english-academy.jpg",
-      alt: "Al Qalam English Academy STEM department representation",
+      id: "img-teacher-sayeed",
+      src: "/images/Sayeed Sir.jpeg",
+      alt: "Portrait of Sayeed Sir, Faculty Member at Al Qalam English Academy",
+    },
+    featured: true,
+    status: "published",
+    isPlaceholderData: true,
+  },
+  {
+    id: "teacher-ea-004",
+    academyId: "english-academy",
+    name: "Shahadat Bin Khalil Sir",
+    role: "Faculty Member",
+    department: "Al Qalam English Academy",
+    qualificationPlaceholder: "Official designation & credentials to be verified",
+    bio: "Dedicated to combining academic excellence with strong moral values and attentive student guidance at Al Qalam English Academy.",
+    specialties: ["Moral Character", "Academic Guidance", "Holistic Growth"],
+    photo: {
+      id: "img-teacher-shahadat-bin-khalil",
+      src: "/images/Shahadat Bin Khalil Sir.jpeg",
+      alt: "Portrait of Shahadat Bin Khalil Sir, Faculty Member at Al Qalam English Academy",
     },
     featured: true,
     status: "published",

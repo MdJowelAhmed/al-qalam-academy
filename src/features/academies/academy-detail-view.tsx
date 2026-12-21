@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { CTASection } from "@/components/sections/cta-section";
+import { CampusVideoPlayer } from "@/components/shared/campus-video-player";
 import { DemoDataBanner } from "@/components/shared/demo-data-banner";
 import { PageHeader } from "@/components/shared/page-header";
 import { ProgramCard } from "@/components/shared/program-card";
@@ -60,16 +61,22 @@ export function AcademyDetailView({
 
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-7">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-muted shadow-card">
-                <Image
-                  src={academy.heroImage.src}
-                  alt={academy.heroImage.alt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                  className="object-cover"
-                />
-              </div>
+              {academy.heroVideo ? (
+                <div className="overflow-hidden rounded-xl border border-border bg-card p-2 shadow-card">
+                  <CampusVideoPlayer video={academy.heroVideo} />
+                </div>
+              ) : (
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-muted shadow-card">
+                  <Image
+                    src={academy.heroImage.src}
+                    alt={academy.heroImage.alt}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 60vw"
+                    className="object-cover"
+                  />
+                </div>
+              )}
 
               <div className="space-y-4">
                 <h2 className="typography-h2 text-foreground">
@@ -249,11 +256,17 @@ export function AcademyDetailView({
       {/* Academy-Specific Faculty */}
       <SectionWrapper>
         <SectionHeading
-          eyebrow="Dedicated Faculty (Sample)"
+          eyebrow="Dedicated Faculty"
           title={`Teachers at ${academy.name}`}
-          description={`Illustrative faculty roster dedicated exclusively to ${academy.name}. Official credentials will be published upon verification.`}
+          description={`Faculty team dedicated exclusively to ${academy.name}. Official designations and credentials will be updated upon administrative verification.`}
         />
-        <div className={layoutConfig.grid.threeCol}>
+        <div
+          className={
+            teachers.length === 4
+              ? layoutConfig.grid.fourCol
+              : layoutConfig.grid.threeCol
+          }
+        >
           {teachers.map((teacher) => (
             <TeacherCard key={teacher.id} teacher={teacher} />
           ))}

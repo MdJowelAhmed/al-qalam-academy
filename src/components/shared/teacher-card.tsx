@@ -13,13 +13,13 @@ export function TeacherCard({ teacher }: TeacherCardProps) {
 
   return (
     <Card className="flex h-full flex-col overflow-hidden hover:shadow-md">
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
+      <div className="relative aspect-[4/4] w-full overflow-hidden bg-muted">
         <Image
           src={teacher.photo.src}
           alt={teacher.photo.alt}
           fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover"
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          className="object-cover object-top"
         />
         <div className="absolute bottom-3 left-3">
           <Badge variant={academyTheme.badgeVariant} className="bg-card/95 backdrop-blur-xs">

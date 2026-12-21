@@ -17,6 +17,14 @@ export interface ImageAsset {
   caption?: string;
 }
 
+export interface VideoAsset {
+  id: string;
+  src: string;
+  poster: string;
+  title: string;
+  caption?: string;
+}
+
 export interface SiteConfig {
   id: string;
   institutionName: string;
@@ -29,6 +37,7 @@ export interface SiteConfig {
   whatsappNumber: string;
   establishedNote: string;
   demoNotice: string;
+  heroVideo?: VideoAsset;
   socialLinks: {
     label: string;
     href: string;
@@ -64,6 +73,7 @@ export interface Academy {
   whatsappNumber: string;
   email: string;
   heroImage: ImageAsset;
+  heroVideo?: VideoAsset;
   status: PublishStatus;
   isPlaceholderData: boolean;
   verificationNote: string;

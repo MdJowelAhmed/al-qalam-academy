@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, GraduationCap, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/layout/container";
+import { CampusVideoPlayer } from "@/components/shared/campus-video-player";
 import { MotionReveal } from "@/components/shared/motion-reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -72,16 +73,20 @@ export function HeroSection() {
           {/* Architectural Campus Visual Column */}
           <MotionReveal preset="scale" delay={0.1} className="lg:col-span-6">
             <div className="relative overflow-hidden rounded-xl border border-border bg-card p-2.5 shadow-elevated">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-muted">
-                <Image
-                  src="/images/campus-hero.jpg"
-                  alt="Modern sunlit campus courtyard of Al Qalam Educational Institutions"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
+              {site.heroVideo ? (
+                <CampusVideoPlayer video={site.heroVideo} />
+              ) : (
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-muted">
+                  <Image
+                    src="/images/campus-hero.jpg"
+                    alt="Modern sunlit campus courtyard of Al Qalam Educational Institutions"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+              )}
 
               <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <Link

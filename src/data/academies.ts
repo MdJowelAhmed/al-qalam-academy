@@ -44,6 +44,13 @@ export const academiesData: Academy[] = [
       src: "/images/english-academy.jpg",
       alt: "Bright modern classroom at Al Qalam English Academy",
     },
+    heroVideo: {
+      id: "vid-english-academy-students",
+      src: "/images/Students outdoor video.mp4",
+      poster: "/images/english-academy.jpg",
+      title: "Al Qalam English Academy — Student Outdoor Moments",
+      caption: "Students engaged in outdoor campus activities",
+    },
     status: "published",
     isPlaceholderData: true,
     verificationNote:

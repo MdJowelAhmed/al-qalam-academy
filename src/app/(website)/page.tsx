@@ -8,6 +8,7 @@ import { MotionReveal } from "@/components/shared/motion-reveal";
 import { NewsCard } from "@/components/shared/news-card";
 import { ProgramCard } from "@/components/shared/program-card";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { TeacherCard } from "@/components/shared/teacher-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -22,6 +23,7 @@ import {
   getInstitutionValues,
   getNewsArticles,
   getNotices,
+  getTeachers,
 } from "@/lib/data-service";
 import { formatDisplayDate } from "@/lib/utils";
 
@@ -29,6 +31,7 @@ export default function HomePage() {
   const academies = getAcademies();
   const values = getInstitutionValues();
   const featuredPrograms = getFeaturedPrograms(4);
+  const englishAcademyTeachers = getTeachers("english-academy");
   const activities = getActivities().slice(0, 3);
   const notices = getNotices().slice(0, 3);
   const articles = getNewsArticles().slice(0, 3);
@@ -83,8 +86,34 @@ export default function HomePage() {
         </div>
       </SectionWrapper>
 
-      {/* Latest Notices & News */}
+      {/* Featured Faculty — Al Qalam English Academy */}
       <SectionWrapper surface="subtle">
+        <SectionHeading
+          eyebrow="Dedicated Educators"
+          title="Meet Our English Academy Faculty"
+          titleBn="আল-কলম ইংলিশ একাডেমির সম্মানিত শিক্ষকবৃন্দ"
+          description="Dedicated mentors guiding students at Al Qalam English Academy with clarity, care, and strong moral values."
+          action={
+            <Button asChild variant="outline">
+              <Link href="/english-academy">
+                Explore English Academy
+                <ArrowRight className="size-4" />
+              </Link>
+            </Button>
+          }
+        />
+
+        <div className={layoutConfig.grid.fourCol}>
+          {englishAcademyTeachers.map((teacher, index) => (
+            <MotionReveal key={teacher.id} delay={index * 0.05}>
+              <TeacherCard teacher={teacher} />
+            </MotionReveal>
+          ))}
+        </div>
+      </SectionWrapper>
+
+      {/* Latest Notices & News */}
+      <SectionWrapper>
         <SectionHeading
           eyebrow="Announcements & Updates"
           title="Latest Notices & News"
@@ -147,7 +176,7 @@ export default function HomePage() {
       </SectionWrapper>
 
       {/* Campus Activities Preview */}
-      <SectionWrapper>
+      <SectionWrapper surface="subtle">
         <SectionHeading
           eyebrow="Student Life"
           title="Activities & Campus Events"
