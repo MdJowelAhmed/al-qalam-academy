@@ -89,7 +89,7 @@ export default function IssuePreviewPage() {
                                 </Link>
                               </Button>
                               <Button asChild size="sm">
-                                <Link href={`/certificates/${cert.certCode}/print`}>
+                                <Link href={`/certificate-print/${cert.certCode}`}>
                                   <Printer className="size-4" />
                                   Print
                                 </Link>
