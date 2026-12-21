@@ -1,5 +1,6 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import {
   certificateConfig,
@@ -20,22 +21,41 @@ import type {
 } from "@/types/content";
 
 /**
- * File-backed persistent certificate repository (`data/certificates.json`).
- * Persists newly issued certificates across reloads and restarts.
+ * Certificate repository with safe Vercel/serverless compatibility:
+ * - Locally: persists to `<project>/data/certificates.json`
+ * - On Vercel (read-only project filesystem): persists to `os.tmpdir()` (`/tmp`)
+ *   with an in-memory fallback so it never throws `EROFS`.
+ *
+ * Note: Vercel `/tmp` is ephemeral across cold starts; Phase 2 will swap this
+ * file to MongoDB / PostgreSQL for permanent cloud persistence.
  */
 
-const STORE_DIR = path.join(process.cwd(), "data");
+const IS_SERVERLESS =
+  Boolean(process.env.VERCEL) || Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME);
+
+const STORE_DIR = IS_SERVERLESS
+  ? path.join(os.tmpdir(), "al-qalam-data")
+  : path.join(process.cwd(), "data");
+
 const STORE_FILE = path.join(STORE_DIR, "certificates.json");
 
 interface StoredCertificateRecord extends CertificateRecord {
   signatureHash: string;
 }
 
+const globalForStore = globalThis as unknown as {
+  __alQalamCertStore?: StoredCertificateRecord[];
+};
+
+function seedRecords(): StoredCertificateRecord[] {
+  return certificatesData.map((record) => ({
+    ...record,
+    signatureHash: signCertificate(record),
+  }));
+}
+
 function normalizeLegacyRecord(
-  raw: Partial<StoredCertificateRecord> & {
-    studentRef?: string;
-    batchName?: string;
-  }
+  raw: Partial<StoredCertificateRecord>
 ): StoredCertificateRecord {
   const record: CertificateRecord = {
     id: raw.id ?? `cert-${randomUUID()}`,
@@ -54,7 +74,6 @@ function normalizeLegacyRecord(
     isPlaceholderData: raw.isPlaceholderData ?? false,
   };
 
-  // Re-sign legacy records that didn't have fatherName/dateOfBirth previously.
   const needsResign = !raw.fatherName || !raw.dateOfBirth || !raw.signatureHash;
   return {
     ...record,
@@ -64,29 +83,43 @@ function normalizeLegacyRecord(
   };
 }
 
-function ensureStoreFile(): void {
-  if (!fs.existsSync(STORE_DIR)) {
-    fs.mkdirSync(STORE_DIR, { recursive: true });
-  }
-  if (!fs.existsSync(STORE_FILE)) {
-    const seeded: StoredCertificateRecord[] = certificatesData.map((record) => ({
-      ...record,
-      signatureHash: signCertificate(record),
-    }));
-    fs.writeFileSync(STORE_FILE, JSON.stringify(seeded, null, 2), "utf-8");
-  }
-}
-
 function readAllStored(): StoredCertificateRecord[] {
-  ensureStoreFile();
-  const raw = fs.readFileSync(STORE_FILE, "utf-8");
-  const parsed = JSON.parse(raw) as Partial<StoredCertificateRecord>[];
-  return Array.isArray(parsed) ? parsed.map(normalizeLegacyRecord) : [];
+  try {
+    if (!fs.existsSync(STORE_DIR)) {
+      fs.mkdirSync(STORE_DIR, { recursive: true });
+    }
+    if (!fs.existsSync(STORE_FILE)) {
+      const seeded = globalForStore.__alQalamCertStore ?? seedRecords();
+      fs.writeFileSync(STORE_FILE, JSON.stringify(seeded, null, 2), "utf-8");
+      globalForStore.__alQalamCertStore = seeded;
+      return seeded;
+    }
+    const raw = fs.readFileSync(STORE_FILE, "utf-8");
+    const parsed = JSON.parse(raw) as Partial<StoredCertificateRecord>[];
+    const normalized = Array.isArray(parsed)
+      ? parsed.map(normalizeLegacyRecord)
+      : seedRecords();
+    globalForStore.__alQalamCertStore = normalized;
+    return normalized;
+  } catch (error) {
+    console.warn("Certificate store falling back to memory:", error);
+    if (!globalForStore.__alQalamCertStore) {
+      globalForStore.__alQalamCertStore = seedRecords();
+    }
+    return globalForStore.__alQalamCertStore;
+  }
 }
 
 function writeAllStored(records: StoredCertificateRecord[]): void {
-  ensureStoreFile();
-  fs.writeFileSync(STORE_FILE, JSON.stringify(records, null, 2), "utf-8");
+  globalForStore.__alQalamCertStore = records;
+  try {
+    if (!fs.existsSync(STORE_DIR)) {
+      fs.mkdirSync(STORE_DIR, { recursive: true });
+    }
+    fs.writeFileSync(STORE_FILE, JSON.stringify(records, null, 2), "utf-8");
+  } catch (error) {
+    console.warn("Could not write certificate store to disk:", error);
+  }
 }
 
 function toCertificate(stored: StoredCertificateRecord): Certificate {
@@ -140,7 +173,7 @@ export function findStoredCertificateByCode(
 export function createStoredCertificate(
   input: CreateCertificateInput
 ): Certificate {
-  const all = readAllStored();
+  const all = [...readAllStored()];
   const id = `cert-${randomUUID()}`;
   const certCode = generateUniqueCertCode(all);
   const now = new Date().toISOString();
@@ -186,7 +219,7 @@ export function updateStoredCertificateStatus(
   status: CertificateStatus,
   revokedReason?: string
 ): Certificate | undefined {
-  const all = readAllStored();
+  const all = [...readAllStored()];
   const index = all.findIndex((item) => item.certCode === certCode);
   if (index === -1) return undefined;
 

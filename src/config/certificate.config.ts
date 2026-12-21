@@ -52,6 +52,12 @@ export const certificateExams: ExamDefinition[] = [
   },
 ];
 
+const fallbackSiteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3000";
+
 export const certificateConfig = {
   academyId: "english-academy",
   academyBrandMain: "Al Qalam",
@@ -72,8 +78,7 @@ export const certificateConfig = {
     "The candidate demonstrated commendable effort and steady progress across all assessment components. Continued practice in spoken fluency and vocabulary range will support even stronger results.",
   /** Base URL encoded in QR codes. Set NEXT_PUBLIC_SITE_URL in production. */
   verificationBaseUrl:
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ??
-    "http://localhost:3000",
+    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || fallbackSiteUrl,
   verifyPath: "/verify",
 } as const;
 
