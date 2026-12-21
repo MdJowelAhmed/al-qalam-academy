@@ -15,7 +15,6 @@ import { PageHeader } from "@/components/shared/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { VerifyLookupForm } from "@/features/certificates/verify-lookup-form";
 import {
   normalizeCertCode,
   verifyCertificate,
@@ -73,10 +72,13 @@ export default async function VerifyResultPage({ params }: VerifyPageProps) {
   return (
     <>
       <PageHeader
-        eyebrow="Certificate Verification"
-        title="Verification Result"
-        description="Compare these details with the paper certificate. Every field must match."
-        breadcrumbs={[{ label: "Verify a Certificate", href: "/verify" }, { label: code }]}
+        eyebrow="Al Qalam English Academy"
+        title="Certificate Details"
+        description="Compare these details with the printed certificate. Every field should match."
+        breadcrumbs={[
+          { label: "Al Qalam English Academy", href: "/english-academy" },
+          { label: code },
+        ]}
       />
 
       <SectionWrapper containerSize="narrow">
@@ -166,15 +168,6 @@ export default async function VerifyResultPage({ params }: VerifyPageProps) {
           ) : (
             <InvalidState code={code} outcome={outcome} />
           )}
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-xl">Check another certificate</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <VerifyLookupForm />
-            </CardContent>
-          </Card>
 
           {(outcome.state === "valid" || outcome.state === "revoked") &&
             outcome.certificate.isPlaceholderData && (

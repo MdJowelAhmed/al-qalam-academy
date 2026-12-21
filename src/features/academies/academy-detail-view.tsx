@@ -244,16 +244,11 @@ export function AcademyDetailView({
                     <p className="text-muted-foreground">
                       Every certificate carries a QR code and a unique number that anyone can check online.
                     </p>
-                    <div className="flex flex-col gap-2">
-                      <Button asChild variant="default" className="w-full">
-                        <Link href="/admin/certificates">
-                          Issue &amp; Manage Certificates
-                        </Link>
-                      </Button>
-                      <Button asChild variant="outline" className="w-full">
-                        <Link href="/verify">Verify a Certificate</Link>
-                      </Button>
-                    </div>
+                    <Button asChild variant="default" className="w-full">
+                      <Link href="/admin/certificates">
+                        Issue &amp; Manage Certificates
+                      </Link>
+                    </Button>
                   </CardContent>
                 </Card>
               )}
