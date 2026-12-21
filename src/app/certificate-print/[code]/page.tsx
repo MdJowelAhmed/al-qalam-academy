@@ -51,9 +51,9 @@ export default async function CertificatePrintPage({ params }: PrintPageProps) {
       <div className="no-print sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur-md">
         <div className="layout-container-wide flex flex-wrap items-center justify-between gap-3 py-3">
           <Button asChild variant="ghost">
-            <Link href="/certificates/issue-preview">
+            <Link href="/admin/certificates">
               <ArrowLeft className="size-4" />
-              Back
+              Back to Certificates
             </Link>
           </Button>
           <p className="flex items-center gap-2 typography-caption text-muted-foreground">

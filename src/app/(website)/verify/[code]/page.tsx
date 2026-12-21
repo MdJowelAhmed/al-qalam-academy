@@ -180,7 +180,10 @@ export default async function VerifyResultPage({ params }: VerifyPageProps) {
             </CardContent>
           </Card>
 
-          <DemoDataBanner message="Preview mode: verification currently runs against sample records. Live records will come from the academy database in Phase 2." />
+          {(outcome.state === "valid" || outcome.state === "revoked") &&
+            outcome.certificate.isPlaceholderData && (
+              <DemoDataBanner message="Sample record: this is a placeholder certificate for testing the verification flow." />
+            )}
         </div>
       </SectionWrapper>
     </>

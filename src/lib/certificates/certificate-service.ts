@@ -1,15 +1,13 @@
-import { certificatesData } from "@/data/certificates";
-import { calculateCertificateResult } from "@/lib/certificates/grading";
 import {
-  signCertificate,
-  verifyCertificateSignature,
-} from "@/lib/certificates/signature";
-import type { Certificate, CertificateRecord } from "@/types/content";
+  findStoredCertificateByCode,
+  listStoredCertificates,
+} from "@/lib/certificates/certificate-store";
+import type { Certificate } from "@/types/content";
 
 /**
  * Server-only certificate data access.
- * Phase 2: replace the mock lookups with REST calls; the signature is then
- * stored at issue time instead of being computed here.
+ * Reads from the persistent certificate store so newly issued certificates are
+ * immediately verifiable at `/verify/[code]` and printable at `/certificate-print/[code]`.
  */
 
 export type VerificationOutcome =
@@ -28,39 +26,29 @@ export function isWellFormedCertCode(code: string): boolean {
   return CERT_CODE_PATTERN.test(code);
 }
 
-function enrich(record: CertificateRecord): Certificate {
-  return {
-    ...record,
-    ...calculateCertificateResult(record.exams),
-    // Mock stage: simulate the signature written at issue time.
-    signatureHash: signCertificate(record),
-  };
-}
-
 export function getCertificates(): Certificate[] {
-  return certificatesData.map(enrich);
+  return listStoredCertificates();
 }
 
 export function getCertificateByCode(rawCode: string): Certificate | undefined {
   const code = normalizeCertCode(rawCode);
-  const record = certificatesData.find((item) => item.certCode === code);
-  return record ? enrich(record) : undefined;
+  return findStoredCertificateByCode(code)?.certificate;
 }
 
 export function verifyCertificate(rawCode: string): VerificationOutcome {
   const code = normalizeCertCode(rawCode);
   if (!isWellFormedCertCode(code)) return { state: "not-found" };
 
-  const certificate = getCertificateByCode(code);
-  if (!certificate) return { state: "not-found" };
+  const found = findStoredCertificateByCode(code);
+  if (!found) return { state: "not-found" };
 
-  if (!verifyCertificateSignature(certificate, certificate.signatureHash)) {
+  if (!found.isSignatureValid) {
     return { state: "tampered" };
   }
 
-  if (certificate.status !== "ACTIVE") {
-    return { state: "revoked", certificate };
+  if (found.certificate.status !== "ACTIVE") {
+    return { state: "revoked", certificate: found.certificate };
   }
 
-  return { state: "valid", certificate };
+  return { state: "valid", certificate: found.certificate };
 }

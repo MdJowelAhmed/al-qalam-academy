@@ -8,6 +8,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { VerifyLookupForm } from "@/features/certificates/verify-lookup-form";
 import { getCertificates } from "@/lib/certificates/certificate-service";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Verify a Certificate",
   description:
@@ -36,7 +38,7 @@ const steps = [
 ];
 
 export default function VerifyIndexPage() {
-  const samples = getCertificates();
+  const samples = getCertificates().filter((cert) => cert.isPlaceholderData);
 
   return (
     <>

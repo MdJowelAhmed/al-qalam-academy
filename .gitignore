@@ -28,6 +28,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# local certificate store (auto-seeded on first run)
+/data/certificates.json
+
 # env files
 .env*
 !.env.example
