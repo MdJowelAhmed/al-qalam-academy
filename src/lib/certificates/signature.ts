@@ -26,8 +26,8 @@ function canonicalPayload(record: CertificateRecord): string {
     record.certCode,
     record.academyId,
     record.studentName.trim(),
-    record.courseTitle.trim(),
-    record.batchName.trim(),
+    record.fatherName.trim(),
+    record.dateOfBirth,
     record.issueDate,
     exams,
   ].join("|");

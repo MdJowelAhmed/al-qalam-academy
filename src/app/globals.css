@@ -103,15 +103,22 @@
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
 
-  /* Certificate (Print) Tokens — A4 Landscape */
-  --certificate-sheet-width: 297mm;
-  --certificate-sheet-height: 210mm;
-  --certificate-sheet-padding: 9mm;
-  --certificate-frame-inset: 4mm;
-  --certificate-qr-size: 26mm;
-  --certificate-preview-zoom-sm: 0.32;
-  --certificate-preview-zoom-md: 0.55;
-  --certificate-preview-zoom-lg: 0.62;
+  /* Certificate (Print) Tokens — A4 Portrait (Al Qalam Parchment & Olive Gold) */
+  --cert-paper: oklch(0.978 0.015 100);
+  --cert-tint: oklch(0.946 0.022 100);
+  --cert-olive: oklch(0.45 0.072 100);
+  --cert-olive-dark: oklch(0.35 0.062 100);
+  --cert-olive-foreground: oklch(0.99 0.005 100);
+  --cert-ink: oklch(0.22 0.022 100);
+  --cert-border: oklch(0.68 0.052 100);
+  --certificate-sheet-width: 210mm;
+  --certificate-sheet-height: 297mm;
+  --certificate-sheet-padding: 8mm;
+  --certificate-frame-inset: 3.5mm;
+  --certificate-qr-size: 24mm;
+  --certificate-preview-zoom-sm: 0.42;
+  --certificate-preview-zoom-md: 0.65;
+  --certificate-preview-zoom-lg: 0.78;
 }
 
 /* ==========================================================================
@@ -346,28 +353,71 @@
     transition-timing-function: var(--ease-standard);
   }
 
-  /* ---------------- Certificate Document ---------------- */
+  /* ---------------- Certificate Document (A4 Portrait Report Form) ---------------- */
 
   .certificate-sheet {
     position: relative;
     width: var(--certificate-sheet-width);
     height: var(--certificate-sheet-height);
     padding: var(--certificate-sheet-padding);
-    background-color: var(--card);
-    color: var(--card-foreground);
+    background-color: var(--cert-paper);
+    color: var(--cert-ink);
     box-shadow: var(--shadow-elevated);
     overflow: hidden;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
+    background-image: repeating-radial-gradient(
+      ellipse at 50% 50%,
+      transparent 0,
+      transparent 10px,
+      color-mix(in oklch, var(--cert-border) 11%, transparent) 10.5px,
+      transparent 11px
+    );
   }
 
   .certificate-frame {
     position: relative;
     height: 100%;
-    border: 2px solid var(--primary);
-    outline: 1px solid var(--accent);
-    outline-offset: calc(var(--certificate-frame-inset) * -1);
-    padding: calc(var(--certificate-frame-inset) * 2);
+    border: 2.5px solid var(--cert-border);
+    outline: 1.5px solid var(--cert-olive);
+    outline-offset: -5px;
+    padding: 8mm 10mm 7mm;
+    background-color: color-mix(in oklch, var(--cert-paper) 88%, transparent);
+  }
+
+  .certificate-ornate-inner {
+    position: absolute;
+    inset: 2.2mm;
+    border: 1px dashed color-mix(in oklch, var(--cert-olive) 45%, transparent);
+    pointer-events: none;
+  }
+
+  .certificate-olive-bg {
+    background-color: var(--cert-olive);
+    color: var(--cert-olive-foreground);
+  }
+
+  .certificate-tint-bg {
+    background-color: var(--cert-tint);
+  }
+
+  .certificate-olive-text {
+    color: var(--cert-olive-dark);
+  }
+
+  .certificate-border-color {
+    border-color: var(--cert-border);
+  }
+
+  .certificate-section-bar {
+    border-left: 3.5px solid var(--cert-olive);
+    padding-left: 3mm;
+    font-family: var(--font-sans);
+    font-size: 11pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cert-ink);
   }
 
   .certificate-qr {
@@ -385,55 +435,53 @@
     font-family: var(--font-sans);
     font-size: 8.5pt;
     font-weight: 600;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
   }
 
   .certificate-title {
-    font-family: var(--font-heading);
-    font-size: 25pt;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    line-height: 1.15;
-    text-transform: uppercase;
-  }
-
-  .certificate-name {
-    font-family: var(--font-heading);
-    font-size: 34pt;
-    font-weight: 700;
-    line-height: 1.1;
+    font-family: var(--font-sans);
+    font-size: 27pt;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
   }
 
   .certificate-subtitle {
+    font-family: var(--font-sans);
+    font-size: 14.5pt;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .certificate-serif {
     font-family: var(--font-heading);
-    font-size: 15pt;
-    font-weight: 600;
-    line-height: 1.25;
+    font-size: 11pt;
+    line-height: 1.45;
   }
 
   .certificate-body {
     font-family: var(--font-sans);
     font-size: 10.5pt;
-    line-height: 1.5;
+    line-height: 1.45;
   }
 
   .certificate-small {
     font-family: var(--font-sans);
     font-size: 8.5pt;
-    line-height: 1.4;
+    line-height: 1.35;
   }
 
   .certificate-stat {
     font-family: var(--font-heading);
-    font-size: 18pt;
+    font-size: 22pt;
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 1;
   }
 
   .certificate-watermark {
     font-family: var(--font-heading);
-    font-size: 96pt;
+    font-size: 84pt;
     font-weight: 700;
     letter-spacing: 0.1em;
   }
@@ -456,11 +504,11 @@
 }
 
 /* ==========================================================================
-   PRINT RULES — exact A4 landscape, one sheet per page
+   PRINT RULES — exact A4 portrait, single certificate page
    ========================================================================== */
 
 @page {
-  size: A4 landscape;
+  size: A4 portrait;
   margin: 0;
 }
 

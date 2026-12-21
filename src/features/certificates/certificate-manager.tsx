@@ -34,7 +34,6 @@ import {
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -48,8 +47,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import {
-  buildVerificationUrl,
   certificateConfig,
   certificateExams,
   SCORE_STEP,
@@ -70,7 +69,6 @@ interface IssuedBundle {
 
 interface CertificateManagerProps {
   initialCertificates: Certificate[];
-  institutionName: string;
   defaultIssueDate: string;
 }
 
@@ -94,7 +92,6 @@ function downloadSvgFile(svgMarkup: string, filename: string): void {
 
 export function CertificateManager({
   initialCertificates,
-  institutionName,
   defaultIssueDate,
 }: CertificateManagerProps) {
   const [certificates, setCertificates] =
@@ -107,7 +104,6 @@ export function CertificateManager({
 
   // Table filters
   const [searchQuery, setSearchQuery] = React.useState("");
-  const [batchFilter, setBatchFilter] = React.useState("all");
   const [statusFilter, setStatusFilter] = React.useState("all");
 
   const form = useForm<CreateCertificateFormValues>({
@@ -115,10 +111,10 @@ export function CertificateManager({
     mode: "onChange",
     defaultValues: {
       studentName: "",
-      studentRef: "",
-      courseTitle: certificateConfig.defaultCourseTitle,
-      batchName: "",
+      fatherName: "",
+      dateOfBirth: "",
       issueDate: defaultIssueDate,
+      examinerRemarks: "",
       scores: emptyScores(),
     },
   });
@@ -136,24 +132,18 @@ export function CertificateManager({
     Number.isFinite(exam.score)
   ).length;
 
-  const uniqueBatches = React.useMemo(() => {
-    const set = new Set(certificates.map((c) => c.batchName).filter(Boolean));
-    return Array.from(set).sort();
-  }, [certificates]);
-
   const filteredCertificates = React.useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return certificates.filter((cert) => {
-      if (batchFilter !== "all" && cert.batchName !== batchFilter) return false;
       if (statusFilter !== "all" && cert.status !== statusFilter) return false;
       if (!q) return true;
       return (
         cert.studentName.toLowerCase().includes(q) ||
-        cert.certCode.toLowerCase().includes(q) ||
-        cert.batchName.toLowerCase().includes(q)
+        cert.fatherName.toLowerCase().includes(q) ||
+        cert.certCode.toLowerCase().includes(q)
       );
     });
-  }, [certificates, searchQuery, batchFilter, statusFilter]);
+  }, [certificates, searchQuery, statusFilter]);
 
   async function onSubmit(data: CreateCertificateFormValues) {
     setIsSubmitting(true);
@@ -183,13 +173,12 @@ export function CertificateManager({
         description: `Unique QR code created for ${created.studentName}.`,
       });
 
-      // Keep batch, course, and issue date filled for fast batch entry (every 40 days).
       form.reset({
         studentName: "",
-        studentRef: "",
-        courseTitle: data.courseTitle,
-        batchName: data.batchName,
+        fatherName: "",
+        dateOfBirth: "",
         issueDate: data.issueDate,
+        examinerRemarks: "",
         scores: emptyScores(),
       });
     } catch {
@@ -279,24 +268,22 @@ export function CertificateManager({
     ? {
         certCode: issuedBundle.certificate.certCode,
         studentName: issuedBundle.certificate.studentName,
-        studentRef: issuedBundle.certificate.studentRef,
-        courseTitle: issuedBundle.certificate.courseTitle,
-        batchName: issuedBundle.certificate.batchName,
+        fatherName: issuedBundle.certificate.fatherName,
+        dateOfBirth: issuedBundle.certificate.dateOfBirth,
         issueDate: issuedBundle.certificate.issueDate,
+        examinerRemarks: issuedBundle.certificate.examinerRemarks,
         status: issuedBundle.certificate.status,
         exams: issuedBundle.certificate.exams,
         result: issuedBundle.certificate,
-        fingerprint: issuedBundle.certificate.signatureHash
-          .slice(0, 12)
-          .toUpperCase(),
       }
     : {
         certCode: `${certificateConfig.codePrefix}-26-NEW`,
-        studentName: values.studentName || "Student Name",
-        studentRef: values.studentRef,
-        courseTitle: values.courseTitle || certificateConfig.defaultCourseTitle,
-        batchName: values.batchName || "",
+        studentName: values.studentName || "Candidate Name",
+        fatherName: values.fatherName || "Father's Name",
+        dateOfBirth: values.dateOfBirth || "",
         issueDate: values.issueDate || defaultIssueDate,
+        examinerRemarks:
+          values.examinerRemarks?.trim() || certificateConfig.defaultRemarks,
         status: "PREVIEW",
         exams: liveExams,
         result: liveResult,
@@ -309,11 +296,10 @@ export function CertificateManager({
         <CardHeader>
           <CardTitle>Issue New Student Certificate</CardTitle>
           <CardDescription>
-            Enter the student&apos;s name, batch, and 5 exam scores (out of{" "}
-            {formatScore(certificateExams[0].maxScore)} each). Submitting creates
-            a unique certificate code and scannable QR code immediately. Batch,
-            course, and date stay filled so you can issue an entire 40-day batch
-            rapidly.
+            Enter the candidate&apos;s name, father&apos;s name, date of birth,
+            and 5 exam scores (out of {formatScore(certificateExams[0].maxScore)}{" "}
+            each). Submitting generates a unique certificate number and scannable
+            QR code immediately.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -329,12 +315,9 @@ export function CertificateManager({
                   name="studentName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Student Full Name *</FormLabel>
+                      <FormLabel>Candidate Name *</FormLabel>
                       <FormControl>
-                        <Input
-                          placeholder="e.g. Abdullah Al Mamun"
-                          {...field}
-                        />
+                        <Input placeholder="e.g. Ismail" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -342,66 +325,49 @@ export function CertificateManager({
                 />
                 <FormField
                   control={form.control}
-                  name="studentRef"
+                  name="fatherName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Student ID / Phone *</FormLabel>
+                      <FormLabel>Father&apos;s Name *</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g. 01712-345678" {...field} />
+                        <Input placeholder="e.g. Md. Abdul Karim" {...field} />
                       </FormControl>
-                      <FormDescription>
-                        Automatically masked on the public QR verification page.
-                      </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
                 <FormField
                   control={form.control}
-                  name="courseTitle"
+                  name="dateOfBirth"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Course / Curriculum *</FormLabel>
+                      <FormLabel>Date of Birth *</FormLabel>
                       <FormControl>
-                        <Input {...field} />
+                        <Input type="date" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <FormField
-                    control={form.control}
-                    name="batchName"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Batch Name *</FormLabel>
-                        <FormControl>
-                          <Input placeholder="e.g. Batch 09 — Morning" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="issueDate"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Issue Date *</FormLabel>
-                        <FormControl>
-                          <Input type="date" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
+                <FormField
+                  control={form.control}
+                  name="issueDate"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Date of Test / Issue *</FormLabel>
+                      <FormControl>
+                        <Input type="date" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               </div>
 
               <fieldset className="space-y-3">
                 <legend className="typography-h4 text-foreground">
-                  5 Exam Scores (out of {formatScore(certificateExams[0].maxScore)} each)
+                  5 Exam Band Scores (out of{" "}
+                  {formatScore(certificateExams[0].maxScore)} each)
                 </legend>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
                   {certificateExams.map((exam) => (
@@ -444,11 +410,28 @@ export function CertificateManager({
                 </div>
               </fieldset>
 
-              {/* Live Auto-Calculated Overall Grade */}
+              <FormField
+                control={form.control}
+                name="examinerRemarks"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Examiner&apos;s Remarks (Optional)</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        placeholder="Leave blank to use the standard academic remarks..."
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              {/* Live Auto-Calculated Overall Band Score */}
               <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-primary/25 bg-primary/5 p-4">
                 <div>
                   <div className="typography-caption text-muted-foreground">
-                    Overall Grade (5-exam average, nearest 0.5)
+                    Overall Band Score (5-exam average, nearest 0.5)
                   </div>
                   <div
                     className={cn(
@@ -504,10 +487,7 @@ export function CertificateManager({
                 <Badge variant="success">QR Active</Badge>
               </div>
               <p className="typography-caption text-muted-foreground">
-                Scanning this QR code opens:{" "}
-                <span className="font-mono text-foreground">
-                  {buildVerificationUrl(issuedBundle.certificate.certCode)}
-                </span>
+                Ready to print as A4 Portrait PDF or scan with any phone camera.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -525,7 +505,7 @@ export function CertificateManager({
                   target="_blank"
                 >
                   <ExternalLink className="size-4" />
-                  Open Verify Page
+                  Open Details Page
                 </Link>
               </Button>
               <Button
@@ -555,7 +535,6 @@ export function CertificateManager({
             <CertificateFront
               data={activePreviewData}
               qrSvg={issuedBundle?.qrSvg}
-              institutionName={institutionName}
             />
           </div>
         </div>
@@ -569,7 +548,7 @@ export function CertificateManager({
               Issued Certificates ({filteredCertificates.length})
             </h2>
             <p className="typography-small text-muted-foreground">
-              Every certificate has a unique code and QR verification URL.
+              Every certificate has a unique code and QR verification link.
             </p>
           </div>
 
@@ -579,24 +558,10 @@ export function CertificateManager({
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search student or code..."
-                className="pl-9 sm:w-60"
+                placeholder="Search name, father, or code..."
+                className="pl-9 sm:w-64"
               />
             </div>
-
-            <Select value={batchFilter} onValueChange={setBatchFilter}>
-              <SelectTrigger className="sm:w-48">
-                <SelectValue placeholder="All batches" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All batches</SelectItem>
-                {uniqueBatches.map((batch) => (
-                  <SelectItem key={batch} value={batch}>
-                    {batch}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
 
             <Select value={statusFilter} onValueChange={setStatusFilter}>
               <SelectTrigger className="sm:w-36">
@@ -621,13 +586,16 @@ export function CertificateManager({
                       Certificate No.
                     </th>
                     <th scope="col" className="px-4 py-3 font-semibold">
-                      Student
+                      Candidate
                     </th>
                     <th scope="col" className="px-4 py-3 font-semibold">
-                      Batch
+                      Father&apos;s Name
                     </th>
                     <th scope="col" className="px-4 py-3 font-semibold">
-                      Issued
+                      Date of Birth
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-semibold">
+                      Date of Test
                     </th>
                     <th scope="col" className="px-4 py-3 font-semibold">
                       Overall Grade
@@ -647,7 +615,7 @@ export function CertificateManager({
                   {filteredCertificates.length === 0 ? (
                     <tr>
                       <td
-                        colSpan={7}
+                        colSpan={8}
                         className="px-4 py-10 text-center text-muted-foreground"
                       >
                         No certificates match your search filter.
@@ -665,7 +633,10 @@ export function CertificateManager({
                             {cert.studentName}
                           </td>
                           <td className="px-4 py-3 text-muted-foreground">
-                            {cert.batchName}
+                            {cert.fatherName}
+                          </td>
+                          <td className="px-4 py-3 text-muted-foreground">
+                            {formatDisplayDate(cert.dateOfBirth)}
                           </td>
                           <td className="px-4 py-3 text-muted-foreground">
                             {formatDisplayDate(cert.issueDate)}
@@ -687,7 +658,7 @@ export function CertificateManager({
                               <Button asChild size="sm" variant="outline">
                                 <Link href={`/verify/${cert.certCode}`}>
                                   <ShieldCheck className="size-4" />
-                                  Verify
+                                  Details
                                 </Link>
                               </Button>
                               <Button asChild size="sm">

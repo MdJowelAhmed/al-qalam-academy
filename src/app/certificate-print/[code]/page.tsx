@@ -10,8 +10,6 @@ import { Button } from "@/components/ui/button";
 import { PrintButton } from "@/features/certificates/print-button";
 import { getCertificateByCode } from "@/lib/certificates/certificate-service";
 import { generateVerificationQrSvg } from "@/lib/certificates/qr";
-import { shortFingerprint } from "@/lib/certificates/signature";
-import { getSiteConfig } from "@/lib/data-service";
 
 export const dynamic = "force-dynamic";
 
@@ -29,20 +27,18 @@ export default async function CertificatePrintPage({ params }: PrintPageProps) {
   const certificate = getCertificateByCode(code);
   if (!certificate) notFound();
 
-  const site = getSiteConfig();
   const qrSvg = await generateVerificationQrSvg(certificate.certCode);
 
   const data: CertificateDocumentData = {
     certCode: certificate.certCode,
     studentName: certificate.studentName,
-    studentRef: certificate.studentRef,
-    courseTitle: certificate.courseTitle,
-    batchName: certificate.batchName,
+    fatherName: certificate.fatherName,
+    dateOfBirth: certificate.dateOfBirth,
     issueDate: certificate.issueDate,
+    examinerRemarks: certificate.examinerRemarks,
     status: certificate.status,
     exams: certificate.exams,
     result: certificate,
-    fingerprint: shortFingerprint(certificate.signatureHash),
   };
 
   return (
@@ -57,14 +53,14 @@ export default async function CertificatePrintPage({ params }: PrintPageProps) {
           </Button>
           <p className="flex items-center gap-2 typography-caption text-muted-foreground">
             <Info className="size-4 text-info" aria-hidden="true" />
-            In the print dialog choose A4, Landscape, margins &quot;None&quot; and enable background graphics.
+            In the print dialog choose A4, Portrait, margins &quot;None&quot; and enable background graphics.
           </p>
           <PrintButton />
         </div>
       </div>
 
       <div className="flex flex-col items-center gap-8 overflow-x-auto py-8 print-reset">
-        <CertificateFront data={data} qrSvg={qrSvg} institutionName={site.institutionName} />
+        <CertificateFront data={data} qrSvg={qrSvg} />
       </div>
     </div>
   );

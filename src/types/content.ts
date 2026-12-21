@@ -203,10 +203,10 @@ export interface CertificateRecord {
   certCode: string;
   academyId: AcademyId;
   studentName: string;
-  studentRef: string;
-  courseTitle: string;
-  batchName: string;
+  fatherName: string;
+  dateOfBirth: string;
   issueDate: string;
+  examinerRemarks: string;
   status: CertificateStatus;
   revokedReason?: string;
   exams: CertificateExamScore[];

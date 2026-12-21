@@ -10,20 +10,27 @@ const scoreField = (max: number) =>
     .number({ invalid_type_error: "Enter a valid number" })
     .min(0, "Score can't be negative")
     .max(max, `Maximum score is ${max}`)
-    .refine((value) => Number.isInteger(Math.round((value / SCORE_STEP) * 1000) / 1000), {
-      message: `Use steps of ${SCORE_STEP} (e.g. 7 or 7.5)`,
-    });
+    .refine(
+      (value) => Number.isInteger(Math.round((value / SCORE_STEP) * 1000) / 1000),
+      {
+        message: `Use steps of ${SCORE_STEP} (e.g. 6.5 or 7)`,
+      }
+    );
 
 const scoresShape = Object.fromEntries(
   certificateExams.map((exam) => [exam.key, scoreField(exam.maxScore)])
 ) as Record<ExamKey, ReturnType<typeof scoreField>>;
 
 export const createCertificateSchema = z.object({
-  studentName: z.string().trim().min(2, "Enter the student's full name"),
-  studentRef: z.string().trim().min(4, "Enter a student ID or phone number"),
-  courseTitle: z.string().trim().min(3, "Enter the course title"),
-  batchName: z.string().trim().min(1, "Enter the batch name"),
-  issueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a valid issue date"),
+  studentName: z.string().trim().min(2, "Enter the candidate's full name"),
+  fatherName: z.string().trim().min(2, "Enter father's name"),
+  dateOfBirth: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a valid date of birth"),
+  issueDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a valid date of test / issue"),
+  examinerRemarks: z.string().trim().max(500, "Keep remarks under 500 characters").optional(),
   scores: z.object(scoresShape),
 });
 

@@ -22,7 +22,6 @@ import type {
 /**
  * File-backed persistent certificate repository (`data/certificates.json`).
  * Persists newly issued certificates across reloads and restarts.
- * In Phase 2, swap only this file to read/write MongoDB or PostgreSQL.
  */
 
 const STORE_DIR = path.join(process.cwd(), "data");
@@ -30,6 +29,39 @@ const STORE_FILE = path.join(STORE_DIR, "certificates.json");
 
 interface StoredCertificateRecord extends CertificateRecord {
   signatureHash: string;
+}
+
+function normalizeLegacyRecord(
+  raw: Partial<StoredCertificateRecord> & {
+    studentRef?: string;
+    batchName?: string;
+  }
+): StoredCertificateRecord {
+  const record: CertificateRecord = {
+    id: raw.id ?? `cert-${randomUUID()}`,
+    certCode: raw.certCode ?? "AQEA-26-000000",
+    academyId: raw.academyId ?? certificateConfig.academyId,
+    studentName: raw.studentName ?? "Unknown Candidate",
+    fatherName: raw.fatherName ?? "To be updated",
+    dateOfBirth: raw.dateOfBirth ?? "2010-01-01",
+    issueDate: raw.issueDate ?? new Date().toISOString().slice(0, 10),
+    examinerRemarks: raw.examinerRemarks ?? certificateConfig.defaultRemarks,
+    status: raw.status ?? "ACTIVE",
+    revokedReason: raw.revokedReason,
+    exams: raw.exams ?? [],
+    createdAt: raw.createdAt ?? new Date().toISOString(),
+    updatedAt: raw.updatedAt ?? new Date().toISOString(),
+    isPlaceholderData: raw.isPlaceholderData ?? false,
+  };
+
+  // Re-sign legacy records that didn't have fatherName/dateOfBirth previously.
+  const needsResign = !raw.fatherName || !raw.dateOfBirth || !raw.signatureHash;
+  return {
+    ...record,
+    signatureHash: needsResign
+      ? signCertificate(record)
+      : (raw.signatureHash as string),
+  };
 }
 
 function ensureStoreFile(): void {
@@ -48,8 +80,8 @@ function ensureStoreFile(): void {
 function readAllStored(): StoredCertificateRecord[] {
   ensureStoreFile();
   const raw = fs.readFileSync(STORE_FILE, "utf-8");
-  const parsed = JSON.parse(raw) as StoredCertificateRecord[];
-  return Array.isArray(parsed) ? parsed : [];
+  const parsed = JSON.parse(raw) as Partial<StoredCertificateRecord>[];
+  return Array.isArray(parsed) ? parsed.map(normalizeLegacyRecord) : [];
 }
 
 function writeAllStored(records: StoredCertificateRecord[]): void {
@@ -79,20 +111,12 @@ function generateUniqueCertCode(existing: StoredCertificateRecord[]): string {
   throw new Error("Could not generate a unique certificate code.");
 }
 
-export function maskStudentRef(rawRef: string): string {
-  const trimmed = rawRef.trim();
-  if (trimmed.length <= 4) return trimmed;
-  const visibleStart = trimmed.slice(0, Math.min(5, trimmed.length - 3));
-  const visibleEnd = trimmed.slice(-3);
-  return `${visibleStart}-XXX-${visibleEnd}`;
-}
-
 export interface CreateCertificateInput {
   studentName: string;
-  studentRef: string;
-  courseTitle: string;
-  batchName: string;
+  fatherName: string;
+  dateOfBirth: string;
   issueDate: string;
+  examinerRemarks?: string;
   scores: Record<ExamKey, number>;
 }
 
@@ -134,10 +158,11 @@ export function createStoredCertificate(
     certCode,
     academyId: certificateConfig.academyId,
     studentName: input.studentName.trim(),
-    studentRef: maskStudentRef(input.studentRef),
-    courseTitle: input.courseTitle.trim(),
-    batchName: input.batchName.trim(),
+    fatherName: input.fatherName.trim(),
+    dateOfBirth: input.dateOfBirth,
     issueDate: input.issueDate,
+    examinerRemarks:
+      input.examinerRemarks?.trim() || certificateConfig.defaultRemarks,
     status: "ACTIVE",
     exams,
     createdAt: now,

@@ -1,7 +1,7 @@
 /**
- * Centralized Certificate & Transcript Configuration
- * Exam definitions, score scale, grade bands, code format and verification URL
- * live here so the scale or grading policy can change without touching UI code.
+ * Centralized Certificate & Report Form Configuration
+ * Exam definitions, score scale, academy header details and verification URL
+ * live here so any change updates the certificate globally.
  */
 
 export type ExamKey = "VERB_VOCAB" | "TENSE" | "SPOKEN_1" | "SPOKEN_2" | "SPEECH";
@@ -13,14 +13,7 @@ export interface ExamDefinition {
   maxScore: number;
 }
 
-export interface GradeBand {
-  grade: string;
-  label: string;
-  minPercentage: number;
-  isPass: boolean;
-}
-
-/** Score input step (e.g. 7, 7.5). */
+/** Score input step (e.g. 6, 6.5, 7, 7.5). */
 export const SCORE_STEP = 0.5;
 
 /** Default per-exam maximum. Change here to rescale every exam at once. */
@@ -59,21 +52,24 @@ export const certificateExams: ExamDefinition[] = [
   },
 ];
 
-/** Ordered highest → lowest. The first band whose minimum is met wins. */
-export const gradeBands: GradeBand[] = [
-  { grade: "A+", label: "Outstanding", minPercentage: 85, isPass: true },
-  { grade: "A", label: "Excellent", minPercentage: 75, isPass: true },
-  { grade: "B+", label: "Very Good", minPercentage: 65, isPass: true },
-  { grade: "B", label: "Good", minPercentage: 50, isPass: true },
-  { grade: "F", label: "Needs Review", minPercentage: 0, isPass: false },
-];
-
 export const certificateConfig = {
   academyId: "english-academy",
-  title: "Certificate of Achievement",
-  defaultCourseTitle: "Intensive Spoken & Grammar Curriculum",
-  codePrefix: "ENG",
-  directorTitle: "Director, Al Qalam English Academy",
+  academyBrandMain: "Al Qalam",
+  academyBrandSub: "English Academy",
+  academyTagline: "Today's Learner, Tomorrow's Leader",
+  academyAddressLines: [
+    "South Keraniganj, Hasnabad",
+    "Bashundhara Riverview, Dhaka.",
+  ],
+  academyPhone: "01868154272",
+  reportBoxLine1: "ACADEMIC ASSESSMENT",
+  reportBoxLine2: "REPORT FORM",
+  codePrefix: "AQEA",
+  authorizedByTitle: "Principal, Madrasatul Qalam",
+  footerNote:
+    "Note: This is an official academic performance report issued by Al Qalam English Academy to evaluate and motivate students.",
+  defaultRemarks:
+    "The candidate demonstrated commendable effort and steady progress across all assessment components. Continued practice in spoken fluency and vocabulary range will support even stronger results.",
   /** Base URL encoded in QR codes. Set NEXT_PUBLIC_SITE_URL in production. */
   verificationBaseUrl:
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ??
