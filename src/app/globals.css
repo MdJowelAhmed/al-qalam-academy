@@ -120,7 +120,7 @@
   --certificate-sheet-width: 210mm;
   --certificate-sheet-height: 297mm;
   --certificate-sheet-padding: 6mm;
-  --certificate-qr-size: 23mm;
+  --certificate-qr-size: 20mm;
   --certificate-preview-zoom-sm: 0.42;
   --certificate-preview-zoom-md: 0.65;
   --certificate-preview-zoom-lg: 0.78;
@@ -376,7 +376,8 @@
   .certificate-frame {
     position: relative;
     height: 100%;
-    padding: 13mm 14mm 11mm;
+    padding: 14mm 15mm 14mm;
+    overflow: hidden;
   }
 
   .certificate-olive-bg {
@@ -459,8 +460,14 @@
 
   .certificate-serif-sm {
     font-family: var(--font-cert-serif);
-    font-size: 9pt;
-    line-height: 1.35;
+    font-size: 8.5pt;
+    line-height: 1.3;
+  }
+
+  .certificate-note {
+    font-family: var(--font-cert-serif);
+    font-size: 7.75pt;
+    line-height: 1.25;
   }
 
   .certificate-body {

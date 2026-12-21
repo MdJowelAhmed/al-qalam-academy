@@ -97,16 +97,16 @@ export function CertificateFront({ data, qrSvg, className }: SheetProps) {
 
       {/* Main Content Area inside the Ornate Frame */}
       <div className="certificate-frame relative z-10 flex flex-col justify-between">
-        <div className="space-y-4">
+        <div className="space-y-3">
           {/* Header: Al Qalam Open-Book Emblem + Academy Identity + Dark Olive Report Box */}
-          <header className="flex items-start justify-between gap-4 pt-2">
+          <header className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-3">
-              <div className="pt-1">
+              <div className="pt-0.5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/images/al-qalam-logo.png"
                   alt="Al Qalam English Academy Logo"
-                  className="h-18 w-21 shrink-0 object-contain"
+                  className="h-16 w-20 shrink-0 object-contain"
                 />
               </div>
               <div className="space-y-0.5">
@@ -128,14 +128,14 @@ export function CertificateFront({ data, qrSvg, className }: SheetProps) {
               </div>
             </div>
 
-            <div className="certificate-olive-bg certificate-report-box mt-2 shrink-0 px-5 py-4 text-right">
+            <div className="certificate-olive-bg certificate-report-box mt-1 shrink-0 px-5 py-3 text-right">
               <div>{certificateConfig.reportBoxLine1}</div>
               <div>{certificateConfig.reportBoxLine2}</div>
             </div>
           </header>
 
           {/* Meta Bar: Certificate No & Date of Test */}
-          <div className="flex items-center justify-between border-y certificate-border-color certificate-tint-bg px-3 py-2 certificate-serif italic text-foreground">
+          <div className="flex items-center justify-between border-y certificate-border-color certificate-tint-bg px-3 py-1.5 certificate-serif italic text-foreground">
             <div>
               Certificate No:{" "}
               <span className="font-normal">{data.certCode}</span>
@@ -149,9 +149,9 @@ export function CertificateFront({ data, qrSvg, className }: SheetProps) {
           </div>
 
           {/* Section 1: CANDIDATE DETAILS */}
-          <section className="space-y-3 pt-1">
+          <section className="space-y-2">
             <div className="certificate-section-bar">Candidate Details</div>
-            <dl className="grid grid-cols-12 gap-y-2 px-4 certificate-serif">
+            <dl className="grid grid-cols-12 gap-y-1.5 px-4 certificate-serif">
               <dt className="col-span-4 italic text-foreground/90">
                 Candidate Name:
               </dt>
@@ -176,7 +176,7 @@ export function CertificateFront({ data, qrSvg, className }: SheetProps) {
           </section>
 
           {/* Section 2: ASSESSMENT CRITERIA BREAKDOWN */}
-          <section className="space-y-3 pt-1">
+          <section className="space-y-2">
             <div className="certificate-section-bar">
               Assessment Criteria Breakdown
             </div>
@@ -187,13 +187,13 @@ export function CertificateFront({ data, qrSvg, className }: SheetProps) {
                   <tr className="certificate-olive-bg">
                     <th
                       scope="col"
-                      className="px-4 py-2 text-left font-normal italic"
+                      className="px-4 py-1.5 text-left font-normal italic"
                     >
                       Assessment Criteria
                     </th>
                     <th
                       scope="col"
-                      className="w-48 px-4 py-2 text-center font-normal italic"
+                      className="w-48 px-4 py-1.5 text-center font-normal italic"
                     >
                       Band Score (Out of 9.0)
                     </th>
@@ -205,10 +205,10 @@ export function CertificateFront({ data, qrSvg, className }: SheetProps) {
                       key={exam.examKey}
                       className="border-t certificate-border-color"
                     >
-                      <td className="px-4 py-2 italic text-foreground">
+                      <td className="px-4 py-1.5 italic text-foreground">
                         {exam.examLabel}
                       </td>
-                      <td className="px-4 py-2 text-center font-bold text-foreground tabular-nums">
+                      <td className="px-4 py-1.5 text-center font-bold text-foreground tabular-nums">
                         {Number.isFinite(exam.score)
                           ? exam.score.toFixed(1)
                           : "—"}
@@ -220,11 +220,11 @@ export function CertificateFront({ data, qrSvg, className }: SheetProps) {
             </div>
 
             {/* OVERALL BAND SCORE BOX */}
-            <div className="flex items-center justify-between border certificate-border-color px-4 py-2.5">
+            <div className="flex items-center justify-between border certificate-border-color px-4 py-2">
               <div className="certificate-overall-label text-foreground">
                 Overall Band Score
               </div>
-              <div className="certificate-olive-bg min-w-36 px-7 py-2 text-center">
+              <div className="certificate-olive-bg min-w-36 px-7 py-1.5 text-center">
                 <span className="certificate-stat tabular-nums">
                   {formatScore(result.overallBand)}
                 </span>
@@ -233,9 +233,9 @@ export function CertificateFront({ data, qrSvg, className }: SheetProps) {
           </section>
 
           {/* Section 3: EXAMINER'S REMARKS */}
-          <section className="space-y-3 pt-1">
+          <section className="space-y-2">
             <div className="certificate-section-bar">Examiner&apos;s Remarks</div>
-            <div className="border certificate-border-color certificate-tint-bg px-5 py-3.5 certificate-serif italic text-foreground/90">
+            <div className="border certificate-border-color certificate-tint-bg px-4 py-2.5 certificate-serif italic text-foreground/90">
               &ldquo;
               {data.examinerRemarks?.trim() || certificateConfig.defaultRemarks}
               &rdquo;
@@ -244,7 +244,7 @@ export function CertificateFront({ data, qrSvg, className }: SheetProps) {
         </div>
 
         {/* Footer: Clean Scannable QR Code + Signature Block + Fine Bottom Note */}
-        <footer className="space-y-3 pt-3">
+        <footer className="space-y-2 pt-2">
           <div className="flex items-end justify-between gap-6">
             <QrBlock qrSvg={qrSvg} certCode={data.certCode} />
 
@@ -261,7 +261,7 @@ export function CertificateFront({ data, qrSvg, className }: SheetProps) {
             </div>
           </div>
 
-          <p className="pt-1 text-center certificate-serif-sm italic text-foreground/75">
+          <p className="text-center certificate-note italic text-foreground/75">
             {certificateConfig.footerNote}
           </p>
         </footer>

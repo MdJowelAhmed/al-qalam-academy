@@ -270,7 +270,7 @@ export function AuthorizedSignatureFlourish() {
     <svg
       aria-hidden="true"
       viewBox="0 0 180 54"
-      className="mx-auto h-11 w-36"
+      className="mx-auto h-9 w-32"
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
