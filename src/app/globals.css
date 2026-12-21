@@ -380,6 +380,64 @@
     height: 100%;
   }
 
+  /* Fixed (pt) type scale so print output never depends on viewport width */
+  .certificate-kicker {
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .certificate-title {
+    font-family: var(--font-heading);
+    font-size: 25pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  .certificate-name {
+    font-family: var(--font-heading);
+    font-size: 34pt;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .certificate-subtitle {
+    font-family: var(--font-heading);
+    font-size: 15pt;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .certificate-body {
+    font-family: var(--font-sans);
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  .certificate-small {
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    line-height: 1.4;
+  }
+
+  .certificate-stat {
+    font-family: var(--font-heading);
+    font-size: 18pt;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .certificate-watermark {
+    font-family: var(--font-heading);
+    font-size: 96pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
   .certificate-preview-scale {
     zoom: var(--certificate-preview-zoom-sm);
   }
