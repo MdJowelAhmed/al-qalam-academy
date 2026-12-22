@@ -287,22 +287,24 @@ export function AcademyDetailView({
       </SectionWrapper>
 
       {/* Academy-Specific Programs */}
-      <SectionWrapper surface="subtle">
-        <SectionHeading
-          eyebrow={`${academy.shortName} Curriculum`}
-          title={`Programs at ${academy.name}`}
-          description={`Structured academic tracks offered exclusively within ${academy.name}.`}
-        />
-        <div className={layoutConfig.grid.twoCol}>
-          {programs.map((program) => (
-            <ProgramCard
-              key={program.id}
-              program={program}
-              showAcademyBadge={false}
-            />
-          ))}
-        </div>
-      </SectionWrapper>
+      {programs.length > 0 && (
+        <SectionWrapper surface="subtle">
+          <SectionHeading
+            eyebrow={`${academy.shortName} Curriculum`}
+            title={`Programs at ${academy.name}`}
+            description={`Structured academic tracks offered exclusively within ${academy.name}.`}
+          />
+          <div className={layoutConfig.grid.twoCol}>
+            {programs.map((program) => (
+              <ProgramCard
+                key={program.id}
+                program={program}
+                showAcademyBadge={false}
+              />
+            ))}
+          </div>
+        </SectionWrapper>
+      )}
 
       {/* Who This Course Is For ("কাদের জন্য আমাদের এই কোর্স?") */}
       {audienceItems && audienceItems.length > 0 && (

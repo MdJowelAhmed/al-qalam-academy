@@ -7,7 +7,6 @@ import {
   getCampusFacilities,
   getCourseAudience,
   getLearningJourneySteps,
-  getPrograms,
   getStudentReviews,
   getTeachers,
 } from "@/lib/data-service";
@@ -22,7 +21,6 @@ export default function EnglishAcademyPage() {
   const academy = getAcademyById("english-academy");
   if (!academy) notFound();
 
-  const programs = getPrograms("english-academy");
   const teachers = getTeachers("english-academy");
   const reviews = getStudentReviews("english-academy");
   const journeySteps = getLearningJourneySteps("english-academy");
@@ -33,7 +31,7 @@ export default function EnglishAcademyPage() {
   return (
     <AcademyDetailView
       academy={academy}
-      programs={programs}
+      programs={[]}
       teachers={teachers}
       reviews={reviews}
       journeySteps={journeySteps}
