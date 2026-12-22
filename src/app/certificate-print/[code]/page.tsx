@@ -7,6 +7,7 @@ import {
   type CertificateDocumentData,
 } from "@/components/certificates/certificate-document";
 import { Button } from "@/components/ui/button";
+import { certFontVariablesClassName } from "@/config/typography.config";
 import { CertificateExportActions } from "@/features/certificates/certificate-export-actions";
 import { getCertificateByCode } from "@/lib/certificates/certificate-service";
 import { generateVerificationQrSvg } from "@/lib/certificates/qr";
@@ -42,7 +43,7 @@ export default async function CertificatePrintPage({ params }: PrintPageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-muted print-reset">
+    <div className={`min-h-screen bg-muted print-reset ${certFontVariablesClassName}`}>
       <div className="no-print sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur-md">
         <div className="layout-container-wide flex flex-wrap items-center justify-between gap-3 py-3">
           <Button asChild variant="ghost">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { PageHeader } from "@/components/shared/page-header";
+import { certFontVariablesClassName } from "@/config/typography.config";
 import { CertificateManager } from "@/features/certificates/certificate-manager";
 import { getCertificates } from "@/lib/certificates/certificate-service";
 
@@ -18,7 +19,7 @@ export default function AdminCertificatesPage() {
   const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <>
+    <div className={certFontVariablesClassName}>
       <PageHeader
         eyebrow="Al Qalam English Academy · Admin"
         title="Issue & Manage Certificates"
@@ -38,6 +39,6 @@ export default function AdminCertificatesPage() {
           defaultIssueDate={today}
         />
       </SectionWrapper>
-    </>
+    </div>
   );
 }

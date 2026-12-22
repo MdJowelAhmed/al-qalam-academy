@@ -15,13 +15,6 @@ export const siteConfig: SiteConfig = {
     "Official establishment history, accreditation details, and verified contact records will be published upon institutional confirmation.",
   demoNotice:
     "Preview Mode: Sample institutional details, schedules, and faculty profiles shown below are placeholder mock data pending official verification.",
-  heroVideo: {
-    id: "vid-campus-students-outdoor",
-    src: "/images/Students outdoor video.mp4",
-    poster: "/images/campus-hero.jpg",
-    title: "Al Qalam Students Outdoor Activity",
-    caption: "Student outdoor moments at Al Qalam Educational Institutions",
-  },
   socialLinks: [
     {
       label: "WhatsApp",

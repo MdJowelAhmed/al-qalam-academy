@@ -2,13 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
+  Award,
   BookOpen,
   GraduationCap,
-  Sparkles,
 } from "lucide-react";
 import { Container } from "@/components/layout/container";
-import { MotionReveal } from "@/components/shared/motion-reveal";
 import { Button } from "@/components/ui/button";
 import { themeConfig } from "@/config/theme.config";
 import { getSiteConfig } from "@/lib/data-service";
@@ -44,11 +42,10 @@ export function HeroSection() {
     >
       <Container className="relative z-10">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Editorial Copy Column */}
-          <MotionReveal className="space-y-6 lg:col-span-6">
+          {/* Editorial Copy Column — renders immediately for fast LCP */}
+          <div className="space-y-6 lg:col-span-6">
             {/* Institutional Pill */}
             <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-primary/20 bg-card/85 px-4 py-1.5 shadow-xs backdrop-blur-xs">
-              <Sparkles className="size-3.5 text-primary" aria-hidden="true" />
               <span className="font-bengali typography-caption font-semibold text-primary">
                 {site.institutionNameBn}
               </span>
@@ -109,76 +106,40 @@ export function HeroSection() {
                 </div>
               ))}
             </div>
-          </MotionReveal>
+          </div>
 
-          {/* Featured Portrait Card — Mufti Saiful Rahman */}
-          <MotionReveal preset="scale" delay={0.1} className="lg:col-span-6">
+          {/* Featured Portrait Card — Founder & CEO */}
+          <div className="lg:col-span-6">
             <div className="relative overflow-hidden rounded-xl border border-border bg-card p-3 shadow-elevated">
               <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-muted">
                 <Image
                   src="/images/home-mufti-saiful-rahman.jpg"
-                  alt="Mufti Saiful Rahman — Al Qalam Educational Institutions"
+                  alt="Mufti Saifur Rahman — Founder & CEO, Al Qalam Educational Institutions"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover object-top"
                 />
-                <div
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-secondary/85 via-secondary/35 to-transparent"
-                  aria-hidden="true"
-                />
-                <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3">
-                  <div className="rounded-lg border border-primary-foreground/15 bg-secondary/80 px-4 py-2.5 backdrop-blur-md">
-                    <div className="font-heading text-lg font-bold leading-tight text-primary-foreground">
-                      Mufti Saiful Rahman
-                    </div>
-                    <div className="typography-caption font-medium text-accent">
-                      Al Qalam Educational Institutions
-                    </div>
+              </div>
+
+              {/* Highlighted Founder & CEO Gradient Nameplate */}
+              <div className="mt-3 rounded-lg border border-accent/35 bg-founder-badge px-5 py-4 shadow-md transition-standard hover:-translate-y-0.5">
+                <div className="relative z-10 space-y-1">
+                 
+                  <h2 className="font-heading text-xl font-bold leading-tight text-primary-foreground sm:text-2xl lg:text-3xl">
+                    Mufti Saifur Islam
+                  </h2>
+                   <div className="inline-flex items-center gap-1.5 rounded-full bg-accent/20 px-2.5 py-0.5 typography-caption font-semibold uppercase tracking-wider text-accent">
+                    <Award className="size-3.5" aria-hidden="true" />
+                    <span>Founder &amp; CEO</span>
                   </div>
+                  <p className="typography-caption text-primary-foreground/80">
+                    Al Qalam English Academy
+                  </p>
                 </div>
               </div>
-
-              {/* Quick Wing Switcher Cards */}
-              <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                <Link
-                  href="/english-academy"
-                  className="group flex items-center justify-between gap-3 rounded-lg border border-primary/20 bg-primary/5 p-3.5 transition-standard hover:bg-primary/10"
-                >
-                  <div>
-                    <div className="typography-caption font-semibold text-primary">
-                      Academic Wing A
-                    </div>
-                    <div className="typography-small font-semibold text-foreground">
-                      Al Qalam English Academy
-                    </div>
-                    <div className="typography-caption text-muted-foreground">
-                      English-medium curriculum
-                    </div>
-                  </div>
-                  <ArrowUpRight className="size-4 shrink-0 text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </Link>
-
-                <Link
-                  href="/madrasatul-qalam"
-                  className="group flex items-center justify-between gap-3 rounded-lg border border-secondary/20 bg-secondary/5 p-3.5 transition-standard hover:bg-secondary/10"
-                >
-                  <div>
-                    <div className="typography-caption font-semibold text-secondary">
-                      Academic Wing B
-                    </div>
-                    <div className="typography-small font-semibold text-foreground">
-                      Madrasatul Qalam
-                    </div>
-                    <div className="typography-caption text-muted-foreground">
-                      Quranic &amp; Islamic studies
-                    </div>
-                  </div>
-                  <ArrowUpRight className="size-4 shrink-0 text-secondary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </Link>
-              </div>
             </div>
-          </MotionReveal>
+          </div>
         </div>
       </Container>
     </section>

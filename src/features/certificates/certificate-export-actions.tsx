@@ -2,8 +2,6 @@
 
 import * as React from "react";
 import { Download, Loader2, Printer } from "lucide-react";
-import { toPng } from "html-to-image";
-import { jsPDF } from "jspdf";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 
@@ -42,6 +40,12 @@ export function CertificateExportActions({
         await document.fonts.ready;
       }
 
+      // Lazy-load heavy PDF/canvas libraries only when the user clicks Download PDF.
+      const [{ toPng }, { jsPDF }] = await Promise.all([
+        import("html-to-image"),
+        import("jspdf"),
+      ]);
+
       const dataUrl = await toPng(element, {
         pixelRatio: 2.5,
         cacheBust: true,
@@ -68,7 +72,8 @@ export function CertificateExportActions({
     } catch (error) {
       console.error("Failed to generate PDF:", error);
       toast.error("Could not generate PDF directly.", {
-        description: "You can still use the Print button and choose 'Save as PDF'.",
+        description:
+          "You can still use the Print button and choose 'Save as PDF'.",
       });
     } finally {
       setIsExporting(false);

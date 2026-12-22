@@ -1,6 +1,5 @@
 import {
   Hind_Siliguri,
-  JetBrains_Mono,
   Montserrat,
   Playfair_Display,
   Plus_Jakarta_Sans,
@@ -9,8 +8,8 @@ import {
 
 /**
  * Centralized Typography System
- * Loaded via next/font/google and exposed as CSS custom properties.
- * Changing a font here updates the entire application globally.
+ * Public site loads only 3 core fonts globally.
+ * Certificate fonts (`Montserrat` & `Tinos`) are scoped strictly to certificate routes.
  */
 
 export const fontSans = Plus_Jakarta_Sans({
@@ -22,7 +21,7 @@ export const fontSans = Plus_Jakarta_Sans({
 
 export const fontHeading = Playfair_Display({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["600", "700"],
   variable: "--font-heading-loaded",
   display: "swap",
 });
@@ -34,16 +33,9 @@ export const fontBengali = Hind_Siliguri({
   display: "swap",
 });
 
-export const fontMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono-loaded",
-  display: "swap",
-});
-
 export const fontCertSans = Montserrat({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
   variable: "--font-cert-sans-loaded",
   display: "swap",
 });
@@ -56,11 +48,15 @@ export const fontCertSerif = Tinos({
   display: "swap",
 });
 
+/** Applied on root <html> for all public pages. */
 export const fontVariablesClassName = [
   fontSans.variable,
   fontHeading.variable,
   fontBengali.variable,
-  fontMono.variable,
+].join(" ");
+
+/** Applied only on certificate admin & print pages. */
+export const certFontVariablesClassName = [
   fontCertSans.variable,
   fontCertSerif.variable,
 ].join(" ");
