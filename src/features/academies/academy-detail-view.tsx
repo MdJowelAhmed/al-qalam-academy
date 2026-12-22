@@ -23,12 +23,16 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { layoutConfig } from "@/config/layout.config";
 import { getAcademyTheme } from "@/config/theme.config";
+import { AcademyFaqSection } from "@/features/academies/academy-faq-section";
 import { BangladeshReviewsSection } from "@/features/academies/bangladesh-reviews-section";
+import { CampusFacilitiesSection } from "@/features/academies/campus-facilities-section";
 import { CourseAudienceSection } from "@/features/academies/course-audience-section";
 import { LearningJourneySection } from "@/features/academies/learning-journey-section";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
 import type {
   Academy,
+  AcademyFaqItem,
+  CampusFacility,
   CourseAudienceItem,
   LearningJourneyStep,
   Program,
@@ -43,6 +47,8 @@ interface AcademyDetailViewProps {
   reviews?: StudentReview[];
   journeySteps?: LearningJourneyStep[];
   audienceItems?: CourseAudienceItem[];
+  facilities?: CampusFacility[];
+  faqs?: AcademyFaqItem[];
 }
 
 export function AcademyDetailView({
@@ -52,6 +58,8 @@ export function AcademyDetailView({
   reviews,
   journeySteps,
   audienceItems,
+  facilities,
+  faqs,
 }: AcademyDetailViewProps) {
   const academyTheme = getAcademyTheme(academy.id);
   const whatsappHref = buildWhatsAppUrl(
@@ -329,6 +337,20 @@ export function AcademyDetailView({
       {/* Interactive Bangladesh Map + Student Reviews (Al Qalam English Academy) */}
       {reviews && reviews.length > 0 && (
         <BangladeshReviewsSection reviews={reviews} />
+      )}
+
+      {/* Campus & Residential Facilities (Al Qalam English Academy) */}
+      {facilities && facilities.length > 0 && (
+        <CampusFacilitiesSection facilities={facilities} />
+      )}
+
+      {/* Academy-Specific FAQ Accordion */}
+      {faqs && faqs.length > 0 && (
+        <AcademyFaqSection
+          faqs={faqs}
+          whatsappNumber={academy.whatsappNumber}
+          academyName={academy.name}
+        />
       )}
 
       <CTASection

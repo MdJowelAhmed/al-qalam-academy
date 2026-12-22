@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { AcademyDetailView } from "@/features/academies/academy-detail-view";
 import {
   getAcademyById,
+  getAcademyFaqs,
+  getCampusFacilities,
   getCourseAudience,
   getLearningJourneySteps,
   getPrograms,
@@ -25,6 +27,8 @@ export default function EnglishAcademyPage() {
   const reviews = getStudentReviews("english-academy");
   const journeySteps = getLearningJourneySteps("english-academy");
   const audienceItems = getCourseAudience("english-academy");
+  const facilities = getCampusFacilities("english-academy");
+  const faqs = getAcademyFaqs("english-academy");
 
   return (
     <AcademyDetailView
@@ -34,6 +38,8 @@ export default function EnglishAcademyPage() {
       reviews={reviews}
       journeySteps={journeySteps}
       audienceItems={audienceItems}
+      facilities={facilities}
+      faqs={faqs}
     />
   );
 }

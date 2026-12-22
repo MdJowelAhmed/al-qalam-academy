@@ -1,0 +1,116 @@
+import type { AcademyFaqItem, CampusFacility } from "@/types/content";
+
+/**
+ * Campus & Residential Facilities + English Academy Specific FAQs
+ * for Al Qalam English Academy (`/english-academy`).
+ */
+
+export const campusFacilitiesData: CampusFacility[] = [
+  {
+    id: "fac-ea-islamic-env",
+    academyId: "english-academy",
+    titleBn: "শালীন ও নিরিবিলি ইসলামী পরিবেশ",
+    descriptionBn:
+      "পড়াশোনার পাশাপাশি আদব, শৃঙ্খলা এবং ইসলামী মূল্যবোধ বজায় রেখে একটি নিরাপদ ও মনোযোগী ক্যাম্পাস পরিবেশ নিশ্চিত করা হয়।",
+    iconName: "shield-check",
+    status: "published",
+  },
+  {
+    id: "fac-ea-residential",
+    academyId: "english-academy",
+    titleBn: "আবাসিক সুবিধা ও দূরবর্তী শিক্ষার্থীদের সহায়তা",
+    descriptionBn:
+      "ঢাকার বাইরে (সিলেট, চট্টগ্রাম, রংপুর, খুলনা, রাজশাহী ইত্যাদি) থেকে আসা শিক্ষার্থীদের জন্য আবাসিক ব্যবস্থা ও সিট সংক্রান্ত তথ্য ভর্তির সময় অফিস থেকে নিশ্চিত করা হয়।",
+    iconName: "home",
+    status: "published",
+  },
+  {
+    id: "fac-ea-small-batch",
+    academyId: "english-academy",
+    titleBn: "ছোট ব্যাচ সাইজ ও পর্যাপ্ত অনুশীলনের সুযোগ",
+    descriptionBn:
+      "প্রতিটি ব্যাচে সীমিত সংখ্যক শিক্ষার্থী রাখা হয়, যাতে ক্লাসে সবাই আলাদাভাবে ইংরেজিতে কথা বলার ও প্রশ্ন করার সুযোগ পায়।",
+    iconName: "users",
+    status: "published",
+  },
+  {
+    id: "fac-ea-mentorship",
+    academyId: "english-academy",
+    titleBn: "শিক্ষকদের নিবিড় ও ব্যক্তিগত তত্ত্বাবধান",
+    descriptionBn:
+      "দুর্বল শিক্ষার্থীদের আলাদাভাবে চিহ্নিত করে শিক্ষকদের সরাসরি গাইডলাইন, উচ্চারণ সংশোধন এবং নিয়মিত উৎসাহ প্রদান করা হয়।",
+    iconName: "user-check",
+    status: "published",
+  },
+  {
+    id: "fac-ea-assessments",
+    academyId: "english-academy",
+    titleBn: "নিয়মিত মূল্যায়ন ও ৫টি স্ট্রাকচার্ড এক্সাম",
+    descriptionBn:
+      "Verb/Vocabulary, Tense, Spoken 1, Spoken 2 এবং Speech Program—নিয়মিত পরীক্ষার মাধ্যমে প্রতিটি শিক্ষার্থীর বাস্তব অগ্রগতি যাচাই করা হয়।",
+    iconName: "clipboard-check",
+    status: "published",
+  },
+  {
+    id: "fac-ea-discipline",
+    academyId: "english-academy",
+    titleBn: "নামাজ, আদব ও সুশৃঙ্খল দৈনিক রুটিন",
+    descriptionBn:
+      "জামাতের সাথে নামাজ, সময়ানুবর্তিতা এবং পারস্পরিক শ্রদ্ধাবোধের চর্চা শিক্ষার্থীদের চরিত্র ও আত্মবিশ্বাস উভয়ই গড়ে তোলে।",
+    iconName: "clock",
+    status: "published",
+  },
+];
+
+export const academyFaqsData: AcademyFaqItem[] = [
+  {
+    id: "faq-ea-zero",
+    academyId: "english-academy",
+    questionBn: "একদম জিরো লেভেল থেকে কি আমি ইংরেজি শিখতে পারবো?",
+    answerBn:
+      "হ্যাঁ, অবশ্যই পারবেন। আমাদের কোর্সটি এমনভাবে সাজানো হয়েছে যাতে একদম শূন্য থেকে শুরু করা শিক্ষার্থীরাও ধাপে ধাপে Verb, Vocabulary, Tense, Modal ও সহজ Sentence Pattern আয়ত্ত করে নিজেই বাক্য তৈরি করতে এবং ইংরেজিতে কথা বলতে পারে।",
+    status: "published",
+  },
+  {
+    id: "faq-ea-40days",
+    academyId: "english-academy",
+    questionBn: "৪০ দিনের ব্যাচে কতটুকু উন্নতি হবে?",
+    answerBn:
+      "নিয়মিত ক্লাস, প্রতিদিনের Partner Dialogue, Vocabulary প্র্যাকটিস এবং Speech Program-এ অংশ নিলে ৪০ দিনেই ইংরেজি বলার জড়তা কেটে যাবে এবং আপনি আত্মবিশ্বাসের সাথে দৈনন্দিন কথোপকথন ও প্রেজেন্টেশন দিতে পারবেন ইনশাআল্লাহ।",
+    status: "published",
+  },
+  {
+    id: "faq-ea-hostel",
+    academyId: "english-academy",
+    questionBn:
+      "ঢাকার বাইরে (সিলেট, চট্টগ্রাম, রংপুর, খুলনা ইত্যাদি) থেকে আসলে থাকার ব্যবস্থা আছে কি?",
+    answerBn:
+      "দেশের বিভিন্ন জেলা থেকে শিক্ষার্থীরা আমাদের ব্যাচে অংশগ্রহণ করে। আবাসিক সিট সংখ্যা, থাকা-খাওয়ার নিয়মাবলি ও বর্তমান সুবিধা সম্পর্কে নিশ্চিত তথ্য জানতে অনুগ্রহ করে সরাসরি আমাদের অফিসের ফোন বা হোয়াটসঅ্যাপে যোগাযোগ করুন।",
+    status: "published",
+  },
+  {
+    id: "faq-ea-fees-schedule",
+    academyId: "english-academy",
+    questionBn: "ভর্তি ফি, আসন্ন ব্যাচের তারিখ এবং ক্লাসের সময়সূচি কীভাবে জানবো?",
+    answerBn:
+      "প্রতি ৪০ দিন পর পর নতুন ব্যাচ শুরু হয়। আসন্ন ব্যাচের নির্দিষ্ট তারিখ, ভর্তি ফি ও ক্লাস শিডিউল জানতে আমাদের অফিস নম্বরে কল করুন অথবা নিচের WhatsApp বাটনে মেসেজ দিন।",
+    status: "published",
+  },
+  {
+    id: "faq-ea-certificate",
+    academyId: "english-academy",
+    questionBn: "কোর্স শেষে কি সার্টিফিকেট দেওয়া হয়?",
+    answerBn:
+      "হ্যাঁ, কোর্স শেষে ৫টি এক্সামের (Verb & Vocabulary, Tense, Spoken 1, Spoken 2 ও Speech Program) মূল্যায়নের ভিত্তিতে Overall Band Score-সহ একটি ইউনিক QR-Verified Academic Assessment Report Form ও সার্টিফিকেট প্রদান করা হয়।",
+    status: "published",
+  },
+  {
+    id: "faq-ea-madrasa-bg",
+    academyId: "english-academy",
+    questionBn:
+      "মাদরাসা বা বাংলা মিডিয়ামের শিক্ষার্থীরা কি সহজে মানিয়ে নিতে পারবে?",
+    answerBn:
+      "অবশ্যই। আমাদের পাঠদান পদ্ধতি সম্পূর্ণ সহজ ও বাংলা-সহায়ক ব্যাখ্যায় পরিচালিত, যাতে মাদরাসা ও বাংলা মিডিয়াম ব্যাকগ্রাউন্ডের শিক্ষার্থীরাও কোনো ভীতি ছাড়াই স্বাচ্ছন্দ্যে ইংরেজি শিখতে পারে।",
+    status: "published",
+  },
+];

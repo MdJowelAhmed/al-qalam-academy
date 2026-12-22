@@ -294,3 +294,26 @@ export interface CourseAudienceItem {
   iconName: "sprout" | "message-circle-question" | "pen-tool" | "users";
   status: PublishStatus;
 }
+
+export interface CampusFacility {
+  id: string;
+  academyId: AcademyId;
+  titleBn: string;
+  descriptionBn: string;
+  iconName:
+    | "shield-check"
+    | "home"
+    | "users"
+    | "user-check"
+    | "clipboard-check"
+    | "clock";
+  status: PublishStatus;
+}
+
+export interface AcademyFaqItem {
+  id: string;
+  academyId: AcademyId;
+  questionBn: string;
+  answerBn: string;
+  status: PublishStatus;
+}
