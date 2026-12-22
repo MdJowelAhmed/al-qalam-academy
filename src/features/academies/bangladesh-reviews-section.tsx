@@ -15,26 +15,22 @@ interface BangladeshReviewsSectionProps {
 }
 
 /**
- * Exact district pin positions (% on the 685x741 `bangladesh-map.png` image)
- * and staggered pill offsets so all 12 floating student pills sit cleanly
- * on the Bangladesh map without overlapping.
+ * Exact district pin positions (% on the 685x741 transparent `bangladesh-map.png`).
+ * Each compact review card sits directly over its own location on the map.
  */
-const MAP_PIN_LAYOUT: Record<
-  string,
-  { pinX: number; pinY: number; pillAlign: "left" | "right" | "top" }
-> = {
-  "rev-ea-dinajpur": { pinX: 18, pinY: 16, pillAlign: "left" },
-  "rev-ea-rangpur": { pinX: 29, pinY: 18, pillAlign: "right" },
-  "rev-ea-bogura": { pinX: 30, pinY: 32, pillAlign: "left" },
-  "rev-ea-rajshahi": { pinX: 17, pinY: 37, pillAlign: "left" },
-  "rev-ea-mymensingh": { pinX: 46, pinY: 33, pillAlign: "top" },
-  "rev-ea-sylhet": { pinX: 72, pinY: 32, pillAlign: "right" },
-  "rev-ea-kushtia": { pinX: 24, pinY: 48, pillAlign: "left" },
-  "rev-ea-dhaka": { pinX: 46, pinY: 48, pillAlign: "top" },
-  "rev-ea-cumilla": { pinX: 59, pinY: 51, pillAlign: "right" },
-  "rev-ea-khulna": { pinX: 30, pinY: 65, pillAlign: "left" },
-  "rev-ea-barishal": { pinX: 47, pinY: 66, pillAlign: "top" },
-  "rev-ea-chattogram": { pinX: 74, pinY: 67, pillAlign: "right" },
+const MAP_PIN_COORDS: Record<string, { pinX: number; pinY: number }> = {
+  "rev-ea-dinajpur": { pinX: 16, pinY: 13 },
+  "rev-ea-rangpur": { pinX: 35, pinY: 18 },
+  "rev-ea-rajshahi": { pinX: 16, pinY: 36 },
+  "rev-ea-bogura": { pinX: 35, pinY: 33 },
+  "rev-ea-mymensingh": { pinX: 55, pinY: 31 },
+  "rev-ea-sylhet": { pinX: 74, pinY: 34 },
+  "rev-ea-kushtia": { pinX: 22, pinY: 50 },
+  "rev-ea-dhaka": { pinX: 43, pinY: 48 },
+  "rev-ea-cumilla": { pinX: 62, pinY: 51 },
+  "rev-ea-khulna": { pinX: 27, pinY: 67 },
+  "rev-ea-barishal": { pinX: 48, pinY: 68 },
+  "rev-ea-chattogram": { pinX: 74, pinY: 70 },
 };
 
 function getInitials(name: string): string {
@@ -64,60 +60,94 @@ export function BangladeshReviewsSection({
         eyebrow="Nationwide Student Reviews"
         title="Students from Across Bangladesh"
         titleBn="সারাদেশের শিক্ষার্থীদের অভিজ্ঞতা ও রিভিউ"
-        description="Hover or click any floating student badge directly on the Bangladesh map to read their full review and batch."
+        description="Each student's name, batch, and 2-line review sits directly at their location on the Bangladesh map. Click any card to read the full review below."
         align="center"
       />
 
       <DemoDataBanner
         className="mx-auto mb-8 max-w-4xl"
-        message="Sample Student Reviews: Student badges and reviews displayed on the map are illustrative placeholders pending verified testimonials."
+        message="Sample Student Reviews: Student reviews displayed on the map are illustrative placeholders pending verified testimonials."
       />
 
-      {/* Full-Width Frameless Map Stage — No Outer Box, Border, or Background */}
+      {/* Full-Width Frameless Map Stage */}
       <div className="relative w-full">
-        {/* Desktop & Tablet Full-Width Map with All 12 Floating Student Pills Directly On-Map */}
-        <div className="relative hidden w-full pb-32 pt-4 md:block">
-          <div className="relative mx-auto aspect-[685/741] w-full max-w-[740px]">
+        {/* Desktop Large Map with 12 On-Location Review Cards Directly Inside the Map */}
+        <div className="hidden w-full lg:block">
+          <div className="relative mx-auto aspect-[685/741] w-full max-w-[940px]">
             <Image
               src="/images/bangladesh-map.png"
               alt="Detailed 64-district map of Bangladesh showing Al Qalam English Academy student locations"
               fill
-              sizes="(max-width: 768px) 100vw, 740px"
+              sizes="(max-width: 1024px) 100vw, 940px"
               className="select-none object-contain"
             />
 
-            {/* 12 Exact District Pins + Floating White Student Pills */}
+            {/* 12 District Pins + Directly Centered On-Location Review Cards */}
             {displayReviews.map((review) => {
-              const layout = MAP_PIN_LAYOUT[review.id];
-              if (!layout) return null;
+              const coords = MAP_PIN_COORDS[review.id];
+              if (!coords) return null;
               const isActive = review.id === activeId;
               const shortName = review.studentName.replace(" (Sample)", "");
-
-              const pillOffsetClass =
-                layout.pillAlign === "left"
-                  ? "right-4 top-1/2 -translate-y-1/2"
-                  : layout.pillAlign === "right"
-                    ? "left-4 top-1/2 -translate-y-1/2"
-                    : "bottom-4 left-1/2 -translate-x-1/2";
 
               return (
                 <div
                   key={review.id}
                   style={{
-                    left: `${layout.pinX}%`,
-                    top: `${layout.pinY}%`,
+                    left: `${coords.pinX}%`,
+                    top: `${coords.pinY}%`,
                   }}
                   className={cn(
                     "absolute -translate-x-1/2 -translate-y-1/2",
-                    isActive ? "z-30" : "z-20"
+                    isActive ? "z-30" : "z-20 hover:z-30"
                   )}
                 >
-                  {/* District Dot Pin */}
+                  {/* Floating Review Card Directly Above Its Exact Location Pin */}
                   <button
                     type="button"
-                    aria-label={`Select review by ${shortName} (${review.batchName})`}
-                    onMouseEnter={() => setActiveId(review.id)}
-                    onFocus={() => setActiveId(review.id)}
+                    onClick={() => setActiveId(review.id)}
+                    className={cn(
+                      "absolute bottom-3.5 left-1/2 w-44 -translate-x-1/2 rounded-xl border bg-card/95 p-2.5 text-left shadow-md backdrop-blur-xs transition-standard cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      isActive
+                        ? "scale-105 border-primary shadow-elevated ring-2 ring-primary/25"
+                        : "border-border/80 hover:scale-105 hover:border-primary/50 hover:shadow-lg"
+                    )}
+                  >
+                    <div className="mb-1 flex items-center justify-between gap-1">
+                      <div className="flex min-w-0 items-center gap-1.5">
+                        <span
+                          className={cn(
+                            "flex size-4 shrink-0 items-center justify-center rounded-full text-[8px] font-bold",
+                            isActive
+                              ? "bg-primary text-primary-foreground"
+                              : "bg-secondary text-secondary-foreground"
+                          )}
+                        >
+                          {getInitials(review.studentName)}
+                        </span>
+                        <span className="truncate text-[10.5px] font-semibold text-foreground">
+                          {shortName}
+                        </span>
+                      </div>
+                      <span
+                        className={cn(
+                          "shrink-0 rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold",
+                          isActive
+                            ? "bg-accent/25 text-accent-foreground"
+                            : "bg-primary/10 text-primary"
+                        )}
+                      >
+                        {review.batchName}
+                      </span>
+                    </div>
+                    <p className="line-clamp-2 text-[10px] leading-snug text-muted-foreground">
+                      &ldquo;{review.quote}&rdquo;
+                    </p>
+                  </button>
+
+                  {/* Exact District Dot Pin */}
+                  <button
+                    type="button"
+                    aria-label={`Read full review by ${shortName} (${review.batchName})`}
                     onClick={() => setActiveId(review.id)}
                     className="relative flex size-4 items-center justify-center cursor-pointer focus-visible:outline-none"
                   >
@@ -133,59 +163,20 @@ export function BangladeshReviewsSection({
                       )}
                     />
                   </button>
-
-                  {/* Floating White Pill Directly Attached to the Pin */}
-                  <button
-                    type="button"
-                    onMouseEnter={() => setActiveId(review.id)}
-                    onFocus={() => setActiveId(review.id)}
-                    onClick={() => setActiveId(review.id)}
-                    className={cn(
-                      "absolute inline-flex items-center gap-1.5 rounded-full border bg-card/95 py-1 pl-1 pr-2.5 shadow-md backdrop-blur-xs transition-standard cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                      pillOffsetClass,
-                      isActive
-                        ? "scale-105 border-primary shadow-elevated ring-2 ring-primary/20"
-                        : "border-border/80 hover:scale-105 hover:border-primary/50"
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        "flex size-5 shrink-0 items-center justify-center rounded-full text-[9px] font-bold",
-                        isActive
-                          ? "bg-primary text-primary-foreground"
-                          : "bg-secondary text-secondary-foreground"
-                      )}
-                    >
-                      {getInitials(review.studentName)}
-                    </span>
-                    <span className="whitespace-nowrap text-[11px] font-semibold text-foreground">
-                      {shortName}
-                    </span>
-                    <span
-                      className={cn(
-                        "whitespace-nowrap rounded-full px-1.5 py-0.5 text-[10px] font-semibold",
-                        isActive
-                          ? "bg-accent/25 text-accent-foreground"
-                          : "bg-primary/10 text-primary"
-                      )}
-                    >
-                      {review.batchName}
-                    </span>
-                  </button>
                 </div>
               );
             })}
           </div>
 
-          {/* Active Student Review Floating Card Anchored Cleanly at Bottom */}
-          <div className="absolute bottom-2 left-1/2 z-30 w-full max-w-2xl -translate-x-1/2">
-            <div className="rounded-2xl border border-primary/25 bg-card/95 px-6 py-4 shadow-elevated backdrop-blur-md">
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          {/* Expanded Full Review Card Below the Map (Shows Complete Review on Click) */}
+          <div className="mx-auto mt-6 w-full max-w-2xl">
+            <div className="rounded-2xl border border-primary/25 bg-card px-6 py-5 shadow-md">
+              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex size-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                  <span className="flex size-9 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
                     {getInitials(activeReview.studentName)}
                   </span>
-                  <div className="typography-small font-bold text-foreground">
+                  <div className="typography-small font-bold text-foreground leading-tight">
                     {activeReview.studentName}
                   </div>
                   <Badge variant="accent">
@@ -201,7 +192,7 @@ export function BangladeshReviewsSection({
                   {Array.from({ length: activeReview.rating }).map((_, idx) => (
                     <Star
                       key={idx}
-                      className="size-3.5 fill-current"
+                      className="size-4 fill-current"
                       aria-hidden="true"
                     />
                   ))}
@@ -210,10 +201,10 @@ export function BangladeshReviewsSection({
 
               <div className="flex items-start gap-2.5">
                 <Quote
-                  className="mt-0.5 size-4 shrink-0 text-primary/40"
+                  className="mt-0.5 size-5 shrink-0 text-primary/35"
                   aria-hidden="true"
                 />
-                <p className="typography-small text-foreground/90 leading-relaxed">
+                <p className="typography-body text-foreground/90 leading-relaxed">
                   &ldquo;{activeReview.quote}&rdquo;
                 </p>
               </div>
@@ -221,8 +212,8 @@ export function BangladeshReviewsSection({
           </div>
         </div>
 
-        {/* Mobile View: Frameless Bangladesh Map + Tap Pins + Review Card */}
-        <div className="space-y-4 md:hidden">
+        {/* Tablet & Mobile View: Transparent Bangladesh Map + Expanded Card + 2-Line Review Grid */}
+        <div className="space-y-5 lg:hidden">
           <div className="relative mx-auto aspect-[685/741] w-full max-w-sm">
             <Image
               src="/images/bangladesh-map.png"
@@ -232,8 +223,8 @@ export function BangladeshReviewsSection({
               className="select-none object-contain"
             />
             {displayReviews.map((review) => {
-              const layout = MAP_PIN_LAYOUT[review.id];
-              if (!layout) return null;
+              const coords = MAP_PIN_COORDS[review.id];
+              if (!coords) return null;
               const isActive = review.id === activeId;
               return (
                 <button
@@ -242,8 +233,8 @@ export function BangladeshReviewsSection({
                   aria-label={`Select ${review.studentName}`}
                   onClick={() => setActiveId(review.id)}
                   style={{
-                    left: `${layout.pinX}%`,
-                    top: `${layout.pinY}%`,
+                    left: `${coords.pinX}%`,
+                    top: `${coords.pinY}%`,
                   }}
                   className="absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer"
                 >
@@ -260,35 +251,48 @@ export function BangladeshReviewsSection({
             })}
           </div>
 
-          <div className="rounded-xl border border-primary/25 bg-card p-4 shadow-md">
+          <div className="rounded-xl border border-primary/25 bg-card p-5 shadow-md">
             <div className="mb-2 flex items-center justify-between gap-2">
               <span className="typography-small font-bold text-foreground">
                 {activeReview.studentName}
               </span>
               <Badge variant="accent">{activeReview.batchName}</Badge>
             </div>
-            <p className="typography-small text-muted-foreground leading-relaxed">
+            <p className="typography-small text-foreground/90 leading-relaxed">
               &ldquo;{activeReview.quote}&rdquo;
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {displayReviews.map((review) => {
               const isActive = review.id === activeId;
+              const shortName = review.studentName.replace(" (Sample)", "");
               return (
                 <button
                   key={review.id}
                   type="button"
                   onClick={() => setActiveId(review.id)}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 typography-caption font-medium transition-standard cursor-pointer",
+                    "rounded-xl border p-3 text-left transition-standard cursor-pointer",
                     isActive
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-card text-foreground"
+                      ? "border-primary bg-primary/5 shadow-sm"
+                      : "border-border bg-card hover:border-primary/40"
                   )}
                 >
-                  <span>{review.studentName.replace(" (Sample)", "")}</span>
-                  <span className="opacity-75">• {review.batchName}</span>
+                  <div className="mb-1 flex items-center justify-between gap-2">
+                    <span className="typography-caption font-semibold text-foreground">
+                      {shortName}
+                    </span>
+                    <Badge
+                      variant={isActive ? "accent" : "muted"}
+                      className="px-2 py-0.5"
+                    >
+                      {review.batchName}
+                    </Badge>
+                  </div>
+                  <p className="line-clamp-2 typography-caption text-muted-foreground">
+                    &ldquo;{review.quote}&rdquo;
+                  </p>
                 </button>
               );
             })}
