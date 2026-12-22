@@ -352,6 +352,28 @@
     background-size: 40px 40px;
   }
 
+  /* Centralized Simple Left-to-Right Light Hero Gradient */
+  .bg-hero-gradient {
+    background-color: var(--background);
+    background-image: linear-gradient(
+      to right,
+      var(--background) 0%,
+      var(--surface-subtle) 55%,
+      color-mix(in oklch, var(--primary) 10%, var(--background)) 100%
+    );
+  }
+
+  .text-hero-accent {
+    background-image: linear-gradient(
+      to right,
+      var(--primary) 0%,
+      var(--secondary) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
   .transition-standard {
     transition-property: color, background-color, border-color, box-shadow, transform, opacity;
     transition-duration: var(--duration-normal);
