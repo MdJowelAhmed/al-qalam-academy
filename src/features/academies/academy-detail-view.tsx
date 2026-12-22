@@ -45,6 +45,23 @@ export function AcademyDetailView({
 
   return (
     <>
+      {/* Full-Width Academy Hero Banner Directly Below Navbar */}
+      <section
+        aria-label={`${academy.name} Banner`}
+        className="w-full border-b border-border bg-secondary"
+      >
+        <div className="relative mx-auto aspect-[16/9] max-h-[76vh] w-full max-w-screen-2xl overflow-hidden bg-muted">
+          <Image
+            src={academy.heroImage.src}
+            alt={academy.heroImage.alt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
+      </section>
+
       <PageHeader
         eyebrow="Dedicated Institutional Wing"
         title={academy.name}
@@ -54,27 +71,6 @@ export function AcademyDetailView({
         badgeVariant={academyTheme.badgeVariant}
         breadcrumbs={[{ label: academy.name }]}
       />
-
-      {/* Dedicated Academy Hero Banner Showcase */}
-      <SectionWrapper spacing="sm" className="pb-0">
-        <div
-          className={cn(
-            "overflow-hidden rounded-xl border bg-card p-2.5 shadow-elevated",
-            academyTheme.borderAccentClass
-          )}
-        >
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-muted">
-            <Image
-              src={academy.heroImage.src}
-              alt={academy.heroImage.alt}
-              fill
-              priority
-              sizes="(max-width: 1280px) 100vw, 1240px"
-              className="object-cover object-center"
-            />
-          </div>
-        </div>
-      </SectionWrapper>
 
       {/* Overview & Separate Office Summary */}
       <SectionWrapper>
