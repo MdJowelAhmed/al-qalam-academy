@@ -11,9 +11,13 @@ import {
 import {
   Award,
   BookOpen,
+  GitBranch,
   Layers,
+  LayoutGrid,
+  MessageCircle,
   MessageSquare,
   Mic,
+  SlidersHorizontal,
 } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { cn } from "@/lib/utils";
@@ -29,6 +33,10 @@ interface LearningJourneySectionProps {
 const iconMap = {
   "book-open": BookOpen,
   layers: Layers,
+  sliders: SlidersHorizontal,
+  "git-branch": GitBranch,
+  "layout-grid": LayoutGrid,
+  "message-circle": MessageCircle,
   "message-square": MessageSquare,
   mic: Mic,
   award: Award,
@@ -146,7 +154,7 @@ export function LearningJourneySection({ steps }: LearningJourneySectionProps) {
   const dialRotation = useTransform(
     smoothProgress,
     [0, 1],
-    [0, -((steps.length - 1) * 32)]
+    [0, -((steps.length - 1) * 24)]
   );
 
   React.useEffect(() => {
@@ -190,7 +198,7 @@ export function LearningJourneySection({ steps }: LearningJourneySectionProps) {
       <div
         ref={trackRef}
         className="relative hidden lg:block"
-        style={{ height: `${Math.max(260, steps.length * 68)}vh` }}
+        style={{ height: `${Math.max(260, steps.length * 52)}vh` }}
       >
         <div className="sticky top-header flex h-[calc(100vh-var(--header-height))] flex-col justify-center overflow-hidden py-6">
           <Container className="relative z-10 flex h-full flex-col justify-between">

@@ -271,7 +271,16 @@ export interface LearningJourneyStep {
   stepNumberBn: string;
   titleBn: string;
   descriptionBn: string;
-  iconName: "book-open" | "layers" | "message-square" | "mic" | "award";
+  iconName:
+    | "book-open"
+    | "layers"
+    | "sliders"
+    | "git-branch"
+    | "layout-grid"
+    | "message-circle"
+    | "message-square"
+    | "mic"
+    | "award";
   accentTone: JourneyAccentTone;
   status: PublishStatus;
 }
