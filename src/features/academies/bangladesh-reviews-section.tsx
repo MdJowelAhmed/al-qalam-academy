@@ -2,11 +2,13 @@
 
 import * as React from "react";
 import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
 import { GraduationCap, Quote, Star } from "lucide-react";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { DemoDataBanner } from "@/components/shared/demo-data-banner";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Badge } from "@/components/ui/badge";
+import { animationEasings } from "@/config/animation.config";
 import { cn } from "@/lib/utils";
 import type { StudentReview } from "@/types/content";
 
@@ -14,24 +16,9 @@ interface BangladeshReviewsSectionProps {
   reviews: StudentReview[];
 }
 
-/**
- * Exact district pin positions (% on the 685x741 transparent `bangladesh-map.png`).
- * Each compact review card sits directly over its own location on the map.
- */
-const MAP_PIN_COORDS: Record<string, { pinX: number; pinY: number }> = {
-  "rev-ea-dinajpur": { pinX: 16, pinY: 13 },
-  "rev-ea-rangpur": { pinX: 35, pinY: 18 },
-  "rev-ea-rajshahi": { pinX: 16, pinY: 36 },
-  "rev-ea-bogura": { pinX: 35, pinY: 33 },
-  "rev-ea-mymensingh": { pinX: 55, pinY: 31 },
-  "rev-ea-sylhet": { pinX: 74, pinY: 34 },
-  "rev-ea-kushtia": { pinX: 22, pinY: 50 },
-  "rev-ea-dhaka": { pinX: 43, pinY: 48 },
-  "rev-ea-cumilla": { pinX: 62, pinY: 51 },
-  "rev-ea-khulna": { pinX: 27, pinY: 67 },
-  "rev-ea-barishal": { pinX: 48, pinY: 68 },
-  "rev-ea-chattogram": { pinX: 74, pinY: 70 },
-};
+const VISIBLE_COUNT = 12;
+const SWAP_COUNT = 2;
+const ROTATE_INTERVAL_MS = 2000;
 
 function getInitials(name: string): string {
   const clean = name.replace(/\s*\(Sample\)\s*/i, "").trim();
@@ -44,15 +31,40 @@ function getInitials(name: string): string {
 export function BangladeshReviewsSection({
   reviews,
 }: BangladeshReviewsSectionProps) {
-  const displayReviews = reviews.slice(0, 12);
-  const [activeId, setActiveId] = React.useState<string>(
-    displayReviews[8]?.id ?? displayReviews[0]?.id ?? ""
+  const total = reviews.length;
+  const visibleLimit = Math.min(VISIBLE_COUNT, total);
+
+  // Rolling window start offset: advances by +2 every 2 seconds so 2 old district
+  // cards smoothly exit and 2 brand-new district cards smoothly enter at NEW locations!
+  const [windowStart, setWindowStart] = React.useState(0);
+  const [isCardHovered, setIsCardHovered] = React.useState(false);
+  const [selectedReviewId, setSelectedReviewId] = React.useState<string>(
+    reviews[3]?.id ?? reviews[0]?.id ?? ""
   );
 
-  if (displayReviews.length === 0) return null;
+  React.useEffect(() => {
+    if (isCardHovered || total <= visibleLimit) return;
+
+    const timer = window.setInterval(() => {
+      setWindowStart((prev) => (prev + SWAP_COUNT) % total);
+    }, ROTATE_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [isCardHovered, total, visibleLimit]);
+
+  if (total === 0) return null;
+
+  // Build the current 12 visible reviews from the rolling window
+  const visibleReviews: StudentReview[] = [];
+  for (let i = 0; i < visibleLimit; i += 1) {
+    visibleReviews.push(reviews[(windowStart + i) % total]);
+  }
+  const visibleIds = new Set(visibleReviews.map((r) => r.id));
 
   const activeReview =
-    displayReviews.find((r) => r.id === activeId) ?? displayReviews[0];
+    reviews.find((r) => r.id === selectedReviewId) ??
+    visibleReviews[0] ??
+    reviews[0];
 
   return (
     <SectionWrapper surface="default" containerSize="wide">
@@ -60,18 +72,18 @@ export function BangladeshReviewsSection({
         eyebrow="Nationwide Student Reviews"
         title="Students from Across Bangladesh"
         titleBn="সারাদেশের শিক্ষার্থীদের অভিজ্ঞতা ও রিভিউ"
-        description="Each student's name, batch, and 2-line review sits directly at their location on the Bangladesh map. Click any card to read the full review below."
+        description={`Featuring ${total} students from districts across all of Bangladesh—every 2 seconds, 2 reviews smoothly fade out and 2 new reviews appear at different districts on the map.`}
         align="center"
       />
 
       <DemoDataBanner
         className="mx-auto mb-8 max-w-4xl"
-        message="Sample Student Reviews: Student reviews displayed on the map are illustrative placeholders pending verified testimonials."
+        message="Sample Student Reviews: Student reviews moving across districts on the map are illustrative placeholders pending verified testimonials."
       />
 
       {/* Full-Width Frameless Map Stage */}
       <div className="relative w-full">
-        {/* Desktop Large Map with 12 On-Location Review Cards Directly Inside the Map */}
+        {/* Desktop Large Map — 12 Active District Cards Smoothly Migrating Across 22 Districts */}
         <div className="hidden w-full lg:block">
           <div className="relative mx-auto aspect-[685/741] w-full max-w-[940px]">
             <Image
@@ -82,90 +94,114 @@ export function BangladeshReviewsSection({
               className="select-none object-contain"
             />
 
-            {/* 12 District Pins + Directly Centered On-Location Review Cards */}
-            {displayReviews.map((review) => {
-              const coords = MAP_PIN_COORDS[review.id];
-              if (!coords) return null;
-              const isActive = review.id === activeId;
-              const shortName = review.studentName.replace(" (Sample)", "");
-
+            {/* Subtle Background Footprint Dots for All 22 Districts */}
+            {reviews.map((review) => {
+              const isVisible = visibleIds.has(review.id);
+              const isSelected = review.id === activeReview.id;
               return (
-                <div
-                  key={review.id}
+                <button
+                  key={`dot-${review.id}`}
+                  type="button"
+                  aria-label={`Select review by ${review.studentName}`}
+                  onClick={() => setSelectedReviewId(review.id)}
                   style={{
-                    left: `${coords.pinX}%`,
-                    top: `${coords.pinY}%`,
+                    left: `${review.mapX}%`,
+                    top: `${review.mapY}%`,
                   }}
                   className={cn(
-                    "absolute -translate-x-1/2 -translate-y-1/2",
-                    isActive ? "z-30" : "z-20 hover:z-30"
+                    "absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer focus-visible:outline-none",
+                    isSelected ? "z-30" : isVisible ? "z-20" : "z-10"
                   )}
                 >
-                  {/* Floating Review Card Directly Above Its Exact Location Pin */}
-                  <button
-                    type="button"
-                    onClick={() => setActiveId(review.id)}
+                  {isSelected && (
+                    <span className="absolute -inset-2 animate-ping rounded-full bg-accent/45" />
+                  )}
+                  <span
                     className={cn(
-                      "absolute bottom-3.5 left-1/2 w-44 -translate-x-1/2 rounded-xl border bg-card/95 p-2.5 text-left shadow-md backdrop-blur-xs transition-standard cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                      isActive
-                        ? "scale-105 border-primary shadow-elevated ring-2 ring-primary/25"
-                        : "border-border/80 hover:scale-105 hover:border-primary/50 hover:shadow-lg"
+                      "block rounded-full border-2 border-card transition-all duration-300",
+                      isSelected
+                        ? "size-4 bg-accent ring-2 ring-primary/40 shadow-sm"
+                        : isVisible
+                          ? "size-3 bg-primary shadow-xs"
+                          : "size-2 bg-primary/35 hover:bg-primary/70"
                     )}
-                  >
-                    <div className="mb-1 flex items-center justify-between gap-1">
-                      <div className="flex min-w-0 items-center gap-1.5">
-                        <span
-                          className={cn(
-                            "flex size-4 shrink-0 items-center justify-center rounded-full text-[8px] font-bold",
-                            isActive
-                              ? "bg-primary text-primary-foreground"
-                              : "bg-secondary text-secondary-foreground"
-                          )}
-                        >
-                          {getInitials(review.studentName)}
-                        </span>
-                        <span className="truncate text-[10.5px] font-semibold text-foreground">
-                          {shortName}
-                        </span>
-                      </div>
-                      <span
-                        className={cn(
-                          "shrink-0 rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold",
-                          isActive
-                            ? "bg-accent/25 text-accent-foreground"
-                            : "bg-primary/10 text-primary"
-                        )}
-                      >
-                        {review.batchName}
-                      </span>
-                    </div>
-                    <p className="line-clamp-2 text-[10px] leading-snug text-muted-foreground">
-                      &ldquo;{review.quote}&rdquo;
-                    </p>
-                  </button>
-
-                  {/* Exact District Dot Pin */}
-                  <button
-                    type="button"
-                    aria-label={`Read full review by ${shortName} (${review.batchName})`}
-                    onClick={() => setActiveId(review.id)}
-                    className="relative flex size-4 items-center justify-center cursor-pointer focus-visible:outline-none"
-                  >
-                    {isActive && (
-                      <span className="absolute size-7 animate-ping rounded-full bg-accent/45" />
-                    )}
-                    <span
-                      className={cn(
-                        "relative block rounded-full border-2 border-card shadow-sm transition-standard",
-                        isActive
-                          ? "size-4 bg-accent ring-2 ring-primary/40"
-                          : "size-3 bg-primary hover:scale-125"
-                      )}
-                    />
-                  </button>
-                </div>
+                  />
+                </button>
               );
             })}
+
+            {/* Animated 12 Visible Review Cards — 2 Smoothly Exit, 2 Smoothly Enter at NEW Districts */}
+            <AnimatePresence>
+              {visibleReviews.map((review) => {
+                const isSelected = review.id === activeReview.id;
+                const shortName = review.studentName.replace(" (Sample)", "");
+
+                return (
+                  <motion.div
+                    key={review.id}
+                    initial={{ opacity: 0, scale: 0.88, y: 10 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.88, y: -8 }}
+                    transition={{
+                      duration: 0.45,
+                      ease: animationEasings.standard,
+                    }}
+                    style={{
+                      left: `${review.mapX}%`,
+                      top: `${review.mapY}%`,
+                    }}
+                    className={cn(
+                      "pointer-events-none absolute -translate-x-1/2 -translate-y-1/2",
+                      isSelected ? "z-40" : "z-20 hover:z-40"
+                    )}
+                  >
+                    <button
+                      type="button"
+                      onMouseEnter={() => setIsCardHovered(true)}
+                      onMouseLeave={() => setIsCardHovered(false)}
+                      onClick={() => setSelectedReviewId(review.id)}
+                      className={cn(
+                        "pointer-events-auto absolute bottom-3.5 left-1/2 w-44 -translate-x-1/2 rounded-xl border bg-card/95 p-2.5 text-left shadow-md backdrop-blur-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        isSelected
+                          ? "border-primary shadow-elevated ring-2 ring-primary/25"
+                          : "border-border/80 hover:border-primary/50 hover:shadow-lg"
+                      )}
+                    >
+                      <div className="mb-1 flex items-center justify-between gap-1">
+                        <div className="flex min-w-0 items-center gap-1.5">
+                          <span
+                            className={cn(
+                              "flex size-4 shrink-0 items-center justify-center rounded-full text-[8px] font-bold",
+                              isSelected
+                                ? "bg-primary text-primary-foreground"
+                                : "bg-secondary text-secondary-foreground"
+                            )}
+                          >
+                            {getInitials(review.studentName)}
+                          </span>
+                          <span className="truncate text-[10.5px] font-semibold text-foreground">
+                            {shortName}
+                          </span>
+                        </div>
+                        <span
+                          className={cn(
+                            "shrink-0 rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold",
+                            isSelected
+                              ? "bg-accent/25 text-accent-foreground"
+                              : "bg-primary/10 text-primary"
+                          )}
+                        >
+                          {review.batchName}
+                        </span>
+                      </div>
+                      <p className="line-clamp-2 text-[10px] leading-snug text-muted-foreground">
+                        &ldquo;{review.quote}&rdquo;
+                      </p>
+                    </button>
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
           </div>
 
           {/* Expanded Full Review Card Below the Map (Shows Complete Review on Click) */}
@@ -212,7 +248,7 @@ export function BangladeshReviewsSection({
           </div>
         </div>
 
-        {/* Tablet & Mobile View: Transparent Bangladesh Map + Expanded Card + 2-Line Review Grid */}
+        {/* Tablet & Mobile View: Transparent Bangladesh Map + Expanded Card + Rotating 12 Cards */}
         <div className="space-y-5 lg:hidden">
           <div className="relative mx-auto aspect-[685/741] w-full max-w-sm">
             <Image
@@ -222,28 +258,29 @@ export function BangladeshReviewsSection({
               sizes="384px"
               className="select-none object-contain"
             />
-            {displayReviews.map((review) => {
-              const coords = MAP_PIN_COORDS[review.id];
-              if (!coords) return null;
-              const isActive = review.id === activeId;
+            {reviews.map((review) => {
+              const isVisible = visibleIds.has(review.id);
+              const isSelected = review.id === activeReview.id;
               return (
                 <button
-                  key={review.id}
+                  key={`m-dot-${review.id}`}
                   type="button"
                   aria-label={`Select ${review.studentName}`}
-                  onClick={() => setActiveId(review.id)}
+                  onClick={() => setSelectedReviewId(review.id)}
                   style={{
-                    left: `${coords.pinX}%`,
-                    top: `${coords.pinY}%`,
+                    left: `${review.mapX}%`,
+                    top: `${review.mapY}%`,
                   }}
                   className="absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer"
                 >
                   <span
                     className={cn(
-                      "block rounded-full border-2 border-card shadow-sm",
-                      isActive
+                      "block rounded-full border-2 border-card transition-all duration-300",
+                      isSelected
                         ? "size-4 bg-accent ring-2 ring-primary/40"
-                        : "size-3 bg-primary"
+                        : isVisible
+                          ? "size-3 bg-primary"
+                          : "size-2 bg-primary/35"
                     )}
                   />
                 </button>
@@ -264,17 +301,24 @@ export function BangladeshReviewsSection({
           </div>
 
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {displayReviews.map((review) => {
-              const isActive = review.id === activeId;
+            {visibleReviews.map((review) => {
+              const isSelected = review.id === activeReview.id;
               const shortName = review.studentName.replace(" (Sample)", "");
               return (
-                <button
+                <motion.button
                   key={review.id}
+                  layout
                   type="button"
-                  onClick={() => setActiveId(review.id)}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.35,
+                    ease: animationEasings.standard,
+                  }}
+                  onClick={() => setSelectedReviewId(review.id)}
                   className={cn(
-                    "rounded-xl border p-3 text-left transition-standard cursor-pointer",
-                    isActive
+                    "rounded-xl border p-3 text-left transition-colors cursor-pointer",
+                    isSelected
                       ? "border-primary bg-primary/5 shadow-sm"
                       : "border-border bg-card hover:border-primary/40"
                   )}
@@ -284,7 +328,7 @@ export function BangladeshReviewsSection({
                       {shortName}
                     </span>
                     <Badge
-                      variant={isActive ? "accent" : "muted"}
+                      variant={isSelected ? "accent" : "muted"}
                       className="px-2 py-0.5"
                     >
                       {review.batchName}
@@ -293,7 +337,7 @@ export function BangladeshReviewsSection({
                   <p className="line-clamp-2 typography-caption text-muted-foreground">
                     &ldquo;{review.quote}&rdquo;
                   </p>
-                </button>
+                </motion.button>
               );
             })}
           </div>
