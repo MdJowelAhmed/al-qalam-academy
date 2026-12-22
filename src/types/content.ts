@@ -262,3 +262,16 @@ export interface StudentReview {
   status: PublishStatus;
   isPlaceholderData: boolean;
 }
+
+export type JourneyAccentTone = "emerald" | "navy" | "gold" | "info" | "success";
+
+export interface LearningJourneyStep {
+  id: string;
+  academyId: AcademyId;
+  stepNumberBn: string;
+  titleBn: string;
+  descriptionBn: string;
+  iconName: "book-open" | "layers" | "message-square" | "mic" | "award";
+  accentTone: JourneyAccentTone;
+  status: PublishStatus;
+}

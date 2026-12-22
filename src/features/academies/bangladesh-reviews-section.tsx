@@ -18,7 +18,7 @@ interface BangladeshReviewsSectionProps {
 
 const VISIBLE_COUNT = 12;
 const SWAP_COUNT = 2;
-const ROTATE_INTERVAL_MS = 2000;
+const ROTATE_INTERVAL_MS = 4000;
 
 function getInitials(name: string): string {
   const clean = name.replace(/\s*\(Sample\)\s*/i, "").trim();
@@ -72,7 +72,7 @@ export function BangladeshReviewsSection({
         eyebrow="Nationwide Student Reviews"
         title="Students from Across Bangladesh"
         titleBn="সারাদেশের শিক্ষার্থীদের অভিজ্ঞতা ও রিভিউ"
-        description={`Featuring ${total} students from districts across all of Bangladesh—every 2 seconds, 2 reviews smoothly fade out and 2 new reviews appear at different districts on the map.`}
+        description={`Featuring ${total} students from districts across all of Bangladesh—every 4 seconds, 2 reviews smoothly fade out and 2 new reviews appear at different districts on the map.`}
         align="center"
       />
 
@@ -139,12 +139,25 @@ export function BangladeshReviewsSection({
                 return (
                   <motion.div
                     key={review.id}
-                    initial={{ opacity: 0, scale: 0.88, y: 10 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.88, y: -8 }}
-                    transition={{
-                      duration: 0.45,
-                      ease: animationEasings.standard,
+                    initial={{ opacity: 0, scale: 0.9, y: 12 }}
+                    animate={{
+                      opacity: 1,
+                      scale: 1,
+                      y: 0,
+                      transition: {
+                        duration: 0.95,
+                        delay: 0.45,
+                        ease: animationEasings.standard,
+                      },
+                    }}
+                    exit={{
+                      opacity: 0,
+                      scale: 0.9,
+                      y: -10,
+                      transition: {
+                        duration: 0.9,
+                        ease: animationEasings.standard,
+                      },
                     }}
                     style={{
                       left: `${review.mapX}%`,

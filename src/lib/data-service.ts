@@ -1,6 +1,7 @@
 import { academiesData } from "@/data/academies";
 import { academyContactsData } from "@/data/contact";
 import { galleryData } from "@/data/gallery";
+import { learningJourneyData } from "@/data/journey";
 import { footerNavigation, mainNavigation } from "@/data/navigation";
 import { programsData } from "@/data/programs";
 import { studentReviewsData } from "@/data/reviews";
@@ -13,6 +14,7 @@ import type {
   AcademyScope,
   CoreValue,
   GalleryItem,
+  LearningJourneyStep,
   NavigationLink,
   Program,
   SiteConfig,
@@ -93,6 +95,16 @@ export function getAcademyContacts(
 
 export function getStudentReviews(academyId?: AcademyId): StudentReview[] {
   return studentReviewsData.filter(
+    (item) =>
+      item.status === "published" &&
+      (academyId ? item.academyId === academyId : true)
+  );
+}
+
+export function getLearningJourneySteps(
+  academyId?: AcademyId
+): LearningJourneyStep[] {
+  return learningJourneyData.filter(
     (item) =>
       item.status === "published" &&
       (academyId ? item.academyId === academyId : true)
