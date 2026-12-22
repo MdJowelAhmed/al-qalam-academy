@@ -237,3 +237,28 @@ export interface CoreValue {
   description: string;
   iconName: "book-open" | "compass" | "heart-handshake" | "award" | "languages" | "users";
 }
+
+export type BangladeshDivision =
+  | "Dhaka"
+  | "Chattogram"
+  | "Sylhet"
+  | "Rajshahi"
+  | "Khulna"
+  | "Barishal"
+  | "Rangpur"
+  | "Mymensingh";
+
+export interface StudentReview {
+  id: string;
+  academyId: AcademyId;
+  studentName: string;
+  district: string;
+  division: BangladeshDivision;
+  batchName: string;
+  rating: number;
+  quote: string;
+  mapX: number;
+  mapY: number;
+  status: PublishStatus;
+  isPlaceholderData: boolean;
+}

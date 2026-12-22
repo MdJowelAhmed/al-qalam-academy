@@ -3,6 +3,7 @@ import { academyContactsData } from "@/data/contact";
 import { galleryData } from "@/data/gallery";
 import { footerNavigation, mainNavigation } from "@/data/navigation";
 import { programsData } from "@/data/programs";
+import { studentReviewsData } from "@/data/reviews";
 import { institutionValues, siteConfig } from "@/data/site";
 import { teachersData } from "@/data/teachers";
 import type {
@@ -15,6 +16,7 @@ import type {
   NavigationLink,
   Program,
   SiteConfig,
+  StudentReview,
   Teacher,
 } from "@/types/content";
 
@@ -86,6 +88,14 @@ export function getAcademyContacts(
 ): AcademyContactDetails[] {
   return academyContactsData.filter((item) =>
     academyId ? item.academyId === academyId : true
+  );
+}
+
+export function getStudentReviews(academyId?: AcademyId): StudentReview[] {
+  return studentReviewsData.filter(
+    (item) =>
+      item.status === "published" &&
+      (academyId ? item.academyId === academyId : true)
   );
 }
 

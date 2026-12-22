@@ -4,6 +4,7 @@ import { AcademyDetailView } from "@/features/academies/academy-detail-view";
 import {
   getAcademyById,
   getPrograms,
+  getStudentReviews,
   getTeachers,
 } from "@/lib/data-service";
 
@@ -19,12 +20,14 @@ export default function EnglishAcademyPage() {
 
   const programs = getPrograms("english-academy");
   const teachers = getTeachers("english-academy");
+  const reviews = getStudentReviews("english-academy");
 
   return (
     <AcademyDetailView
       academy={academy}
       programs={programs}
       teachers={teachers}
+      reviews={reviews}
     />
   );
 }

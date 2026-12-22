@@ -23,19 +23,22 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { layoutConfig } from "@/config/layout.config";
 import { getAcademyTheme } from "@/config/theme.config";
+import { BangladeshReviewsSection } from "@/features/academies/bangladesh-reviews-section";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
-import type { Academy, Program, Teacher } from "@/types/content";
+import type { Academy, Program, StudentReview, Teacher } from "@/types/content";
 
 interface AcademyDetailViewProps {
   academy: Academy;
   programs: Program[];
   teachers: Teacher[];
+  reviews?: StudentReview[];
 }
 
 export function AcademyDetailView({
   academy,
   programs,
   teachers,
+  reviews,
 }: AcademyDetailViewProps) {
   const academyTheme = getAcademyTheme(academy.id);
   const whatsappHref = buildWhatsAppUrl(
@@ -289,7 +292,7 @@ export function AcademyDetailView({
         />
         <div
           className={
-            teachers.length === 4
+            teachers.length === 2
               ? layoutConfig.grid.fourCol
               : layoutConfig.grid.threeCol
           }
@@ -299,6 +302,11 @@ export function AcademyDetailView({
           ))}
         </div>
       </SectionWrapper>
+
+      {/* Interactive Bangladesh Map + Student Reviews (Al Qalam English Academy) */}
+      {reviews && reviews.length > 0 && (
+        <BangladeshReviewsSection reviews={reviews} />
+      )}
 
       <CTASection
         title={`Have Questions About ${academy.name}?`}
