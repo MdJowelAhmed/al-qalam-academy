@@ -88,7 +88,7 @@ export const academiesData: Academy[] = [
     heroImage: {
       id: "img-madrasatul-qalam-hero",
       src: "/images/madrasatul-qalam-banner.jpg",
-      alt: "Serene sunlit Quranic and Islamic study hall at Madrasatul Qalam",
+      alt: "Madrasatul Qalam students and teachers gathered together in uniform",
     },
     status: "published",
     isPlaceholderData: true,
