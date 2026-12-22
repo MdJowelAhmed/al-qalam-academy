@@ -18,7 +18,7 @@ import { DemoDataBanner } from "@/components/shared/demo-data-banner";
 import { PageHeader } from "@/components/shared/page-header";
 import { ProgramCard } from "@/components/shared/program-card";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { TeacherCard } from "@/components/shared/teacher-card";
+import { TeacherSlider } from "@/components/shared/teacher-slider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { layoutConfig } from "@/config/layout.config";
@@ -316,24 +316,14 @@ export function AcademyDetailView({
         <LearningJourneySection steps={journeySteps} />
       )}
 
-      {/* Academy-Specific Faculty */}
+      {/* Academy-Specific Faculty Slider */}
       <SectionWrapper>
         <SectionHeading
           eyebrow="Dedicated Faculty"
           title={`Teachers at ${academy.name}`}
           description={`Faculty team dedicated exclusively to ${academy.name}. Official designations and credentials will be updated upon administrative verification.`}
         />
-        <div
-          className={
-            teachers.length === 2
-              ? layoutConfig.grid.fourCol
-              : layoutConfig.grid.threeCol
-          }
-        >
-          {teachers.map((teacher) => (
-            <TeacherCard key={teacher.id} teacher={teacher} />
-          ))}
-        </div>
+        <TeacherSlider teachers={teachers} />
       </SectionWrapper>
 
       {/* Interactive Bangladesh Map + Student Reviews (Al Qalam English Academy) */}
