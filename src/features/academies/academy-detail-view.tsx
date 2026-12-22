@@ -50,16 +50,15 @@ export function AcademyDetailView({
         aria-label={`${academy.name} Banner`}
         className="w-full border-b border-border bg-secondary"
       >
-        <div className="relative mx-auto aspect-[16/9] max-h-[76vh] w-full max-w-screen-2xl overflow-hidden bg-muted">
-          <Image
-            src={academy.heroImage.src}
-            alt={academy.heroImage.alt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </div>
+        <Image
+          src={academy.heroImage.src}
+          alt={academy.heroImage.alt}
+          width={1600}
+          height={900}
+          priority
+          sizes="100vw"
+          className="block h-auto w-full"
+        />
       </section>
 
       <PageHeader

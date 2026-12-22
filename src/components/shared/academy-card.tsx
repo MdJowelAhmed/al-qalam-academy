@@ -30,7 +30,7 @@ export function AcademyCard({ academy }: AcademyCardProps) {
           alt={academy.heroImage.alt}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute left-4 top-4">
           <Badge variant={academyTheme.badgeVariant} className="bg-card/95 backdrop-blur-xs">
