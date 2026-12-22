@@ -38,16 +38,6 @@ export const mainNavigation: NavigationLink[] = [
     href: "/programs",
   },
   {
-    id: "nav-activities",
-    label: "Activities",
-    href: "/activities",
-  },
-  {
-    id: "nav-news",
-    label: "News & Notices",
-    href: "/news",
-  },
-  {
     id: "nav-gallery",
     label: "Gallery",
     href: "/gallery",
@@ -75,9 +65,12 @@ export const footerNavigation = {
     { id: "foot-programs", label: "Programs & Courses", href: "/programs" },
   ],
   campusLife: [
-    { id: "foot-activities", label: "Activities & Events", href: "/activities" },
-    { id: "foot-news", label: "News & Notices", href: "/news" },
     { id: "foot-gallery", label: "Photo Gallery", href: "/gallery" },
     { id: "foot-contact", label: "Admissions & Contact", href: "/contact" },
+    {
+      id: "foot-certificates",
+      label: "Issue Certificates",
+      href: "/admin/certificates",
+    },
   ],
 };
