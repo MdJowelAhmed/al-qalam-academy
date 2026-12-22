@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, GraduationCap, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/layout/container";
-import { CampusVideoPlayer } from "@/components/shared/campus-video-player";
 import { MotionReveal } from "@/components/shared/motion-reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -70,23 +69,33 @@ export function HeroSection() {
             </div>
           </MotionReveal>
 
-          {/* Architectural Campus Visual Column */}
+          {/* Featured Institutional Portrait Banner — Mufti Saiful Rahman */}
           <MotionReveal preset="scale" delay={0.1} className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-xl border border-border bg-card p-2.5 shadow-elevated">
-              {site.heroVideo ? (
-                <CampusVideoPlayer video={site.heroVideo} />
-              ) : (
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-muted">
-                  <Image
-                    src="/images/campus-hero.jpg"
-                    alt="Modern sunlit campus courtyard of Al Qalam Educational Institutions"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
-                  />
+            <div className="relative overflow-hidden rounded-xl border border-border bg-card p-3 shadow-elevated">
+              <div className="relative aspect-[5/4] w-full overflow-hidden rounded-lg bg-secondary/10">
+                <Image
+                  src="/images/home-mufti-saiful-rahman.jpg"
+                  alt="Mufti Saiful Rahman — Al Qalam Educational Institutions"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-top"
+                />
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-secondary/85 via-secondary/35 to-transparent"
+                  aria-hidden="true"
+                />
+                <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+                  <div className="rounded-md bg-secondary/80 px-3.5 py-2 backdrop-blur-xs">
+                    <div className="font-heading text-base font-bold leading-tight text-secondary-foreground">
+                      Mufti Saiful Rahman
+                    </div>
+                    <div className="typography-caption text-accent">
+                      Al Qalam Educational Institutions
+                    </div>
+                  </div>
                 </div>
-              )}
+              </div>
 
               <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <Link

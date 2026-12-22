@@ -41,8 +41,8 @@ export const academiesData: Academy[] = [
     email: "english.academy@alqalam-edu.example",
     heroImage: {
       id: "img-english-academy-hero",
-      src: "/images/english-academy.jpg",
-      alt: "Bright modern classroom at Al Qalam English Academy",
+      src: "/images/english-academy-banner.jpg",
+      alt: "Al Qalam English Academy official banner featuring faculty — Hasnabad, South Keraniganj, Dhaka",
     },
     heroVideo: {
       id: "vid-english-academy-students",
@@ -87,8 +87,8 @@ export const academiesData: Academy[] = [
     email: "madrasatul.qalam@alqalam-edu.example",
     heroImage: {
       id: "img-madrasatul-qalam-hero",
-      src: "/images/madrasatul-qalam.jpg",
-      alt: "Serene Quranic and Islamic study hall at Madrasatul Qalam",
+      src: "/images/madrasatul-qalam-banner.jpg",
+      alt: "Serene sunlit Quranic and Islamic study hall at Madrasatul Qalam",
     },
     status: "published",
     isPlaceholderData: true,

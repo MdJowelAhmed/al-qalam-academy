@@ -55,6 +55,27 @@ export function AcademyDetailView({
         breadcrumbs={[{ label: academy.name }]}
       />
 
+      {/* Dedicated Academy Hero Banner Showcase */}
+      <SectionWrapper spacing="sm" className="pb-0">
+        <div
+          className={cn(
+            "overflow-hidden rounded-xl border bg-card p-2.5 shadow-elevated",
+            academyTheme.borderAccentClass
+          )}
+        >
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-muted">
+            <Image
+              src={academy.heroImage.src}
+              alt={academy.heroImage.alt}
+              fill
+              priority
+              sizes="(max-width: 1280px) 100vw, 1240px"
+              className="object-cover object-center"
+            />
+          </div>
+        </div>
+      </SectionWrapper>
+
       {/* Overview & Separate Office Summary */}
       <SectionWrapper>
         <div className="space-y-8">
@@ -62,20 +83,9 @@ export function AcademyDetailView({
 
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-7">
-              {academy.heroVideo ? (
+              {academy.heroVideo && (
                 <div className="overflow-hidden rounded-xl border border-border bg-card p-2 shadow-card">
                   <CampusVideoPlayer video={academy.heroVideo} />
-                </div>
-              ) : (
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-muted shadow-card">
-                  <Image
-                    src={academy.heroImage.src}
-                    alt={academy.heroImage.alt}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 60vw"
-                    className="object-cover"
-                  />
                 </div>
               )}
 
