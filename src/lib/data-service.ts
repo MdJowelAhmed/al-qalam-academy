@@ -1,5 +1,6 @@
 import { academiesData } from "@/data/academies";
 import { academyContactsData } from "@/data/contact";
+import { courseAudienceData } from "@/data/course-audience";
 import { galleryData } from "@/data/gallery";
 import { learningJourneyData } from "@/data/journey";
 import { footerNavigation, mainNavigation } from "@/data/navigation";
@@ -13,6 +14,7 @@ import type {
   AcademyId,
   AcademyScope,
   CoreValue,
+  CourseAudienceItem,
   GalleryItem,
   LearningJourneyStep,
   NavigationLink,
@@ -105,6 +107,16 @@ export function getLearningJourneySteps(
   academyId?: AcademyId
 ): LearningJourneyStep[] {
   return learningJourneyData.filter(
+    (item) =>
+      item.status === "published" &&
+      (academyId ? item.academyId === academyId : true)
+  );
+}
+
+export function getCourseAudience(
+  academyId?: AcademyId
+): CourseAudienceItem[] {
+  return courseAudienceData.filter(
     (item) =>
       item.status === "published" &&
       (academyId ? item.academyId === academyId : true)

@@ -24,10 +24,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { layoutConfig } from "@/config/layout.config";
 import { getAcademyTheme } from "@/config/theme.config";
 import { BangladeshReviewsSection } from "@/features/academies/bangladesh-reviews-section";
+import { CourseAudienceSection } from "@/features/academies/course-audience-section";
 import { LearningJourneySection } from "@/features/academies/learning-journey-section";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
 import type {
   Academy,
+  CourseAudienceItem,
   LearningJourneyStep,
   Program,
   StudentReview,
@@ -40,6 +42,7 @@ interface AcademyDetailViewProps {
   teachers: Teacher[];
   reviews?: StudentReview[];
   journeySteps?: LearningJourneyStep[];
+  audienceItems?: CourseAudienceItem[];
 }
 
 export function AcademyDetailView({
@@ -48,6 +51,7 @@ export function AcademyDetailView({
   teachers,
   reviews,
   journeySteps,
+  audienceItems,
 }: AcademyDetailViewProps) {
   const academyTheme = getAcademyTheme(academy.id);
   const whatsappHref = buildWhatsAppUrl(
@@ -291,6 +295,11 @@ export function AcademyDetailView({
           ))}
         </div>
       </SectionWrapper>
+
+      {/* Who This Course Is For ("কাদের জন্য আমাদের এই কোর্স?") */}
+      {audienceItems && audienceItems.length > 0 && (
+        <CourseAudienceSection items={audienceItems} />
+      )}
 
       {/* Interactive Rotary Dial Learning Journey (Al Qalam English Academy) */}
       {journeySteps && journeySteps.length > 0 && (

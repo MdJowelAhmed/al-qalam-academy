@@ -284,3 +284,13 @@ export interface LearningJourneyStep {
   accentTone: JourneyAccentTone;
   status: PublishStatus;
 }
+
+export interface CourseAudienceItem {
+  id: string;
+  academyId: AcademyId;
+  badgeBn: string;
+  titleBn: string;
+  descriptionBn: string;
+  iconName: "sprout" | "message-circle-question" | "pen-tool" | "users";
+  status: PublishStatus;
+}
