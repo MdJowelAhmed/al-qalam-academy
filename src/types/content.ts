@@ -317,3 +317,18 @@ export interface AcademyFaqItem {
   answerBn: string;
   status: PublishStatus;
 }
+
+export interface CourseModeOption {
+  id: string;
+  academyId: AcademyId;
+  mode: "offline" | "online";
+  isPreferred: boolean;
+  badgeBn: string;
+  titleBn: string;
+  subtitleBn: string;
+  descriptionBn: string;
+  highlightsBn: string[];
+  ctaLabelBn: string;
+  images: ImageAsset[];
+  status: PublishStatus;
+}

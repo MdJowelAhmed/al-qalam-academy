@@ -1,4 +1,8 @@
-import type { AcademyFaqItem, CampusFacility } from "@/types/content";
+import type {
+  AcademyFaqItem,
+  CampusFacility,
+  CourseModeOption,
+} from "@/types/content";
 
 /**
  * Campus & Residential Facilities + English Academy Specific FAQs
@@ -111,6 +115,102 @@ export const academyFaqsData: AcademyFaqItem[] = [
       "মাদরাসা বা বাংলা মিডিয়ামের শিক্ষার্থীরা কি সহজে মানিয়ে নিতে পারবে?",
     answerBn:
       "অবশ্যই। আমাদের পাঠদান পদ্ধতি সম্পূর্ণ সহজ ও বাংলা-সহায়ক ব্যাখ্যায় পরিচালিত, যাতে মাদরাসা ও বাংলা মিডিয়াম ব্যাকগ্রাউন্ডের শিক্ষার্থীরাও কোনো ভীতি ছাড়াই স্বাচ্ছন্দ্যে ইংরেজি শিখতে পারে।",
+    status: "published",
+  },
+];
+
+export const courseModesData: CourseModeOption[] = [
+  {
+    id: "mode-ea-offline",
+    academyId: "english-academy",
+    mode: "offline",
+    isPreferred: true,
+    badgeBn: "সবচেয়ে কার্যকরী • আমাদের প্রথম পছন্দ",
+    titleBn: "অফলাইন কোর্স (সরাসরি ক্যাম্পাস)",
+    subtitleBn: "৪০ দিনের নিবিড় প্র্যাকটিক্যাল Spoken English ও Grammar ব্যাচ",
+    descriptionBn:
+      "দ্রুত ইংরেজি বলার জড়তা কাটাতে আমরা অফলাইন কোর্সকেই সবচেয়ে বেশি প্রাধান্য দিই। সরাসরি শিক্ষকদের সামনে বসে প্র্যাকটিস, সহপাঠীদের সাথে দৈনন্দিন কথোপকথন এবং স্টেজ প্রেজেন্টেশনের ফলে শিক্ষার্থীরা সবচেয়ে দ্রুত ও বাস্তব উন্নতি অর্জন করে।",
+    highlightsBn: [
+      "শিক্ষকদের সরাসরি তত্ত্বাবধানে মুখোমুখি Spoken Practice ও উচ্চারণ সংশোধন",
+      "প্রতিদিন সহপাঠীদের সাথে Partner Dialogue ও লাইভ স্টেজ Speech Program",
+      "শালীন ইসলামী ক্যাম্পাস পরিবেশ ও দূরবর্তী শিক্ষার্থীদের আবাসিক সহায়তা",
+      "৪০ দিনের সুশৃঙ্খল রুটিনে শতভাগ মনোযোগ ও তাৎক্ষণিক ফিডব্যাক",
+      "৫টি স্ট্রাকচার্ড এক্সাম ও Overall Band Score-সহ QR-Verified সার্টিফিকেট",
+    ],
+    ctaLabelBn: "অফলাইন ব্যাচে ভর্তি হোন",
+    images: [
+      {
+        id: "img-offline-1",
+        src: "/images/courses/offline1.jpg",
+        alt: "Al Qalam English Academy offline classroom session 1",
+      },
+      {
+        id: "img-offline-2",
+        src: "/images/courses/offline2.jpg",
+        alt: "Al Qalam English Academy offline classroom session 2",
+      },
+      {
+        id: "img-offline-3",
+        src: "/images/courses/offline3.jpg",
+        alt: "Al Qalam English Academy offline spoken practice 3",
+      },
+      {
+        id: "img-offline-4",
+        src: "/images/courses/offline4.jpg",
+        alt: "Al Qalam English Academy offline student activity 4",
+      },
+      {
+        id: "img-offline-5",
+        src: "/images/courses/offline5.jpg",
+        alt: "Al Qalam English Academy offline presentation session 5",
+      },
+      {
+        id: "img-offline-6",
+        src: "/images/courses/offline6.jpg",
+        alt: "Al Qalam English Academy offline campus batch 6",
+      },
+    ],
+    status: "published",
+  },
+  {
+    id: "mode-ea-online",
+    academyId: "english-academy",
+    mode: "online",
+    isPreferred: false,
+    badgeBn: "দূর থেকে শেখার সুবিধা",
+    titleBn: "অনলাইন কোর্স (লাইভ ক্লাস)",
+    subtitleBn: "যারা ক্যাম্পাসে আসতে পারছেন না—তাদের জন্য ঘরে বসেই লাইভ ক্লাস",
+    descriptionBn:
+      "কর্মব্যস্ততা, পড়াশোনার চাপ বা দূরত্বের কারণে যারা সরাসরি ক্যাম্পাসে উপস্থিত হতে পারছেন না, তারা দেশ-বিদেশের যেকোনো প্রান্ত থেকে আমাদের ইন্টারঅ্যাক্টিভ লাইভ অনলাইন ব্যাচে যুক্ত হয়ে একদম জিরো থেকে ইংরেজি শিখতে পারবেন।",
+    highlightsBn: [
+      "ঘরে বসেই শিক্ষকদের সাথে সরাসরি লাইভ ইন্টারঅ্যাক্টিভ ক্লাস",
+      "জিরো থেকে Verb, Tense, Modal, Conditional ও Sentence Pattern শিক্ষা",
+      "অনলাইন Spoken Practice, প্রশ্নোত্তর ও নিয়মিত হোমওয়ার্ক ফিডব্যাক",
+      "দেশ ও প্রবাসের যেকোনো জায়গা থেকে সহজে অংশগ্রহণের সুযোগ",
+    ],
+    ctaLabelBn: "অনলাইন ব্যাচ সম্পর্কে জানুন",
+    images: [
+      {
+        id: "img-online-1",
+        src: "/images/courses/online1.jpg",
+        alt: "Al Qalam English Academy online live class 1",
+      },
+      {
+        id: "img-online-2",
+        src: "/images/courses/online2.jpg",
+        alt: "Al Qalam English Academy online live class 2",
+      },
+      {
+        id: "img-online-3",
+        src: "/images/courses/online3.jpg",
+        alt: "Al Qalam English Academy online interactive session 3",
+      },
+      {
+        id: "img-online-4",
+        src: "/images/courses/online4.jpg",
+        alt: "Al Qalam English Academy online spoken practice 4",
+      },
+    ],
     status: "published",
   },
 ];

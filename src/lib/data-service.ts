@@ -4,6 +4,7 @@ import { courseAudienceData } from "@/data/course-audience";
 import {
   academyFaqsData,
   campusFacilitiesData,
+  courseModesData,
 } from "@/data/english-academy-extras";
 import { galleryData } from "@/data/gallery";
 import { learningJourneyData } from "@/data/journey";
@@ -21,6 +22,7 @@ import type {
   CampusFacility,
   CoreValue,
   CourseAudienceItem,
+  CourseModeOption,
   GalleryItem,
   LearningJourneyStep,
   NavigationLink,
@@ -139,6 +141,14 @@ export function getCampusFacilities(academyId?: AcademyId): CampusFacility[] {
 
 export function getAcademyFaqs(academyId?: AcademyId): AcademyFaqItem[] {
   return academyFaqsData.filter(
+    (item) =>
+      item.status === "published" &&
+      (academyId ? item.academyId === academyId : true)
+  );
+}
+
+export function getCourseModes(academyId?: AcademyId): CourseModeOption[] {
+  return courseModesData.filter(
     (item) =>
       item.status === "published" &&
       (academyId ? item.academyId === academyId : true)

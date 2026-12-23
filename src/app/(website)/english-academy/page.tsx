@@ -6,6 +6,7 @@ import {
   getAcademyFaqs,
   getCampusFacilities,
   getCourseAudience,
+  getCourseModes,
   getLearningJourneySteps,
   getStudentReviews,
   getTeachers,
@@ -25,6 +26,7 @@ export default function EnglishAcademyPage() {
   const reviews = getStudentReviews("english-academy");
   const journeySteps = getLearningJourneySteps("english-academy");
   const audienceItems = getCourseAudience("english-academy");
+  const courseModes = getCourseModes("english-academy");
   const facilities = getCampusFacilities("english-academy");
   const faqs = getAcademyFaqs("english-academy");
 
@@ -36,6 +38,7 @@ export default function EnglishAcademyPage() {
       reviews={reviews}
       journeySteps={journeySteps}
       audienceItems={audienceItems}
+      courseModes={courseModes}
       facilities={facilities}
       faqs={faqs}
     />
