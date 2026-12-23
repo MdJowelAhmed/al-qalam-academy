@@ -69,7 +69,7 @@ export function CourseAudienceSection({ items }: CourseAudienceSectionProps) {
             একদম জিরো থেকে কনফিডেন্ট ইংলিশ
           </Badge>
           <h2 className="font-bengali text-3xl font-bold leading-tight text-foreground sm:text-4xl">
-            কাদের জন্য আমাদের{" "}
+            কাদের  আমাদের{" "}
             <span className="text-hero-accent">এই কোর্স?</span>
           </h2>
           <p className="font-bengali typography-lead text-muted-foreground">

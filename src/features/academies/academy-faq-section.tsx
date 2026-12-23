@@ -53,6 +53,7 @@ export function AcademyFaqSection({
               </AccordionItem>
             ))}
           </Accordion>
+           
 
           <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-xl border border-primary/20 bg-primary/5 p-4 sm:flex-row sm:items-center">
             <p className="font-bengali typography-small text-foreground/90">
