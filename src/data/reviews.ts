@@ -5,19 +5,22 @@ import type { StudentReview } from "@/types/content";
  * Every review has its own unique `(mapX, mapY)` percentage position on the
  * 685x741 transparent `bangladesh-map.png`, ordered so any rolling window of
  * 12 reviews stays evenly distributed across the entire country.
+ *
+ * Quotes are written in natural Bengali; student names include a realistic mix
+ * of Bengali and English scripts.
  */
 
 export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-dinajpur",
     academyId: "english-academy",
-    studentName: "Sabbir Hossain (Sample)",
+    studentName: "সাব্বির হোসেন",
     district: "Dinajpur",
     division: "Rangpur",
     batchName: "Batch 06",
     rating: 5,
     quote:
-      "The daily speaking drills and calm Islamic environment gave me real fluency within 40 days.",
+      "একদম জিরো লেভেল থেকে শুরু করেছিলাম। ৪০ দিনের প্রতিদিনের স্পোকেন প্র্যাকটিস আর শালীন ইসলামী পরিবেশ আমাকে খুব দ্রুত আত্মবিশ্বাসের সাথে ইংরেজি বলার যোগ্য করে তুলেছে।",
     mapX: 16,
     mapY: 16,
     status: "published",
@@ -26,13 +29,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-sylhet",
     academyId: "english-academy",
-    studentName: "Mahmudul Hasan (Sample)",
+    studentName: "Mahmudul Hasan",
     district: "Sylhet",
     division: "Sylhet",
     batchName: "Batch 07",
     rating: 5,
     quote:
-      "Focused vocabulary building and attentive mentorship helped me speak naturally on stage.",
+      "সিলেট থেকে এসে আল-কলম ইংলিশ একাডেমিতে ভর্তি হওয়া ছিল আমার জীবনের সেরা সিদ্ধান্ত। শিক্ষকদের নিবিড় তত্ত্বাবধান আর নিয়মিত ভোকাবুলারি অনুশীলন আমাকে স্টেজে স্বাচ্ছন্দ্যে কথা বলতে শিখিয়েছে।",
     mapX: 74,
     mapY: 31,
     status: "published",
@@ -41,13 +44,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-khulna",
     academyId: "english-academy",
-    studentName: "Ashraful Alam (Sample)",
+    studentName: "আশরাফুল আলম",
     district: "Khulna",
     division: "Khulna",
     batchName: "Batch 08",
     rating: 5,
     quote:
-      "Warm brotherhood and disciplined spoken practice made the journey truly worthwhile.",
+      "আগে ইংরেজি বলতে গেলেই ভয় লাগত এবং বাক্য সাজাতে পারতাম না। এখানে মাত্র ২৫ জনের ছোট ব্যাচে প্রতিদিন পার্টনার ডায়ালগ প্র্যাকটিস করে আমার সব জড়তা কেটে গেছে।",
     mapX: 29,
     mapY: 66,
     status: "published",
@@ -56,13 +59,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-dhaka",
     academyId: "english-academy",
-    studentName: "Tanvir Ahmed (Sample)",
+    studentName: "Tanvir Ahmed",
     district: "Dhaka",
     division: "Dhaka",
     batchName: "Batch 08",
     rating: 5,
     quote:
-      "The 40-day speaking and grammar routine transformed my confidence in public presentations.",
+      "৪০ দিনের পরিকল্পিত রুটিন, সহজ বাংলায় টেন্স ও মডাল ভার্বের ব্যাখ্যা এবং প্রতিদিনের স্পিচ প্রোগ্রাম আমার ইংরেজি বলার আত্মবিশ্বাস পুরোপুরি বদলে দিয়েছে।",
     mapX: 46,
     mapY: 47,
     status: "published",
@@ -71,13 +74,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-rangpur",
     academyId: "english-academy",
-    studentName: "Rakibul Islam (Sample)",
+    studentName: "রাকিবুল ইসলাম",
     district: "Rangpur",
     division: "Rangpur",
     batchName: "Batch 07",
     rating: 5,
     quote:
-      "Balanced modern English practice with respectful Adab—every single class felt purposeful.",
+      "আধুনিক ইংরেজি শিক্ষার সাথে এত সুন্দর ইসলামী আদব ও শৃঙ্খলা খুব কম জায়গায় দেখা যায়। প্রতিটি ক্লাসই ছিল প্রাণবন্ত, কার্যকর এবং শেখার মতো পরিবেশে ভরপুর।",
     mapX: 30,
     mapY: 19,
     status: "published",
@@ -86,13 +89,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-chattogram",
     academyId: "english-academy",
-    studentName: "Saiful Islam (Sample)",
+    studentName: "Saiful Islam",
     district: "Chattogram",
     division: "Chattogram",
     batchName: "Batch 08",
     rating: 5,
     quote:
-      "Overcame my fear of speaking in front of an audience by the final Speech Program exam.",
+      "চট্টগ্রাম থেকে এসে অফলাইন ব্যাচ করেছি। মানুষের সামনে দাঁড়িয়ে ইংরেজিতে কথা বলার যে ভীতি ছিল, ফাইনাল স্পিচ প্রোগ্রামের আগেই তা সম্পূর্ণ দূর হয়ে গেছে আলহামদুলিল্লাহ।",
     mapX: 74,
     mapY: 67,
     status: "published",
@@ -101,13 +104,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-rajshahi",
     academyId: "english-academy",
-    studentName: "Naimur Rahman (Sample)",
+    studentName: "নাঈমুর রহমান",
     district: "Rajshahi",
     division: "Rajshahi",
     batchName: "Batch 06",
     rating: 5,
     quote:
-      "Structured 5-exam assessments kept me focused and helped me improve my spoken band score.",
+      "পাঁচটি ধাপের স্ট্রাকচার্ড এক্সাম ও প্রতিটি পরীক্ষার পর শিক্ষকদের ব্যক্তিগত ফিডব্যাক আমাকে নিজের দুর্বলতা চিনতে এবং স্পোকেন ব্যান্ড স্কোর বাড়াতে দারুণ সাহায্য করেছে।",
     mapX: 17,
     mapY: 37,
     status: "published",
@@ -116,13 +119,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-mymensingh",
     academyId: "english-academy",
-    studentName: "Abdullah Al-Noman (Sample)",
+    studentName: "Abdullah Al-Noman",
     district: "Mymensingh",
     division: "Mymensingh",
     batchName: "Batch 08",
     rating: 5,
     quote:
-      "Built a strong daily English speaking habit through guided partner dialogues and mock tests.",
+      "মুখস্থ বিদ্যা নয়—কীভাবে নিজেই সঠিক বাক্য তৈরি করে দৈনন্দিন কথোপকথন চালাতে হয়, তা এখানে হাতে-কলমে শিখেছি। প্রতিদিনের ডায়ালগ সেশনগুলো দারুণ কার্যকর ছিল।",
     mapX: 46,
     mapY: 32,
     status: "published",
@@ -131,13 +134,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-barishal",
     academyId: "english-academy",
-    studentName: "Mehedi Hasan (Sample)",
+    studentName: "মেহেদী হাসান",
     district: "Barishal",
     division: "Barishal",
     batchName: "Batch 05",
     rating: 5,
     quote:
-      "Noticeable improvement in pronunciation and sentence accuracy from day one to graduation.",
+      "প্রথম দিন থেকেই উচ্চারণ ও বাক্য গঠনের ওপর বিশেষ গুরুত্ব দেওয়া হয়। কোর্স শেষ করার পর নিজেই অবাক হয়েছি—এখন খুব স্বাভাবিকভাবেই ইংরেজিতে কথা বলতে পারি।",
     mapX: 47,
     mapY: 66,
     status: "published",
@@ -146,13 +149,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-cumilla",
     academyId: "english-academy",
-    studentName: "Tariqul Islam (Sample)",
+    studentName: "Tariqul Islam",
     district: "Cumilla",
     division: "Chattogram",
     batchName: "Batch 06",
     rating: 5,
     quote:
-      "Clear explanations of grammar and regular Speech Programs made learning enjoyable.",
+      "গ্রামারকে এত সহজ ও আনন্দদায়কভাবে আগে কখনো বুঝিনি। স্যারদের আন্তরিক ব্যবহার আর নিয়মিত প্রেজেন্টেশন সেশন ইংরেজি শেখার প্রতি আমার ভালোবাসা বাড়িয়ে দিয়েছে।",
     mapX: 60,
     mapY: 51,
     status: "published",
@@ -161,13 +164,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-kushtia",
     academyId: "english-academy",
-    studentName: "Hasibul Hasan (Sample)",
+    studentName: "হাসিবুল হাসান",
     district: "Kushtia",
     division: "Khulna",
     batchName: "Batch 07",
     rating: 5,
     quote:
-      "Teachers gave personal feedback on pronunciation and presentation skills every week.",
+      "প্রতি সপ্তাহে স্যাররা আমাদের উচ্চারণ ও প্রেজেন্টেশন আলাদাভাবে যাচাই করে ভুলগুলো শুধরে দিতেন। এই ব্যক্তিগত যত্নই আল-কলম ইংলিশ একাডেমিকে সবার থেকে আলাদা করেছে।",
     mapX: 25,
     mapY: 48,
     status: "published",
@@ -176,13 +179,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-bogura",
     academyId: "english-academy",
-    studentName: "Fahim Shahriar (Sample)",
+    studentName: "Fahim Shahriar",
     district: "Bogura",
     division: "Rajshahi",
     batchName: "Batch 08",
     rating: 5,
     quote:
-      "Verb, vocabulary, and tense sessions removed all my hesitation while forming sentences.",
+      "ভার্ব, ভোকাবুলারি, টেন্স এবং কন্ডিশনাল সেন্টেন্সের সহজ প্যাটার্নগুলো শেখার পর বাক্য তৈরি করতে আমার আর কোনো দ্বিধা থাকে না। প্রতিটি ক্লাস সত্যিই অসাধারণ।",
     mapX: 31,
     mapY: 31,
     status: "published",
@@ -193,13 +196,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-panchagarh",
     academyId: "english-academy",
-    studentName: "Imran Hossain (Sample)",
+    studentName: "ইমরান হোসেন",
     district: "Panchagarh",
     division: "Rangpur",
     batchName: "Batch 09",
     rating: 5,
     quote:
-      "Travelling from Panchagarh was completely worth it—my English speaking improved dramatically in just one batch.",
+      "সুদূর পঞ্চগড় থেকে এসে ৪০ দিনের ব্যাচটি করেছি এবং আমার আসাটা শতভাগ সার্থক হয়েছে। মাত্র এক ব্যাচেই আমার ইংরেজি বলার দক্ষতা অভাবনীয়ভাবে উন্নত হয়েছে।",
     mapX: 18,
     mapY: 8,
     status: "published",
@@ -208,13 +211,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-coxsbazar",
     academyId: "english-academy",
-    studentName: "Mizanur Rahman (Sample)",
+    studentName: "Mizanur Rahman",
     district: "Cox's Bazar",
     division: "Chattogram",
     batchName: "Batch 07",
     rating: 5,
     quote:
-      "Coming from Cox's Bazar to complete the intensive batch gave me lifelong confidence in spoken English.",
+      "কক্সবাজার থেকে এসে আবাসিক পরিবেশে থেকে নিবিড় ব্যাচটি সম্পন্ন করেছি। এখানকার ভ্রাতৃত্বপূর্ণ পরিবেশ ও প্রতিদিনের স্পোকেন চর্চা আমাকে আজীবনের আত্মবিশ্বাস দিয়েছে।",
     mapX: 76,
     mapY: 84,
     status: "published",
@@ -223,13 +226,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-habiganj",
     academyId: "english-academy",
-    studentName: "Ariful Islam (Sample)",
+    studentName: "আরিফুল ইসলাম",
     district: "Habiganj",
     division: "Sylhet",
     batchName: "Batch 09",
     rating: 5,
     quote:
-      "Studying alongside motivated brothers from every district created a supportive atmosphere I will never forget.",
+      "দেশের নানা জেলা থেকে আসা আগ্রহী ভাইদের সাথে একসাথে পড়াশোনা ও ইংরেজি চর্চা করার অভিজ্ঞতা কখনো ভুলবো না। সবাই একে অপরকে শেখার ব্যাপারে উৎসাহ দিতাম।",
     mapX: 65,
     mapY: 39,
     status: "published",
@@ -238,13 +241,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-jashore",
     academyId: "english-academy",
-    studentName: "Rashedul Islam (Sample)",
+    studentName: "Rashedul Islam",
     district: "Jashore",
     division: "Khulna",
     batchName: "Batch 06",
     rating: 5,
     quote:
-      "My pronunciation and fluency jumped noticeably after the two spoken exams and individual examiner remarks.",
+      "দুটি স্পোকেন এক্সাম এবং এক্সামিনারদের আলাদা আলাদা মূল্যায়নের পর আমার উচ্চারণ ও ফ্লুয়েন্সিতে বড় পরিবর্তন এসেছে। সত্যিই খুব গোছানো ও কার্যকর একটা কোর্স।",
     mapX: 24,
     mapY: 57,
     status: "published",
@@ -253,13 +256,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-tangail",
     academyId: "english-academy",
-    studentName: "Zubaer Ahmad (Sample)",
+    studentName: "যুবায়ের আহমদ",
     district: "Tangail",
     division: "Dhaka",
     batchName: "Batch 07",
     rating: 5,
     quote:
-      "Daily vocabulary reviews and spoken exams kept me disciplined and excited to attend class every morning.",
+      "প্রতিদিন সকালে নতুন ভোকাবুলারি রিভিশন আর স্পোকেন সেশনের জন্য ক্লাসে আসার আগ্রহ থাকত। মাদরাসা ব্যাকগ্রাউন্ড হয়েও একদম সহজে সবকিছু আয়ত্ত করতে পেরেছি।",
     mapX: 40,
     mapY: 39,
     status: "published",
@@ -268,13 +271,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-noakhali",
     academyId: "english-academy",
-    studentName: "Noman Chowdhury (Sample)",
+    studentName: "Noman Chowdhury",
     district: "Noakhali",
     division: "Chattogram",
     batchName: "Batch 08",
     rating: 5,
     quote:
-      "I used to hesitate before speaking a single sentence, and now I can present comfortably in English.",
+      "আগে একটি ইংরেজি বাক্য বলতে গেলেও অনেক সময় থেমে যেতাম। এখন স্যারদের দেখানো সেন্টেন্স প্যাটার্ন ব্যবহার করে অনায়াসেই সবার সামনে প্রেজেন্টেশন দিতে পারি।",
     mapX: 59,
     mapY: 62,
     status: "published",
@@ -283,13 +286,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-pabna",
     academyId: "english-academy",
-    studentName: "Kamrul Hasan (Sample)",
+    studentName: "কামরুল হাসান",
     district: "Pabna",
     division: "Rajshahi",
     batchName: "Batch 09",
     rating: 5,
     quote:
-      "From basic verb charts to confident stage speeches, the 40-day syllabus is structured like nowhere else.",
+      "একদম বেসিক ভার্ব চার্ট থেকে শুরু করে স্টেজ স্পিচ পর্যন্ত ৪০ দিনের সিলেবাসটি এতটাই পরিকল্পিত যে নিয়মিত উপস্থিত থাকলেই যে কেউ ইংরেজি শিখতে পারবে।",
     mapX: 30,
     mapY: 42,
     status: "published",
@@ -298,13 +301,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-kurigram",
     academyId: "english-academy",
-    studentName: "Minhajul Abedin (Sample)",
+    studentName: "Minhajul Abedin",
     district: "Kurigram",
     division: "Rangpur",
     batchName: "Batch 08",
     rating: 5,
     quote:
-      "The teachers never rush a topic. Their patient step-by-step tense drills helped me speak with complete clarity.",
+      "এখানকার শিক্ষকরা কোনো টপিক নিয়ে তাড়াহুড়ো করেন না। দুর্বল শিক্ষার্থীদের বারবার বুঝিয়ে দেওয়া ও হাতে-কলমে টেন্স প্র্যাকটিস করানো আমার সবচেয়ে ভালো লেগেছে।",
     mapX: 36,
     mapY: 16,
     status: "published",
@@ -313,13 +316,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-patuakhali",
     academyId: "english-academy",
-    studentName: "Sajjadur Rahman (Sample)",
+    studentName: "সাজ্জাদুর রহমান",
     district: "Patuakhali",
     division: "Barishal",
     batchName: "Batch 09",
     rating: 5,
     quote:
-      "An ideal blend of practical English fluency and respectful Islamic character—highly recommended for every learner.",
+      "ব্যবহারিক ইংরেজি দক্ষতা এবং শালীন ইসলামী আদবের এক চমৎকার সমন্বয়। যারা একদম শুরু থেকে নির্ভরযোগ্য পরিবেশে ইংরেজি শিখতে চান, তাদের জন্য সেরা প্রতিষ্ঠান।",
     mapX: 46,
     mapY: 75,
     status: "published",
@@ -328,13 +331,13 @@ export const studentReviewsData: StudentReview[] = [
   {
     id: "rev-ea-sunamganj",
     academyId: "english-academy",
-    studentName: "Shafiqul Islam (Sample)",
+    studentName: "Shafiqul Islam",
     district: "Sunamganj",
     division: "Sylhet",
     batchName: "Batch 07",
     rating: 5,
     quote:
-      "Every afternoon speaking circle pushed me out of my comfort zone in the kindest, most encouraging way.",
+      "প্রতিদিনের স্পোকেন সার্কেল আর ডেইলি কমন সেন্টেন্স প্র্যাকটিস আমাকে জড়তা ভেঙে বাইরে বেরিয়ে আসতে সাহায্য করেছে। আল-কলমের প্রতিটি শিক্ষকের প্রতি আমি কৃতজ্ঞ।",
     mapX: 60,
     mapY: 29,
     status: "published",

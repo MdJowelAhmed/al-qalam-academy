@@ -21,11 +21,12 @@ const SWAP_COUNT = 2;
 const ROTATE_INTERVAL_MS = 4000;
 
 function getInitials(name: string): string {
-  const clean = name.replace(/\s*\(Sample\)\s*/i, "").trim();
+  const clean = name.replace(/\s*\((Sample|নমুনা)\)\s*/gi, "").trim();
   const parts = clean.split(/\s+/);
+  const firstChar = (word: string) => Array.from(word)[0] ?? "";
   return parts.length >= 2
-    ? `${parts[0][0]}${parts[1][0]}`.toUpperCase()
-    : clean.slice(0, 2).toUpperCase();
+    ? `${firstChar(parts[0])}${firstChar(parts[1])}`.toUpperCase()
+    : Array.from(clean).slice(0, 2).join("").toUpperCase();
 }
 
 export function BangladeshReviewsSection({
@@ -69,16 +70,15 @@ export function BangladeshReviewsSection({
   return (
     <SectionWrapper id="student-reviews" surface="default" containerSize="wide">
       <SectionHeading
-        eyebrow="Nationwide Student Reviews"
-        title="Students from Across Bangladesh"
-        titleBn="সারাদেশের শিক্ষার্থীদের অভিজ্ঞতা ও রিভিউ"
-        description={`Featuring ${total} students from districts across all of Bangladesh—every 4 seconds, 2 reviews smoothly fade out and 2 new reviews appear at different districts on the map.`}
+        eyebrow="সারাদেশের শিক্ষার্থীদের রিভিউ"
+        title="বাংলাদেশের বিভিন্ন জেলার শিক্ষার্থীদের অভিজ্ঞতা"
+        description={`সারাদেশের ${total}টি জেলার শিক্ষার্থীদের বাস্তব অনুভূতি—প্রতি ৪ সেকেন্ড পরপর ২টি রিভিউ স্মুথভাবে পরিবর্তন হয়ে নতুন জেলায় প্রদর্শিত হয়।`}
         align="center"
       />
 
       <DemoDataBanner
         className="mx-auto mb-8 max-w-4xl"
-        message="Sample Student Reviews: Student reviews moving across districts on the map are illustrative placeholders pending verified testimonials."
+        message="নমুনা শিক্ষার্থী রিভিউ: ম্যাপে প্রদর্শিত শিক্ষার্থী রিভিউগুলো ডেমো হিসেবে রাখা হয়েছে; যাচাইকৃত রিভিউ যুক্ত হলে তা আপডেট করা হবে।"
       />
 
       {/* Full-Width Frameless Map Stage */}
@@ -174,7 +174,7 @@ export function BangladeshReviewsSection({
                       onMouseLeave={() => setIsCardHovered(false)}
                       onClick={() => setSelectedReviewId(review.id)}
                       className={cn(
-                        "pointer-events-auto absolute bottom-3.5 left-1/2 w-44 -translate-x-1/2 rounded-xl border bg-card/95 p-2.5 text-left shadow-md backdrop-blur-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        "pointer-events-auto absolute bottom-3.5 left-1/2 w-52 -translate-x-1/2 rounded-xl border bg-card/95 p-2.5 text-left shadow-md backdrop-blur-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         isSelected
                           ? "border-primary shadow-elevated ring-2 ring-primary/25"
                           : "border-border/80 hover:border-primary/50 hover:shadow-lg"
@@ -184,7 +184,7 @@ export function BangladeshReviewsSection({
                         <div className="flex min-w-0 items-center gap-1.5">
                           <span
                             className={cn(
-                              "flex size-4 shrink-0 items-center justify-center rounded-full text-[8px] font-bold",
+                              "flex size-4 shrink-0 items-center justify-center rounded-full font-bengali text-[8px] font-bold",
                               isSelected
                                 ? "bg-primary text-primary-foreground"
                                 : "bg-secondary text-secondary-foreground"
@@ -192,7 +192,7 @@ export function BangladeshReviewsSection({
                           >
                             {getInitials(review.studentName)}
                           </span>
-                          <span className="truncate text-[10.5px] font-semibold text-foreground">
+                          <span className="truncate font-bengali text-[10.5px] font-semibold text-foreground">
                             {shortName}
                           </span>
                         </div>
@@ -207,7 +207,7 @@ export function BangladeshReviewsSection({
                           {review.batchName}
                         </span>
                       </div>
-                      <p className="line-clamp-2 text-[10px] leading-snug text-muted-foreground">
+                      <p className="line-clamp-4 font-bengali text-[10px] leading-snug text-muted-foreground">
                         &ldquo;{review.quote}&rdquo;
                       </p>
                     </button>
@@ -253,7 +253,7 @@ export function BangladeshReviewsSection({
                   className="mt-0.5 size-5 shrink-0 text-primary/35"
                   aria-hidden="true"
                 />
-                <p className="typography-body text-foreground/90 leading-relaxed">
+                <p className="font-bengali typography-body text-foreground/90 leading-relaxed">
                   &ldquo;{activeReview.quote}&rdquo;
                 </p>
               </div>
@@ -308,7 +308,7 @@ export function BangladeshReviewsSection({
               </span>
               <Badge variant="accent">{activeReview.batchName}</Badge>
             </div>
-            <p className="typography-small text-foreground/90 leading-relaxed">
+            <p className="font-bengali typography-small text-foreground/90 leading-relaxed">
               &ldquo;{activeReview.quote}&rdquo;
             </p>
           </div>
@@ -347,7 +347,7 @@ export function BangladeshReviewsSection({
                       {review.batchName}
                     </Badge>
                   </div>
-                  <p className="line-clamp-2 typography-caption text-muted-foreground">
+                  <p className="line-clamp-4 font-bengali typography-caption text-muted-foreground leading-relaxed">
                     &ldquo;{review.quote}&rdquo;
                   </p>
                 </motion.button>
