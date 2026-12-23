@@ -21,19 +21,19 @@ export default function AdminCertificatesPage() {
   return (
     <div className={certFontVariablesClassName}>
       <PageHeader
-        eyebrow="Al Qalam English Academy · Admin"
-        title="Issue & Manage Certificates"
-        titleBn="সার্টিফিকেট তৈরি ও ব্যবস্থাপনা"
-        description="Add new candidates after each 40-day batch with their father's name, date of birth, and 5 exam band scores to generate a unique QR-verified A4 portrait certificate."
+        eyebrow="আল-কলম ইংলিশ একাডেমি • অ্যাডমিন প্যানেল"
+        title="সার্টিফিকেট তৈরি ও ব্যবস্থাপনা"
+        titleBn="QR-Verified Academic Assessment Report Form"
+        description="প্রতি ৪০ দিনের ব্যাচ শেষে শিক্ষার্থীর নাম, পিতার নাম, জন্ম তারিখ ও ৫টি এক্সামের ব্যান্ড স্কোর যুক্ত করে ইউনিক QR-ভেরিফায়েড A4 পোর্ট্রেট সার্টিফিকেট তৈরি, প্রিন্ট ও PDF ডাউনলোড করুন।"
         breadcrumbs={[
           { label: "Al Qalam English Academy", href: "/english-academy" },
-          { label: "Issue Certificates" },
+          { label: "Certificates Admin" },
         ]}
-        badgeLabel="Live Certificate Store"
-        badgeVariant="primary"
+        badgeLabel="QR সার্টিফিকেট সিস্টেম"
+        badgeVariant="accent"
       />
 
-      <SectionWrapper>
+      <SectionWrapper surface="subtle" withPattern>
         <CertificateManager
           initialCertificates={certificates}
           defaultIssueDate={today}
