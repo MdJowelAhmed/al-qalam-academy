@@ -13,7 +13,6 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
-import { CTASection } from "@/components/sections/cta-section";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { CampusVideoPlayer } from "@/components/shared/campus-video-player";
 import { ProgramCard } from "@/components/shared/program-card";
@@ -413,14 +412,6 @@ export function AcademyDetailView({
           academyName={academy.name}
         />
       )}
-
-      <CTASection
-        title={`Have Questions About ${academy.name}?`}
-        description={`Reach out directly to the ${academy.name} office for verified admission timelines, curriculum guides, and campus appointments.`}
-        primaryCtaHref={`/contact?academy=${academy.id}`}
-        whatsappNumber={academy.whatsappNumber}
-        whatsappMessage={`Assalamu Alaikum, I would like information about ${academy.name}.`}
-      />
     </>
   );
 }

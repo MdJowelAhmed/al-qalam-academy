@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
-import { CTASection } from "@/components/sections/cta-section";
 import { AcademyCard } from "@/components/shared/academy-card";
 import { MotionReveal } from "@/components/shared/motion-reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -84,9 +83,6 @@ export default function HomePage() {
 
       {/* 7. Student Voices & Nationwide Trust */}
       <StudentTrustSection reviews={homeContent.studentHighlights} />
-
-      {/* 8. Admissions & Direct WhatsApp CTA */}
-      <CTASection />
     </>
   );
 }

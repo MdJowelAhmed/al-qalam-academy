@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
-import { CTASection } from "@/components/sections/cta-section";
 import { DemoDataBanner } from "@/components/shared/demo-data-banner";
 import { PageHeader } from "@/components/shared/page-header";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -188,8 +187,6 @@ export default function AboutPage() {
           </CardContent>
         </Card>
       </SectionWrapper>
-
-      <CTASection />
     </>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
-import { CTASection } from "@/components/sections/cta-section";
 import { DemoDataBanner } from "@/components/shared/demo-data-banner";
 import { GalleryGrid } from "@/components/shared/gallery-grid";
 import { PageHeader } from "@/components/shared/page-header";
@@ -31,8 +30,6 @@ export default function GalleryPage() {
           <GalleryGrid items={items} />
         </div>
       </SectionWrapper>
-
-      <CTASection />
     </>
   );
 }

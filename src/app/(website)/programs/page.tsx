@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
-import { CTASection } from "@/components/sections/cta-section";
 import { DemoDataBanner } from "@/components/shared/demo-data-banner";
 import { PageHeader } from "@/components/shared/page-header";
 import { ProgramsBrowser } from "@/features/programs/programs-browser";
@@ -31,11 +30,6 @@ export default function ProgramsPage() {
           <ProgramsBrowser programs={programs} />
         </div>
       </SectionWrapper>
-
-      <CTASection
-        title="Need Help Selecting the Right Program?"
-        description="Our academic coordinators at Al Qalam English Academy and Madrasatul Qalam can guide you on age placement, curriculum prerequisites, and assessment schedules."
-      />
     </>
   );
 }
