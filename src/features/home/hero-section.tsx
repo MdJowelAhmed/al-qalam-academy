@@ -9,29 +9,12 @@ import {
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { themeConfig } from "@/config/theme.config";
-import { getSiteConfig } from "@/lib/data-service";
+import { getHomePageContent, getSiteConfig } from "@/lib/data-service";
 import { cn } from "@/lib/utils";
-
-const heroPillars = [
-  {
-    label: "Wing A",
-    title: "English Academy",
-    sub: "Modern English Medium",
-  },
-  {
-    label: "Wing B",
-    title: "Madrasatul Qalam",
-    sub: "Quran, Hifz & Islamic Studies",
-  },
-  {
-    label: "Ethos",
-    title: "Knowledge & Adab",
-    sub: "Balanced Moral Character",
-  },
-];
 
 export function HeroSection() {
   const site = getSiteConfig();
+  const { heroPillars } = getHomePageContent();
 
   return (
     <section
@@ -42,46 +25,47 @@ export function HeroSection() {
     >
       <Container className="relative z-10">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Editorial Copy Column — renders immediately for fast LCP */}
+          {/* Editorial Copy Column — Server Component for fast LCP */}
           <div className="space-y-6 lg:col-span-6">
             {/* Institutional Pill */}
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-primary/20 bg-card/85 px-4 py-1.5 shadow-xs backdrop-blur-xs">
+            <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-primary/25 bg-card/90 px-4 py-1.5 shadow-xs backdrop-blur-xs">
+              <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
               <span className="font-bengali typography-caption font-semibold text-primary">
                 {site.institutionNameBn}
               </span>
             </div>
 
-            <div className="space-y-3">
-              <h1 className="typography-display text-foreground">
-                Nurturing Excellence in{" "}
-                <span className="text-hero-accent">
-                  Modern &amp; Islamic Education
-                </span>
+            <div className="space-y-3.5">
+              <h1 className="font-bengali typography-display text-foreground leading-tight">
+                আধুনিক ইংরেজি ও ইসলামী শিক্ষার{" "}
+                <span className="text-hero-accent">সমন্বিত উৎকর্ষতা</span>
               </h1>
-              <p className="font-bengali text-base font-medium text-primary sm:text-lg">
-                {site.taglineBn}
+              <p className="typography-small font-medium tracking-wide text-primary/90">
+                {site.institutionName} &bull; {site.tagline}
               </p>
             </div>
 
-            <p className="typography-lead max-w-xl">{site.description}</p>
+            <p className="font-bengali typography-lead max-w-xl leading-relaxed">
+              {site.description}
+            </p>
 
             {/* Primary Actions */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Button asChild size="lg">
+              <Button asChild size="lg" className="font-bengali">
                 <Link href="/english-academy">
                   <GraduationCap className="size-4" />
-                  English Academy
+                  আল-কলম ইংলিশ একাডেমি
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="secondary">
+              <Button asChild size="lg" variant="secondary" className="font-bengali">
                 <Link href="/madrasatul-qalam">
                   <BookOpen className="size-4" />
-                  Madrasatul Qalam
+                  মাদরাসাতুল কলম
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline">
+              <Button asChild size="lg" variant="outline" className="font-bengali">
                 <Link href="/contact">
-                  Admissions
+                  ভর্তি ও যোগাযোগ
                   <ArrowRight className="size-4" />
                 </Link>
               </Button>
@@ -91,17 +75,17 @@ export function HeroSection() {
             <div className="grid grid-cols-1 gap-3 pt-3 sm:grid-cols-3">
               {heroPillars.map((pillar) => (
                 <div
-                  key={pillar.title}
-                  className="rounded-lg border border-border/80 bg-card/80 px-3.5 py-3 shadow-xs backdrop-blur-xs"
+                  key={pillar.id}
+                  className="rounded-lg border border-border/80 bg-card/85 px-3.5 py-3 shadow-xs backdrop-blur-xs transition-standard hover:border-primary/30 hover:shadow-sm"
                 >
-                  <div className="typography-caption font-semibold uppercase tracking-wider text-primary">
+                  <div className="font-bengali typography-caption font-semibold text-primary">
                     {pillar.label}
                   </div>
-                  <div className="typography-small font-semibold text-foreground">
+                  <div className="mt-0.5 typography-small font-semibold text-foreground leading-snug">
                     {pillar.title}
                   </div>
-                  <div className="typography-caption text-muted-foreground">
-                    {pillar.sub}
+                  <div className="mt-1 font-bengali typography-caption text-muted-foreground leading-snug">
+                    {pillar.subtitle}
                   </div>
                 </div>
               ))}
@@ -114,7 +98,7 @@ export function HeroSection() {
               <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-muted">
                 <Image
                   src="/images/home-mufti-saiful-rahman.jpg"
-                  alt="Mufti Saifur Rahman — Founder & CEO, Al Qalam Educational Institutions"
+                  alt="Mufti Saifur Islam — Founder & CEO, Al Qalam Educational Institutions"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -124,18 +108,19 @@ export function HeroSection() {
 
               {/* Highlighted Founder & CEO Gradient Nameplate */}
               <div className="mt-3 rounded-lg border border-accent/35 bg-founder-badge px-5 py-4 shadow-md transition-standard hover:-translate-y-0.5">
-                <div className="relative z-10 space-y-1">
-                 
-                  <h2 className="font-heading text-xl font-bold leading-tight text-primary-foreground sm:text-2xl lg:text-3xl">
-                    Mufti Saifur Islam
-                  </h2>
-                   <div className="inline-flex items-center gap-1.5 rounded-full bg-accent/20 px-2.5 py-0.5 typography-caption font-semibold uppercase tracking-wider text-accent">
+                <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+                  <div className="space-y-1">
+                    <h2 className="font-heading text-xl font-bold leading-tight text-primary-foreground sm:text-2xl lg:text-3xl">
+                      Mufti Saifur Islam
+                    </h2>
+                    <p className="typography-caption text-primary-foreground/85">
+                      Al Qalam English Academy &amp; Madrasatul Qalam
+                    </p>
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/20 px-3 py-1 typography-caption font-semibold uppercase tracking-wider text-accent">
                     <Award className="size-3.5" aria-hidden="true" />
                     <span>Founder &amp; CEO</span>
                   </div>
-                  <p className="typography-caption text-primary-foreground/80">
-                    Al Qalam English Academy
-                  </p>
                 </div>
               </div>
             </div>

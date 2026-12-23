@@ -16,13 +16,13 @@ interface CTASectionProps {
 }
 
 export function CTASection({
-  eyebrow = "Begin Your Child's Journey",
-  title = "Speak with Our Admissions & Guidance Offices",
-  description = "Have questions about Al Qalam English Academy or Madrasatul Qalam? Connect with the appropriate academy office for verified schedules, curriculum guidance, and campus visits.",
-  primaryCtaLabel = "Contact & Inquiry",
+  eyebrow = "ভর্তি ও পরামর্শ",
+  title = "আপনার শিক্ষাজীবনের নতুন অধ্যায় শুরু করুন আজই",
+  description = "Al Qalam English Academy (অফলাইন/অনলাইন ৪০ দিনের ব্যাচ) অথবা Madrasatul Qalam সম্পর্কে ভর্তি, সময়সূচি ও ক্যাম্পাস ভিজিটের জন্য সরাসরি আমাদের অফিসে যোগাযোগ করুন।",
+  primaryCtaLabel = "যোগাযোগ ও ভর্তি তথ্য",
   primaryCtaHref = "/contact",
   whatsappNumber,
-  whatsappMessage = "Assalamu Alaikum, I would like to learn more about admissions at Al Qalam Educational Institutions.",
+  whatsappMessage = "আসসালামু আলাইকুম, আমি আল-কলম এডুকেশনাল ইনস্টিটিউশনস-এর ভর্তি ও কোর্স সম্পর্কে জানতে চাই।",
 }: CTASectionProps) {
   const site = getSiteConfig();
   const targetWhatsapp = buildWhatsAppUrl(
@@ -34,15 +34,19 @@ export function CTASection({
     <SectionWrapper surface="secondary" spacing="default" withPattern>
       <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
         <div className="max-w-2xl space-y-3">
-          <div className="typography-eyebrow text-accent">{eyebrow}</div>
-          <h2 className="typography-h2 text-secondary-foreground">{title}</h2>
-          <p className="typography-lead text-secondary-foreground/80">
+          <div className="font-bengali typography-eyebrow text-accent">
+            {eyebrow}
+          </div>
+          <h2 className="font-bengali typography-h2 text-secondary-foreground">
+            {title}
+          </h2>
+          <p className="font-bengali typography-lead text-secondary-foreground/85 leading-relaxed">
             {description}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <Button asChild size="lg" variant="accent">
+          <Button asChild size="lg" variant="accent" className="font-bengali">
             <Link href={primaryCtaHref}>
               {primaryCtaLabel}
               <ArrowRight className="size-4" />
@@ -52,7 +56,7 @@ export function CTASection({
             asChild
             size="lg"
             variant="outline"
-            className="border-secondary-foreground/25 bg-secondary-foreground/10 text-secondary-foreground hover:bg-secondary-foreground/20 hover:text-secondary-foreground"
+            className="font-bengali border-secondary-foreground/25 bg-secondary-foreground/10 text-secondary-foreground hover:bg-secondary-foreground/20 hover:text-secondary-foreground"
           >
             <a
               href={targetWhatsapp}
@@ -60,7 +64,7 @@ export function CTASection({
               rel="noopener noreferrer"
             >
               <MessageCircle className="size-4" />
-              WhatsApp Office
+              হোয়াটসঅ্যাপে যোগাযোগ
             </a>
           </Button>
         </div>

@@ -29,6 +29,7 @@ import { CampusFacilitiesSection } from "@/features/academies/campus-facilities-
 import { CourseAudienceSection } from "@/features/academies/course-audience-section";
 import { CourseModesSection } from "@/features/academies/course-modes-section";
 import { LearningJourneySection } from "@/features/academies/learning-journey-section";
+import { WhyLearnSection } from "@/features/academies/why-learn-section";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
 import type {
   Academy,
@@ -40,6 +41,7 @@ import type {
   Program,
   StudentReview,
   Teacher,
+  WhyLearnContent,
 } from "@/types/content";
 
 interface AcademyDetailViewProps {
@@ -50,6 +52,7 @@ interface AcademyDetailViewProps {
   journeySteps?: LearningJourneyStep[];
   audienceItems?: CourseAudienceItem[];
   courseModes?: CourseModeOption[];
+  whyLearnContent?: WhyLearnContent;
   facilities?: CampusFacility[];
   faqs?: AcademyFaqItem[];
 }
@@ -62,6 +65,7 @@ export function AcademyDetailView({
   journeySteps,
   audienceItems,
   courseModes,
+  whyLearnContent,
   facilities,
   faqs,
 }: AcademyDetailViewProps) {
@@ -359,6 +363,14 @@ export function AcademyDetailView({
       {courseModes && courseModes.length > 0 && (
         <CourseModesSection
           modes={courseModes}
+          whatsappNumber={academy.whatsappNumber}
+        />
+      )}
+
+      {/* Why Learn With Us — Strict 25-Student Offline Batch Policy */}
+      {whyLearnContent && (
+        <WhyLearnSection
+          content={whyLearnContent}
           whatsappNumber={academy.whatsappNumber}
         />
       )}

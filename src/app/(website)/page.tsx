@@ -4,37 +4,44 @@ import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { CTASection } from "@/components/sections/cta-section";
 import { AcademyCard } from "@/components/shared/academy-card";
 import { MotionReveal } from "@/components/shared/motion-reveal";
-import { ProgramCard } from "@/components/shared/program-card";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { TeacherCard } from "@/components/shared/teacher-card";
+import { TeacherSlider } from "@/components/shared/teacher-slider";
 import { Button } from "@/components/ui/button";
 import { layoutConfig } from "@/config/layout.config";
+import { CampusShowcaseSection } from "@/features/home/campus-showcase-section";
 import { HeroSection } from "@/features/home/hero-section";
+import { HighlightsStrip } from "@/features/home/highlights-strip";
+import { StudentTrustSection } from "@/features/home/student-trust-section";
 import { ValuesSection } from "@/features/home/values-section";
 import {
   getAcademies,
-  getFeaturedPrograms,
+  getAcademyById,
+  getHomePageContent,
   getInstitutionValues,
   getTeachers,
 } from "@/lib/data-service";
 
 export default function HomePage() {
   const academies = getAcademies();
+  const englishAcademy = getAcademyById("english-academy");
   const values = getInstitutionValues();
-  const featuredPrograms = getFeaturedPrograms(4);
   const englishAcademyTeachers = getTeachers("english-academy");
+  const homeContent = getHomePageContent();
 
   return (
     <>
+      {/* 1. Hero Banner + Founder & CEO Spotlight */}
       <HeroSection />
 
-      {/* Two Distinct Institutional Wings */}
+      {/* 2. Institutional Key Highlights Strip */}
+      <HighlightsStrip highlights={homeContent.highlights} />
+
+      {/* 3. Two Distinct Institutional Wings */}
       <SectionWrapper>
         <SectionHeading
-          eyebrow="Two Dedicated Wings"
-          title="Our Sister Educational Institutions"
-          titleBn="আমাদের দুটি স্বতন্ত্র শিক্ষা প্রতিষ্ঠান"
-          description="Al Qalam English Academy and Madrasatul Qalam operate with dedicated faculty, structured curricula, and separate offices united by a shared commitment to excellence and Adab."
+          eyebrow="দুটি স্বতন্ত্র শিক্ষা প্রতিষ্ঠান"
+          title="আমাদের দুটি একাডেমিক উইং"
+          description="Al Qalam English Academy এবং Madrasatul Qalam—প্রতিটি প্রতিষ্ঠান নিজস্ব শিক্ষক, সুশৃঙ্খল সিলেবাস ও আলাদা অফিস ব্যবস্থাপনায় পরিচালিত, যেখানে জ্ঞানার্জন ও ইসলামী আদব একসাথে বিকশিত হয়।"
           align="center"
         />
 
@@ -47,59 +54,38 @@ export default function HomePage() {
         </div>
       </SectionWrapper>
 
-      {/* Core Institutional Values */}
+      {/* 4. Core Institutional Values & Educational Ethos */}
       <ValuesSection values={values} />
 
-      {/* Featured Programs */}
-      <SectionWrapper>
-        <SectionHeading
-          eyebrow="Academic Pathways"
-          title="Featured Programs & Courses"
-          titleBn="উল্লেখযোগ্য একাডেমিক ও ইসলামী প্রোগ্রামসমূহ"
-          description="Explore sample academic tracks across both Al Qalam English Academy and Madrasatul Qalam."
-          action={
-            <Button asChild variant="outline">
-              <Link href="/programs">
-                View All Programs
-                <ArrowRight className="size-4" />
-              </Link>
-            </Button>
-          }
-        />
+      {/* 5. Real Campus Life, Offline Classrooms & Student Video */}
+      <CampusShowcaseSection
+        video={englishAcademy?.heroVideo}
+        photos={homeContent.campusPhotos}
+      />
 
-        <div className={layoutConfig.grid.twoCol}>
-          {featuredPrograms.map((program) => (
-            <ProgramCard key={program.id} program={program} />
-          ))}
-        </div>
-      </SectionWrapper>
-
-      {/* Featured Faculty — Al Qalam English Academy */}
+      {/* 6. Dedicated Faculty — Al Qalam English Academy (Interactive Auto-Scrolling Slider) */}
       <SectionWrapper surface="subtle">
         <SectionHeading
-          eyebrow="Dedicated Educators"
-          title="Meet Our English Academy Faculty"
-          titleBn="আল-কলম ইংলিশ একাডেমির সম্মানিত শিক্ষকবৃন্দ"
-          description="Dedicated mentors guiding students at Al Qalam English Academy with clarity, care, and strong moral values."
+          eyebrow="সম্মানিত শিক্ষকবৃন্দ"
+          title="আল-কলম ইংলিশ একাডেমির অভিজ্ঞ শিক্ষকমণ্ডলী"
+          description="আন্তরিক তত্ত্বাবধান, সহজ পাঠদান পদ্ধতি ও শালীন ইসলামী পরিবেশে শিক্ষার্থীদের আত্মবিশ্বাসী করে গড়ে তুলতে নিবেদিত আমাদের শিক্ষকবৃন্দ।"
           action={
-            <Button asChild variant="outline">
+            <Button asChild variant="outline" className="font-bengali">
               <Link href="/english-academy">
-                Explore English Academy
+                ইংলিশ একাডেমি দেখুন
                 <ArrowRight className="size-4" />
               </Link>
             </Button>
           }
         />
 
-        <div className={layoutConfig.grid.fourCol}>
-          {englishAcademyTeachers.map((teacher, index) => (
-            <MotionReveal key={teacher.id} delay={index * 0.05}>
-              <TeacherCard teacher={teacher} />
-            </MotionReveal>
-          ))}
-        </div>
+        <TeacherSlider teachers={englishAcademyTeachers} />
       </SectionWrapper>
 
+      {/* 7. Student Voices & Nationwide Trust */}
+      <StudentTrustSection reviews={homeContent.studentHighlights} />
+
+      {/* 8. Admissions & Direct WhatsApp CTA */}
       <CTASection />
     </>
   );

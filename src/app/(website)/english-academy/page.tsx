@@ -10,6 +10,7 @@ import {
   getLearningJourneySteps,
   getStudentReviews,
   getTeachers,
+  getWhyLearnWithUs,
 } from "@/lib/data-service";
 
 export const metadata: Metadata = {
@@ -27,6 +28,7 @@ export default function EnglishAcademyPage() {
   const journeySteps = getLearningJourneySteps("english-academy");
   const audienceItems = getCourseAudience("english-academy");
   const courseModes = getCourseModes("english-academy");
+  const whyLearnContent = getWhyLearnWithUs("english-academy");
   const facilities = getCampusFacilities("english-academy");
   const faqs = getAcademyFaqs("english-academy");
 
@@ -39,6 +41,7 @@ export default function EnglishAcademyPage() {
       journeySteps={journeySteps}
       audienceItems={audienceItems}
       courseModes={courseModes}
+      whyLearnContent={whyLearnContent}
       facilities={facilities}
       faqs={faqs}
     />

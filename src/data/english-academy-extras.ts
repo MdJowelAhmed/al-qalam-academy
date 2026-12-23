@@ -2,6 +2,7 @@ import type {
   AcademyFaqItem,
   CampusFacility,
   CourseModeOption,
+  WhyLearnContent,
 } from "@/types/content";
 
 /**
@@ -209,6 +210,56 @@ export const courseModesData: CourseModeOption[] = [
         id: "img-online-4",
         src: "/images/courses/online4.jpg",
         alt: "Al Qalam English Academy online spoken practice 4",
+      },
+    ],
+    status: "published",
+  },
+];
+
+export const whyLearnWithUsData: WhyLearnContent[] = [
+  {
+    id: "why-ea-25-limit",
+    academyId: "english-academy",
+    maxSeats: 25,
+    maxSeatsBn: "২৫",
+    spotlightBadgeBn: "অফলাইন ব্যাচ • সীমিত আসন নীতিমালা",
+    spotlightHeadlineBn: "প্রতিটি অফলাইন ব্যাচে সর্বোচ্চ ২৫ জন শিক্ষার্থী",
+    spotlightSummaryBn:
+      "ভিড়ভাট্টা ক্লাসরুমে শুধু লেকচার শুনে ইংরেজি শেখা যায় না। তাই আমরা ইচ্ছাকৃতভাবেই প্রতিটি অফলাইন ব্যাচে মাত্র ২৫ জন শিক্ষার্থী ভর্তি করি—যাতে সবাইকে সমান গুরুত্ব দিয়ে সহজে, শৃঙ্খলার সাথে ও নিবিড় তত্ত্বাবধানে গড়ে তোলা যায়।",
+    comparisonOthersBn: "সাধারণ ব্যাচ: ৬০–১০০+ শিক্ষার্থী",
+    comparisonOursBn: "আল-কলম অফলাইন ব্যাচ: সর্বোচ্চ ২৫ জন",
+    reasons: [
+      {
+        id: "why-ea-time",
+        stepBn: "০১",
+        titleBn: "প্রতিটি শিক্ষার্থীর জন্য পর্যাপ্ত সময়",
+        descriptionBn:
+          "ব্যাচ সাইজ মাত্র ২৫ জন হওয়ায় শিক্ষক প্রতিটি ক্লাসে প্রত্যেকের প্রতি আলাদা মনোযোগ দিতে পারেন—কেউ কখনো পেছনে পড়ে থাকে না।",
+        iconName: "clock",
+      },
+      {
+        id: "why-ea-identify",
+        stepBn: "০২",
+        titleBn: "ব্যক্তিগত সমস্যা ও দুর্বলতা চিহ্নিতকরণ",
+        descriptionBn:
+          "কার উচ্চারণে জড়তা, কার টেন্স বা ভোকাবুলারিতে দুর্বলতা কিংবা কে বাক্য সাজাতে আটকে যাচ্ছে—প্রতিটি শিক্ষার্থীর প্রকৃত সমস্যা আলাদাভাবে শনাক্ত করা হয়।",
+        iconName: "search-check",
+      },
+      {
+        id: "why-ea-solve",
+        stepBn: "০৩",
+        titleBn: "সরাসরি ও কার্যকর সমাধান প্রদান",
+        descriptionBn:
+          "শুধু সমস্যা চিহ্নিত করেই নয়; শিক্ষকদের নিবিড় গাইডলাইন ও হাতে-কলমে প্র্যাকটিসের মাধ্যমে ক্লাসেই প্রতিটি ভুল শুধরে দুর্বলতা দূর করা হয়।",
+        iconName: "wrench",
+      },
+      {
+        id: "why-ea-easy-class",
+        stepBn: "০৪",
+        titleBn: "সহজ ও প্রাণবন্ত ক্লাস পরিচালনা",
+        descriptionBn:
+          "সীমিত সংখ্যক শিক্ষার্থী থাকায় Partner Dialogue, Spoken Practice, প্রশ্নোত্তর ও Speech Program অত্যন্ত সহজে, শৃঙ্খলার সাথে এবং সবার অংশগ্রহণে সম্পন্ন হয়।",
+        iconName: "users",
       },
     ],
     status: "published",

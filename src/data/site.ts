@@ -7,10 +7,10 @@ export const siteConfig: SiteConfig = {
   tagline: "Nurturing Excellence in Modern & Islamic Education",
   taglineBn: "আধুনিক ও ইসলামী শিক্ষার সমন্বিত উৎকর্ষতা",
   description:
-    "Al Qalam Educational Institutions unites Al Qalam English Academy and Madrasatul Qalam to cultivate strong moral character, academic rigor, and lifelong curiosity.",
-  primaryPhone: "+880 1700-000000",
+    "আল-কলম এডুকেশনাল ইনস্টিটিউশনস—যেখানে Al Qalam English Academy এবং Madrasatul Qalam-এর মাধ্যমে আধুনিক ইংরেজি দক্ষতা, বিশুদ্ধ কুরআন ও ইসলামী আদব-চরিত্রের সমন্বয়ে আগামী দিনের যোগ্য ও আত্মবিশ্বাসী প্রজন্ম গড়ে তোলা হয়।",
+  primaryPhone: "+880 1850-109813",
   primaryEmail: "info@alqalam-edu.example",
-  whatsappNumber: "8801700000000",
+  whatsappNumber: "8801850109813",
   establishedNote:
     "Official establishment history, accreditation details, and verified contact records will be published upon institutional confirmation.",
   demoNotice:
@@ -45,7 +45,7 @@ export const institutionValues: CoreValue[] = [
     title: "Adab & Moral Character",
     titleBn: "আদব ও নৈতিক চরিত্র",
     description:
-      "Every classroom places respect, truthfulness, and compassionate discipline alongside academic progress.",
+      "একাডেমিক উন্নতির পাশাপাশি প্রতিটি ক্লাসে শালীনতা, সততা, বড়দের প্রতি শ্রদ্ধা এবং সুন্দর ইসলামী আদব-আখলাক চর্চাকে সর্বোচ্চ গুরুত্ব দেওয়া হয়।",
     iconName: "heart-handshake",
   },
   {
@@ -53,7 +53,7 @@ export const institutionValues: CoreValue[] = [
     title: "Structured Academic Rigor",
     titleBn: "সুশৃঙ্খল একাডেমিক মান",
     description:
-      "Thoughtfully paced curricula with regular assessments, clear learning milestones, and attentive teacher mentorship.",
+      "পরিকল্পিত সিলেবাস, নিয়মিত মূল্যায়ন পরীক্ষা এবং শিক্ষকদের ব্যক্তিগত তত্ত্বাবধানের মাধ্যমে প্রতিটি শিক্ষার্থীর ধারাবাহিক উন্নতি নিশ্চিত করা হয়।",
     iconName: "book-open",
   },
   {
@@ -61,7 +61,7 @@ export const institutionValues: CoreValue[] = [
     title: "Language & Communication",
     titleBn: "ভাষা ও যোগাযোগ দক্ষতা",
     description:
-      "Dedicated emphasis on clear English, Bengali, and Arabic foundations tailored to each academy's academic track.",
+      "প্রতিটি প্রতিষ্ঠানের লক্ষ্য অনুযায়ী সাবলীল ইংরেজি, শুদ্ধ বাংলা ও আরবি ভাষার শক্তিশালী ভিত্তি এবং আত্মবিশ্বাসী উপস্থাপনা দক্ষতা গড়ে তোলা হয়।",
     iconName: "languages",
   },
   {
@@ -69,15 +69,15 @@ export const institutionValues: CoreValue[] = [
     title: "Faith-Grounded Purpose",
     titleBn: "দ্বীনি চেতনা ও লক্ষ্য",
     description:
-      "Encouraging students to pursue knowledge as a lifelong trust (Amanah) benefiting both family and society.",
+      "জ্ঞানার্জনকে আমানত ও ইবাদতের চেতনা হিসেবে লালন করে পরিবার, সমাজ ও উম্মাহর কল্যাণে নিবেদিত আদর্শ মানুষ হিসেবে গড়ে তোলার প্রয়াস।",
     iconName: "compass",
   },
   {
     id: "val-parent-partnership",
     title: "Parent Partnership",
-    titleBn: "অভিভাবক সমন্বয়",
+    titleBn: "অভিভাবক সমন্বয়",
     description:
-      "Transparent communication with families so home values and classroom guidance reinforce one another.",
+      "শিক্ষার্থীর অগ্রগতি, উপস্থিতি ও নৈতিক বিকাশ নিয়ে অভিভাবকদের সাথে স্বচ্ছ ও নিয়মিত যোগাযোগ রক্ষা করা হয়।",
     iconName: "users",
   },
   {
@@ -85,7 +85,7 @@ export const institutionValues: CoreValue[] = [
     title: "Holistic Student Growth",
     titleBn: "সর্বাঙ্গীণ বিকাশ",
     description:
-      "Co-curricular seminars, recitation circles, public speaking, and community service build balanced confidence.",
+      "স্পিচ প্রোগ্রাম, কিরাত মাহফিল, সেমিনার ও সহ-শিক্ষা কার্যক্রমের মাধ্যমে শিক্ষার্থীদের নেতৃত্বগুণ ও বাস্তব আত্মবিশ্বাস বৃদ্ধি করা হয়।",
     iconName: "award",
   },
 ];

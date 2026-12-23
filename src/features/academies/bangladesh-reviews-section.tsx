@@ -67,7 +67,7 @@ export function BangladeshReviewsSection({
     reviews[0];
 
   return (
-    <SectionWrapper surface="default" containerSize="wide">
+    <SectionWrapper id="student-reviews" surface="default" containerSize="wide">
       <SectionHeading
         eyebrow="Nationwide Student Reviews"
         title="Students from Across Bangladesh"

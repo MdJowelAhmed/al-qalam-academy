@@ -20,9 +20,11 @@ interface AcademyCardProps {
 
 export function AcademyCard({ academy }: AcademyCardProps) {
   const academyTheme = getAcademyTheme(academy.id);
+  const wingLabel =
+    academy.id === "english-academy" ? "একাডেমিক উইং ০১" : "একাডেমিক উইং ০২";
 
   return (
-    <Card className="group flex h-full flex-col overflow-hidden hover:shadow-md">
+    <Card className="group flex h-full flex-col overflow-hidden border-border/90 transition-standard hover:-translate-y-0.5 hover:shadow-lg">
       <div className={cn("h-1.5 w-full", academyTheme.accentBarClass)} />
       <div className="relative aspect-video w-full overflow-hidden bg-muted">
         <Image
@@ -32,29 +34,32 @@ export function AcademyCard({ academy }: AcademyCardProps) {
           sizes="(max-width: 768px) 100vw, 50vw"
           className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute left-4 top-4">
-          <Badge variant={academyTheme.badgeVariant} className="bg-card/95 backdrop-blur-xs">
-            {academy.shortName}
+        <div className="absolute left-4 top-4 flex items-center gap-2">
+          <Badge
+            variant={academyTheme.badgeVariant}
+            className="font-bengali bg-card/95 backdrop-blur-xs"
+          >
+            {wingLabel}
           </Badge>
         </div>
       </div>
 
       <CardHeader className="space-y-2">
-        <div className="font-bengali typography-small font-medium text-primary">
+        <div className="font-bengali typography-small font-semibold text-primary">
           {academy.nameBn}
         </div>
-        <CardTitle>{academy.name}</CardTitle>
-        <p className="typography-small text-muted-foreground leading-relaxed">
+        <CardTitle className="text-2xl">{academy.name}</CardTitle>
+        <p className="font-bengali typography-small text-muted-foreground leading-relaxed">
           {academy.summary}
         </p>
       </CardHeader>
 
       <CardContent className="flex-1 space-y-4">
-        <ul className="space-y-2">
+        <ul className="space-y-2.5">
           {academy.highlights.slice(0, 3).map((item) => (
             <li
               key={item}
-              className="flex items-start gap-2.5 typography-small text-foreground/90"
+              className="flex items-start gap-2.5 font-bengali typography-small text-foreground/90"
             >
               <CheckCircle2
                 className={cn("mt-0.5 size-4 shrink-0", academyTheme.iconTextClass)}
@@ -65,7 +70,7 @@ export function AcademyCard({ academy }: AcademyCardProps) {
           ))}
         </ul>
 
-        <div className="flex items-start gap-2 rounded-md bg-muted/60 px-3 py-2 typography-caption text-muted-foreground">
+        <div className="flex items-start gap-2 rounded-md border border-border/60 bg-muted/60 px-3 py-2 font-bengali typography-caption text-muted-foreground">
           <MapPin className="mt-0.5 size-3.5 shrink-0 text-primary" />
           <span>{academy.campusLabel}</span>
         </div>
@@ -75,10 +80,11 @@ export function AcademyCard({ academy }: AcademyCardProps) {
         <Button
           asChild
           variant={academy.id === "english-academy" ? "default" : "secondary"}
-          className="w-full"
+          className="w-full font-bengali"
+          size="lg"
         >
           <Link href={`/${academy.slug}`}>
-            Explore {academy.shortName}
+            {academy.nameBn} — বিস্তারিত দেখুন
             <ArrowRight className="size-4" />
           </Link>
         </Button>

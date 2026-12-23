@@ -332,3 +332,25 @@ export interface CourseModeOption {
   images: ImageAsset[];
   status: PublishStatus;
 }
+
+export interface WhyLearnReason {
+  id: string;
+  stepBn: string;
+  titleBn: string;
+  descriptionBn: string;
+  iconName: "clock" | "search-check" | "wrench" | "users";
+}
+
+export interface WhyLearnContent {
+  id: string;
+  academyId: AcademyId;
+  maxSeats: number;
+  maxSeatsBn: string;
+  spotlightBadgeBn: string;
+  spotlightHeadlineBn: string;
+  spotlightSummaryBn: string;
+  comparisonOthersBn: string;
+  comparisonOursBn: string;
+  reasons: WhyLearnReason[];
+  status: PublishStatus;
+}

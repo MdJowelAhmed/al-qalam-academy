@@ -5,8 +5,10 @@ import {
   academyFaqsData,
   campusFacilitiesData,
   courseModesData,
+  whyLearnWithUsData,
 } from "@/data/english-academy-extras";
 import { galleryData } from "@/data/gallery";
+import { homePageContent, type HomePageContent } from "@/data/home";
 import { learningJourneyData } from "@/data/journey";
 import { footerNavigation, mainNavigation } from "@/data/navigation";
 import { programsData } from "@/data/programs";
@@ -30,6 +32,7 @@ import type {
   SiteConfig,
   StudentReview,
   Teacher,
+  WhyLearnContent,
 } from "@/types/content";
 
 /**
@@ -41,6 +44,10 @@ import type {
 
 export function getSiteConfig(): SiteConfig {
   return siteConfig;
+}
+
+export function getHomePageContent(): HomePageContent {
+  return homePageContent;
 }
 
 export function getInstitutionValues(): CoreValue[] {
@@ -152,6 +159,14 @@ export function getCourseModes(academyId?: AcademyId): CourseModeOption[] {
     (item) =>
       item.status === "published" &&
       (academyId ? item.academyId === academyId : true)
+  );
+}
+
+export function getWhyLearnWithUs(
+  academyId: AcademyId
+): WhyLearnContent | undefined {
+  return whyLearnWithUsData.find(
+    (item) => item.status === "published" && item.academyId === academyId
   );
 }
 
