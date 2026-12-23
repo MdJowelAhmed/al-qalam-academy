@@ -98,7 +98,7 @@ export function HeroSection() {
               <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-muted">
                 <Image
                   src="/images/home-mufti-saiful-rahman.jpg"
-                  alt="Mufti Saifur Islam — Founder & CEO, Al Qalam Educational Institutions"
+                  alt="Mufti Saiful Islam — Founder & CEO, Al Qalam Educational Institutions"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -111,16 +111,17 @@ export function HeroSection() {
                 <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
                   <div className="space-y-1">
                     <h2 className="font-heading text-xl font-bold leading-tight text-primary-foreground sm:text-2xl lg:text-3xl">
-                      Mufti Saifur Islam
+                      Mufti Saiful Islam
                     </h2>
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/20 px-3 py-1 typography-caption font-semibold uppercase tracking-wider text-accent">
+                    <Award className="size-3.5" aria-hidden="true" />
+                    <span>Founder &amp; CEO</span>
+                  </div>
                     <p className="typography-caption text-primary-foreground/85">
                       Al Qalam English Academy &amp; Madrasatul Qalam
                     </p>
                   </div>
-                  <div className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/20 px-3 py-1 typography-caption font-semibold uppercase tracking-wider text-accent">
-                    <Award className="size-3.5" aria-hidden="true" />
-                    <span>Founder &amp; CEO</span>
-                  </div>
+                  
                 </div>
               </div>
             </div>
