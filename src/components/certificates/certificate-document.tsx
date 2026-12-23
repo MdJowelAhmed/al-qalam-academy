@@ -1,5 +1,6 @@
 import { QrCode } from "lucide-react";
 import { certificateConfig } from "@/config/certificate.config";
+import { certFontVariablesClassName } from "@/config/typography.config";
 import { formatScore } from "@/lib/certificates/grading";
 import { cn, formatDisplayDate } from "@/lib/utils";
 import type {
@@ -87,7 +88,7 @@ export function CertificateFront({ data, qrSvg, className }: SheetProps) {
 
   return (
     <article
-      className={cn("certificate-sheet", className)}
+      className={cn("certificate-sheet", certFontVariablesClassName, className)}
       aria-label="Al Qalam English Academy Certificate"
     >
       {/* Full-sheet Guilloché Texture + Braided Ornamental Border */}
@@ -116,7 +117,7 @@ export function CertificateFront({ data, qrSvg, className }: SheetProps) {
                 <div className="certificate-subtitle certificate-olive-text">
                   {certificateConfig.academyBrandSub}
                 </div>
-                <div className="certificate-serif italic text-foreground/90 pt-0.5">
+                <div className="certificate-serif whitespace-nowrap italic text-foreground/90 pt-0.5">
                   {certificateConfig.academyTagline}
                 </div>
                 <div className="certificate-serif-sm italic text-foreground/75 leading-snug pt-0.5">
@@ -129,18 +130,22 @@ export function CertificateFront({ data, qrSvg, className }: SheetProps) {
             </div>
 
             <div className="certificate-olive-bg certificate-report-box mt-1 shrink-0 px-5 py-3 text-right">
-              <div>{certificateConfig.reportBoxLine1}</div>
-              <div>{certificateConfig.reportBoxLine2}</div>
+              <div className="whitespace-nowrap">
+                {certificateConfig.reportBoxLine1}
+              </div>
+              <div className="whitespace-nowrap">
+                {certificateConfig.reportBoxLine2}
+              </div>
             </div>
           </header>
 
           {/* Meta Bar: Certificate No & Date of Test */}
-          <div className="flex items-center justify-between border-y certificate-border-color certificate-tint-bg px-3 py-1.5 certificate-serif italic text-foreground">
-            <div>
+          <div className="flex items-center justify-between gap-4 border-y certificate-border-color certificate-tint-bg px-3 py-1.5 certificate-serif italic text-foreground">
+            <div className="whitespace-nowrap">
               Certificate No:{" "}
               <span className="font-normal">{data.certCode}</span>
             </div>
-            <div>
+            <div className="whitespace-nowrap">
               Date of Test:{" "}
               <span className="font-normal">
                 {formatDisplayDate(data.issueDate)}
@@ -193,7 +198,7 @@ export function CertificateFront({ data, qrSvg, className }: SheetProps) {
                     </th>
                     <th
                       scope="col"
-                      className="w-48 px-4 py-1.5 text-center font-normal italic"
+                      className="w-56 whitespace-nowrap px-4 py-1.5 text-center font-normal italic"
                     >
                       Band Score (Out of 9.0)
                     </th>

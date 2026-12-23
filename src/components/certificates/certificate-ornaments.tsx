@@ -50,17 +50,19 @@ export function CertificateOrnateBorder() {
       preserveAspectRatio="none"
     >
       <defs>
-        {/* Horizontal braided guilloché link */}
+        {/* Top horizontal braided guilloché link (exact 26 tiles across 710px, aligned at x=42, y=21) */}
         <pattern
-          id="cert-border-h"
-          width="28"
+          id="cert-border-top"
+          x="42"
+          y="21"
+          width="27.3077"
           height="20"
           patternUnits="userSpaceOnUse"
         >
           <ellipse
-            cx="14"
+            cx="13.65"
             cy="10"
-            rx="12.5"
+            rx="12.2"
             ry="6.5"
             fill="none"
             stroke="var(--cert-olive)"
@@ -68,9 +70,9 @@ export function CertificateOrnateBorder() {
             opacity="0.72"
           />
           <ellipse
-            cx="14"
+            cx="13.65"
             cy="10"
-            rx="7.5"
+            rx="7.3"
             ry="3.5"
             fill="none"
             stroke="var(--cert-border)"
@@ -78,20 +80,56 @@ export function CertificateOrnateBorder() {
             opacity="0.8"
           />
           <circle cx="0" cy="10" r="2.2" fill="var(--cert-border)" opacity="0.65" />
-          <circle cx="28" cy="10" r="2.2" fill="var(--cert-border)" opacity="0.65" />
-          <circle cx="14" cy="10" r="1.6" fill="var(--cert-olive)" opacity="0.65" />
+          <circle cx="27.3077" cy="10" r="2.2" fill="var(--cert-border)" opacity="0.65" />
+          <circle cx="13.65" cy="10" r="1.6" fill="var(--cert-olive)" opacity="0.65" />
         </pattern>
 
-        {/* Vertical braided guilloché link */}
+        {/* Bottom horizontal braided guilloché link (aligned at x=42, y=1082) */}
         <pattern
-          id="cert-border-v"
+          id="cert-border-bottom"
+          x="42"
+          y="1082"
+          width="27.3077"
+          height="20"
+          patternUnits="userSpaceOnUse"
+        >
+          <ellipse
+            cx="13.65"
+            cy="10"
+            rx="12.2"
+            ry="6.5"
+            fill="none"
+            stroke="var(--cert-olive)"
+            strokeWidth="1.05"
+            opacity="0.72"
+          />
+          <ellipse
+            cx="13.65"
+            cy="10"
+            rx="7.3"
+            ry="3.5"
+            fill="none"
+            stroke="var(--cert-border)"
+            strokeWidth="0.9"
+            opacity="0.8"
+          />
+          <circle cx="0" cy="10" r="2.2" fill="var(--cert-border)" opacity="0.65" />
+          <circle cx="27.3077" cy="10" r="2.2" fill="var(--cert-border)" opacity="0.65" />
+          <circle cx="13.65" cy="10" r="1.6" fill="var(--cert-olive)" opacity="0.65" />
+        </pattern>
+
+        {/* Left vertical braided guilloché link (exact 37 tiles across 1039px, aligned at x=21, y=42) */}
+        <pattern
+          id="cert-border-left"
+          x="21"
+          y="42"
           width="20"
-          height="28"
+          height="28.0811"
           patternUnits="userSpaceOnUse"
         >
           <ellipse
             cx="10"
-            cy="14"
+            cy="14.04"
             rx="6.5"
             ry="12.5"
             fill="none"
@@ -101,7 +139,7 @@ export function CertificateOrnateBorder() {
           />
           <ellipse
             cx="10"
-            cy="14"
+            cy="14.04"
             rx="3.5"
             ry="7.5"
             fill="none"
@@ -110,8 +148,42 @@ export function CertificateOrnateBorder() {
             opacity="0.8"
           />
           <circle cx="10" cy="0" r="2.2" fill="var(--cert-border)" opacity="0.65" />
-          <circle cx="10" cy="28" r="2.2" fill="var(--cert-border)" opacity="0.65" />
-          <circle cx="10" cy="14" r="1.6" fill="var(--cert-olive)" opacity="0.65" />
+          <circle cx="10" cy="28.0811" r="2.2" fill="var(--cert-border)" opacity="0.65" />
+          <circle cx="10" cy="14.04" r="1.6" fill="var(--cert-olive)" opacity="0.65" />
+        </pattern>
+
+        {/* Right vertical braided guilloché link (aligned at x=753, y=42 — dead centered) */}
+        <pattern
+          id="cert-border-right"
+          x="753"
+          y="42"
+          width="20"
+          height="28.0811"
+          patternUnits="userSpaceOnUse"
+        >
+          <ellipse
+            cx="10"
+            cy="14.04"
+            rx="6.5"
+            ry="12.5"
+            fill="none"
+            stroke="var(--cert-olive)"
+            strokeWidth="1.05"
+            opacity="0.72"
+          />
+          <ellipse
+            cx="10"
+            cy="14.04"
+            rx="3.5"
+            ry="7.5"
+            fill="none"
+            stroke="var(--cert-border)"
+            strokeWidth="0.9"
+            opacity="0.8"
+          />
+          <circle cx="10" cy="0" r="2.2" fill="var(--cert-border)" opacity="0.65" />
+          <circle cx="10" cy="28.0811" r="2.2" fill="var(--cert-border)" opacity="0.65" />
+          <circle cx="10" cy="14.04" r="1.6" fill="var(--cert-olive)" opacity="0.65" />
         </pattern>
       </defs>
 
@@ -139,10 +211,10 @@ export function CertificateOrnateBorder() {
       />
 
       {/* Top, Bottom, Left, Right braided ornamental bands */}
-      <rect x="42" y="21" width="710" height="20" fill="url(#cert-border-h)" />
-      <rect x="42" y="1082" width="710" height="20" fill="url(#cert-border-h)" />
-      <rect x="21" y="42" width="20" height="1039" fill="url(#cert-border-v)" />
-      <rect x="753" y="42" width="20" height="1039" fill="url(#cert-border-v)" />
+      <rect x="42" y="21" width="710" height="20" fill="url(#cert-border-top)" />
+      <rect x="42" y="1082" width="710" height="20" fill="url(#cert-border-bottom)" />
+      <rect x="21" y="42" width="20" height="1039" fill="url(#cert-border-left)" />
+      <rect x="753" y="42" width="20" height="1039" fill="url(#cert-border-right)" />
 
       {/* Corner Rosette Medallions */}
       {[

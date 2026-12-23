@@ -46,9 +46,19 @@ export function CertificateExportActions({
         import("jspdf"),
       ]);
 
+      const width = element.offsetWidth;
+      const height = element.offsetHeight;
+
       const dataUrl = await toPng(element, {
+        width,
+        height,
         pixelRatio: 2.5,
         cacheBust: true,
+        skipAutoScale: true,
+        style: {
+          margin: "0",
+          transform: "none",
+        },
       });
 
       const pdf = new jsPDF({
